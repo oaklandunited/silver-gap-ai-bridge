@@ -1,0 +1,148 @@
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { BookOpen, CheckCircle, LogOut, GraduationCap } from "lucide-react";
+
+interface Workshop {
+  id: string;
+  title: string;
+  slug: string;
+  description: string | null;
+}
+
+interface Enrollment {
+  id: string;
+  status: string;
+  workshop_id: string;
+  workshops: Workshop;
+}
+
+const Dashboard = () => {
+  const { user, signOut, loading: authLoading } = useAuth();
+  const navigate = useNavigate();
+  const [enrollments, setEnrollments] = useState<Enrollment[]>([]);
+  const [workshops, setWorkshops] = useState<Workshop[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!authLoading && !user) {
+      navigate("/auth");
+    }
+  }, [user, authLoading, navigate]);
+
+  useEffect(() => {
+    if (!user) return;
+
+    const fetchData = async () => {
+      const [enrollRes, workshopRes] = await Promise.all([
+        supabase.from("enrollments").select("*, workshops(*)").eq("user_id", user.id),
+        supabase.from("workshops").select("*").eq("is_active", true),
+      ]);
+      if (enrollRes.data) setEnrollments(enrollRes.data as any);
+      if (workshopRes.data) setWorkshops(workshopRes.data as any);
+      setLoading(false);
+    };
+    fetchData();
+  }, [user]);
+
+  if (authLoading || loading) {
+    return <div className="min-h-screen flex items-center justify-center bg-background"><p className="text-muted-foreground">Loading...</p></div>;
+  }
+
+  const enrolledIds = new Set(enrollments.map((e) => e.workshop_id));
+  const availableWorkshops = workshops.filter((w) => !enrolledIds.has(w.id));
+
+  return (
+    <div className="min-h-screen bg-background">
+      <header className="border-b border-border bg-card">
+        <div className="container mx-auto flex items-center justify-between h-16 px-6">
+          <Link to="/" className="font-serif text-xl font-bold tracking-tight text-foreground">
+            The Silver <span className="text-orange">Gap</span>
+          </Link>
+          <div className="flex items-center gap-4">
+            <span className="text-sm text-muted-foreground hidden sm:inline">{user?.email}</span>
+            <Button variant="ghost" size="sm" onClick={() => { signOut(); navigate("/"); }}>
+              <LogOut className="h-4 w-4 mr-2" /> Sign Out
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      <main className="container mx-auto max-w-5xl px-6 py-12 space-y-12">
+        <div>
+          <h1 className="text-3xl font-bold font-serif text-foreground">Your Learning Portal</h1>
+          <p className="text-muted-foreground mt-2">Access your workshops, materials, and track your progress.</p>
+        </div>
+
+        {enrollments.length > 0 && (
+          <section className="space-y-6">
+            <h2 className="text-xl font-bold font-serif text-foreground flex items-center gap-2">
+              <GraduationCap className="h-5 w-5 text-accent" /> My Workshops
+            </h2>
+            <div className="grid md:grid-cols-2 gap-6">
+              {enrollments.map((enrollment) => (
+                <Card key={enrollment.id} className="hover:shadow-md transition-shadow">
+                  <CardHeader>
+                    <CardTitle className="text-lg">{enrollment.workshops.title}</CardTitle>
+                    <CardDescription>{enrollment.workshops.description}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-accent font-medium flex items-center gap-1">
+                        <CheckCircle className="h-4 w-4" /> {enrollment.status}
+                      </span>
+                      <Button variant="accent" size="sm" asChild>
+                        <Link to={`/workshop/${enrollment.workshops.slug}`}>
+                          <BookOpen className="h-4 w-4 mr-2" /> Open Materials
+                        </Link>
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {availableWorkshops.length > 0 && (
+          <section className="space-y-6">
+            <h2 className="text-xl font-bold font-serif text-foreground">Available Workshops</h2>
+            <div className="grid md:grid-cols-2 gap-6">
+              {availableWorkshops.map((workshop) => (
+                <Card key={workshop.id} className="border-dashed">
+                  <CardHeader>
+                    <CardTitle className="text-lg">{workshop.title}</CardTitle>
+                    <CardDescription>{workshop.description}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <Button variant="outline" size="sm" asChild>
+                      <a href="#contact">Contact to Enroll</a>
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {enrollments.length === 0 && availableWorkshops.length === 0 && (
+          <Card className="text-center py-12">
+            <CardContent>
+              <BookOpen className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+              <h3 className="text-lg font-semibold font-serif">No workshops yet</h3>
+              <p className="text-muted-foreground mt-2">Contact us to get started with your AI training journey.</p>
+              <Button variant="accent" className="mt-4" asChild>
+                <Link to="/#contact">Get Started</Link>
+              </Button>
+            </CardContent>
+          </Card>
+        )}
+      </main>
+    </div>
+  );
+};
+
+export default Dashboard;
