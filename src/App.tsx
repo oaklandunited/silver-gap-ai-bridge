@@ -10,6 +10,12 @@ import Dashboard from "./pages/Dashboard";
 import Workshop from "./pages/Workshop";
 import AIStarterKit from "./pages/AIStarterKit";
 import NotFound from "./pages/NotFound";
+import { AdminLayout } from "./components/admin/AdminLayout";
+import AdminOverview from "./pages/admin/AdminOverview";
+import AdminWorkshops from "./pages/admin/AdminWorkshops";
+import AdminMaterials from "./pages/admin/AdminMaterials";
+import AdminStudents from "./pages/admin/AdminStudents";
+import AdminContent from "./pages/admin/AdminContent";
 
 const queryClient = new QueryClient();
 
@@ -26,6 +32,16 @@ const App = () => (
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/workshop/:slug" element={<Workshop />} />
             <Route path="/ai-starter-kit" element={<AIStarterKit />} />
+
+            {/* Admin routes */}
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<AdminOverview />} />
+              <Route path="workshops" element={<AdminWorkshops />} />
+              <Route path="workshops/:workshopId/materials" element={<AdminMaterials />} />
+              <Route path="students" element={<AdminStudents />} />
+              <Route path="content" element={<AdminContent />} />
+            </Route>
+
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
