@@ -7,6 +7,7 @@ const navLinks = [
   { label: "How It Works", href: "#methodology" },
   { label: "Testimonials", href: "#testimonials" },
   { label: "FAQ", href: "#faq" },
+  { label: "AI Starter Kit", href: "/ai-starter-kit" },
 ];
 
 const Header = () => {
