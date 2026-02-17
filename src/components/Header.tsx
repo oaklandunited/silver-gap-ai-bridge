@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, LogIn } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
@@ -11,6 +12,7 @@ const navLinks = [
 ];
 
 const Header = () => {
+  const { user } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -29,6 +31,12 @@ const Header = () => {
           <Button variant="accent" size="sm" asChild>
             <a href="#contact">Get Started</a>
           </Button>
+          <Button variant="outline" size="sm" asChild>
+            <a href={user ? "/dashboard" : "/auth"} className="flex items-center gap-1.5">
+              <LogIn className="h-3.5 w-3.5" />
+              {user ? "Dashboard" : "Log In"}
+            </a>
+          </Button>
         </nav>
 
         <button className="md:hidden text-foreground" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">
@@ -45,6 +53,12 @@ const Header = () => {
           ))}
           <Button variant="accent" className="w-full" asChild>
             <a href="#contact" onClick={() => setMobileOpen(false)}>Get Started</a>
+          </Button>
+          <Button variant="outline" className="w-full" asChild>
+            <a href={user ? "/dashboard" : "/auth"} onClick={() => setMobileOpen(false)} className="flex items-center justify-center gap-1.5">
+              <LogIn className="h-3.5 w-3.5" />
+              {user ? "Dashboard" : "Log In"}
+            </a>
           </Button>
         </div>
       )}
