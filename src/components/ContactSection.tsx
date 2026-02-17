@@ -4,10 +4,20 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Mail, Phone, ArrowRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useSiteContent } from "@/hooks/useSiteContent";
+
+const defaults = {
+  tagline: "Get Started",
+  headline: "Ready to bridge the gap?",
+  body: "Book a free 15-minute consultation. We'll discuss your goals and recommend the right training path — no pressure, no jargon.",
+  email: "gregg@thesilvergap.com",
+  phone_text: "Schedule a call — we'll reach out within 24 hours",
+};
 
 const ContactSection = () => {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+  const c = useSiteContent("contact", defaults);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -25,23 +35,19 @@ const ContactSection = () => {
         <div className="grid lg:grid-cols-2 gap-16">
           <div className="space-y-8">
             <div className="space-y-4">
-              <p className="text-sm font-semibold uppercase tracking-widest text-accent font-sans">Get Started</p>
-              <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground">
-                Ready to bridge the gap?
-              </h2>
-              <p className="text-primary-foreground/70 font-sans leading-relaxed text-lg">
-                Book a free 15-minute consultation. We'll discuss your goals and recommend the right training path — no pressure, no jargon.
-              </p>
+              <p className="text-sm font-semibold uppercase tracking-widest text-accent font-sans">{c.tagline}</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground">{c.headline}</h2>
+              <p className="text-primary-foreground/70 font-sans leading-relaxed text-lg">{c.body}</p>
             </div>
 
             <div className="space-y-4">
               <div className="flex items-center gap-3 text-primary-foreground/80">
                 <Mail className="h-5 w-5 text-accent" />
-                <span className="font-sans">gregg@thesilvergap.com</span>
+                <span className="font-sans">{c.email}</span>
               </div>
               <div className="flex items-center gap-3 text-primary-foreground/80">
                 <Phone className="h-5 w-5 text-accent" />
-                <span className="font-sans">Schedule a call — we'll reach out within 24 hours</span>
+                <span className="font-sans">{c.phone_text}</span>
               </div>
             </div>
 
@@ -55,9 +61,7 @@ const ContactSection = () => {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5 bg-card rounded-lg p-8 border border-border">
-            {/* Honeypot */}
             <input type="text" name="website" className="hidden" tabIndex={-1} autoComplete="off" />
-
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <label className="text-sm font-medium text-card-foreground font-sans">First Name</label>
