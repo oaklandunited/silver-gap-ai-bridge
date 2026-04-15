@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { Edit, Save, FileText, Plus, Trash2 } from "lucide-react";
+import { z } from "zod";
 
 interface SiteContent {
   id: string;
@@ -126,17 +127,42 @@ const AdminContent = () => {
     setEditingKey(key);
   };
 
+  const jsonArraySchemas: Record<string, z.ZodType> = {
+    stats: z.array(z.object({ stat: z.string().min(1), label: z.string().min(1) })),
+    items: z.array(z.object({}).passthrough()).min(1),
+    individual_services: z.array(z.object({}).passthrough()),
+    company_services: z.array(z.object({}).passthrough()),
+    steps: z.array(z.object({ title: z.string().min(1), description: z.string().min(1) })),
+    links: z.array(z.object({ label: z.string().min(1), href: z.string().min(1) })),
+  };
+
   const handleSave = async () => {
     if (!editingKey) return;
     const schema = sectionSchemas[editingKey];
     const contentObj: Record<string, any> = {};
-    schema.fields.forEach((f) => {
+    for (const f of schema.fields) {
       const raw = formData[f.key] || "";
-      if (f.type === "list") contentObj[f.key] = raw.split("\n").filter(Boolean);
-      else if (f.type === "textarea" && raw.startsWith("[")) {
-        try { contentObj[f.key] = JSON.parse(raw); } catch { contentObj[f.key] = raw; }
-      } else contentObj[f.key] = raw;
-    });
+      if (f.type === "list") {
+        contentObj[f.key] = raw.split("\n").filter(Boolean);
+      } else if (f.type === "textarea" && raw.trim().startsWith("[")) {
+        let parsed: any;
+        try { parsed = JSON.parse(raw); } catch {
+          toast({ title: `Invalid JSON in "${f.label}"`, description: "Please check the JSON syntax.", variant: "destructive" });
+          return;
+        }
+        const validator = jsonArraySchemas[f.key];
+        if (validator) {
+          const result = validator.safeParse(parsed);
+          if (!result.success) {
+            toast({ title: `Invalid data shape in "${f.label}"`, description: result.error.issues.map(i => i.message).join(", "), variant: "destructive" });
+            return;
+          }
+        }
+        contentObj[f.key] = parsed;
+      } else {
+        contentObj[f.key] = raw;
+      }
+    }
 
     const payload = { section_key: editingKey, title: schema.label, content: contentObj };
 

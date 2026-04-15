@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, Plus, Edit, Trash2, CheckSquare, BookOpen, HelpCircle } from "lucide-react";
+import { z } from "zod";
 
 interface Material {
   id: string;
@@ -68,13 +69,37 @@ const AdminMaterials = () => {
     return "";
   };
 
+  const quizSchema = z.object({
+    questions: z.array(z.object({
+      question: z.string().min(1),
+      options: z.array(z.string()).min(2),
+      correct: z.string().min(1),
+    })).min(1),
+  });
+
   const handleSave = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     const type = (editing?.type ?? matType) as Material["type"];
     const content = parseContent(type, form.get("content") as string);
+
+    // Validate quiz JSON structure
+    if (type === "quiz") {
+      const result = quizSchema.safeParse(content);
+      if (!result.success) {
+        toast({ title: "Invalid quiz format", description: "Each question needs: question, options (2+), and correct answer.", variant: "destructive" });
+        return;
+      }
+    }
+
+    const title = (form.get("title") as string || "").trim();
+    if (!title) {
+      toast({ title: "Title is required", variant: "destructive" });
+      return;
+    }
+
     const payload = {
-      title: form.get("title") as string,
+      title,
       type,
       content,
       sort_order: Number(form.get("sort_order") || 0),
