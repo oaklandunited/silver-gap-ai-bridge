@@ -79,6 +79,7 @@ const sectionSchemas: Record<string, { label: string; fields: { key: string; lab
       { key: "headline", label: "Headline", type: "text" },
       { key: "body", label: "Body text", type: "textarea" },
       { key: "email", label: "Contact email", type: "text" },
+      { key: "phone", label: "Phone number", type: "text" },
       { key: "phone_text", label: "Phone/call text", type: "text" },
     ],
   },
