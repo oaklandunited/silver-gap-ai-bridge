@@ -22,6 +22,11 @@ const Footer = () => {
               The Silver <span className="text-accent">Gap</span>
             </p>
             <p className="text-sm text-primary-foreground/50 font-sans">{c.tagline}</p>
+            <p className="text-sm text-primary-foreground/60 font-sans">
+              <a href="mailto:info@thesilvergap.com" className="hover:text-accent transition-colors">info@thesilvergap.com</a>
+              <span className="mx-2 text-primary-foreground/30">·</span>
+              <a href="tel:+15619164420" className="hover:text-accent transition-colors">561-916-4420</a>
+            </p>
           </div>
 
           <div className="flex items-center gap-6">

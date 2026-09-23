@@ -1,10 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle, Shield, Lightbulb } from "lucide-react";
-import LeadCaptureForm from "@/components/LeadCaptureForm";
-
-const PDF_URL = `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/public-assets/AI_Starter_Kit_The_Silver_Gap.pdf`;
+import { CheckCircle, Shield, Lightbulb, ArrowLeft } from "lucide-react";
 
 const useCases = [
   "Draft professional emails — paste in your bullet points, ask AI to write a polished version",
@@ -78,10 +75,7 @@ const AIStarterKit = () => (
         </p>
       </div>
 
-      <div className="max-w-md mx-auto">
-        <LeadCaptureForm pdfUrl={PDF_URL} />
-      </div>
-
+      {/* 10 Safe Use Cases */}
       <section className="space-y-6">
         <h2 className="text-2xl font-bold font-serif text-foreground flex items-center gap-3">
           <Lightbulb className="h-6 w-6 text-accent" /> 10 Safe First Use-Cases
@@ -97,6 +91,7 @@ const AIStarterKit = () => (
         </div>
       </section>
 
+      {/* Privacy Guide */}
       <section className="space-y-6">
         <h2 className="text-2xl font-bold font-serif text-foreground flex items-center gap-3">
           <Shield className="h-6 w-6 text-accent" /> AI Privacy Quick Guide
@@ -133,6 +128,7 @@ const AIStarterKit = () => (
         </div>
       </section>
 
+      {/* 3-Step Prompt Formula */}
       <section className="space-y-6">
         <h2 className="text-2xl font-bold font-serif text-foreground flex items-center gap-3">
           <Lightbulb className="h-6 w-6 text-accent" /> The 3-Step Prompt Formula
