@@ -4,7 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookOpen, CheckCircle, LogOut, GraduationCap } from "lucide-react";
+import { BookOpen, CheckCircle, LogOut, GraduationCap, Sparkles } from "lucide-react";
 
 interface Workshop {
   id: string;
@@ -76,6 +76,22 @@ const Dashboard = () => {
           <h1 className="text-3xl font-bold font-serif text-foreground">Your Learning Portal</h1>
           <p className="text-muted-foreground mt-2">Access your workshops, materials, and track your progress.</p>
         </div>
+
+        <Card className="bg-slate-dark border-transparent">
+          <CardContent className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 className="font-serif text-lg font-bold text-primary-foreground flex items-center gap-2">
+                <Sparkles className="h-5 w-5 text-accent" /> Ask Your Coach
+              </h2>
+              <p className="text-primary-foreground/70 mt-1">
+                Stuck on something? Ask a question and get a plain-English answer from your course materials.
+              </p>
+            </div>
+            <Button variant="accent" asChild>
+              <Link to="/ask-coach">Ask a Question</Link>
+            </Button>
+          </CardContent>
+        </Card>
 
         {enrollments.length > 0 && (
           <section className="space-y-6">
