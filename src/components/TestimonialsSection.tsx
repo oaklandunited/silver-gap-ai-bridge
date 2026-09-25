@@ -1,15 +1,17 @@
-import { Quote } from "lucide-react";
+import { FileCheck2, ShieldCheck, Workflow } from "lucide-react";
 import { useSiteContent } from "@/hooks/useSiteContent";
 
 const defaults = {
-  tagline: "Testimonials",
-  headline: "Real results from real professionals.",
+  tagline: "What You’ll Practice",
+  headline: "Useful skills for today’s AI-assisted workplace.",
   items: [
-    { quote: "I was terrified of AI. Gregg made it feel approachable and practical. Now I use it every single day — it's saved me hours each week.", name: "Margaret T.", role: "Senior Project Manager", age: "58" },
-    { quote: "Our team went from 'AI will take our jobs' to 'how did we work without this?' The workshop was the best investment we made all year.", name: "David R.", role: "Director of Operations" },
-    { quote: "The step-by-step approach made all the difference. I'm not just using AI — I'm now teaching my colleagues how to use it.", name: "Susan L.", role: "HR Director", age: "52" },
+    { title: "Draft and analyze", description: "Create first drafts, summarize long documents, compare information, and turn notes into clear next steps." },
+    { title: "Check and protect", description: "Verify claims and sources, remove sensitive details, and follow your organization’s AI policy." },
+    { title: "Build repeatable workflows", description: "Create reliable instructions for recurring tasks while keeping a person responsible for review and approval." },
   ],
 };
+
+const icons = [FileCheck2, ShieldCheck, Workflow];
 
 const TestimonialsSection = () => {
   const c = useSiteContent("testimonials", defaults);
@@ -24,18 +26,18 @@ const TestimonialsSection = () => {
         </div>
 
         <div className="grid md:grid-cols-3 gap-8">
-          {items.map((t: any) => (
-            <div key={t.name} className="bg-card rounded-lg p-8 space-y-6 border border-border shadow-sm">
-              <Quote className="h-8 w-8 text-accent opacity-60" />
-              <p className="text-foreground leading-relaxed font-sans text-[0.95rem] italic">"{t.quote}"</p>
-              <div>
-                <p className="font-bold text-foreground font-serif">{t.name}</p>
-                <p className="text-sm text-muted-foreground font-sans">
-                  {t.role}{t.age ? `, ${t.age}` : ""}
-                </p>
+          {items.map((item: any, i: number) => {
+            const Icon = icons[i] || FileCheck2;
+            const title = item.title || item.name;
+            const description = item.description || item.quote;
+            return (
+              <div key={title} className="bg-card rounded-lg p-8 space-y-5 border border-border shadow-sm">
+                <Icon className="h-8 w-8 text-accent" />
+                <h3 className="font-bold text-xl text-foreground font-serif">{title}</h3>
+                <p className="text-muted-foreground leading-relaxed font-sans">{description}</p>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

@@ -5,12 +5,12 @@ const icons = [ClipboardCheck, GraduationCap, Briefcase, BarChart3];
 
 const defaults = {
   tagline: "Our Approach",
-  headline: "A proven method — built for experienced professionals.",
+  headline: "A practical method — built around your judgment.",
   steps: [
-    { title: "Assess", description: "We understand your current skills, concerns, and where AI can make the biggest impact in your specific work." },
-    { title: "Train", description: "Hands-on, step-by-step learning designed for how you learn best. Real tools, real tasks — no jargon." },
-    { title: "Apply", description: "Practice with your own work. Build AI into your daily workflows with guided support." },
-    { title: "Measure", description: "Track time saved, quality gained, and confidence built. Quantify the ROI." },
+    { title: "Choose", description: "Start with one useful, low-risk task and the AI tool your organization approves." },
+    { title: "Practice", description: "Work step by step with real examples: clear instructions, useful context, and the right output format." },
+    { title: "Verify", description: "Check facts, sources, calculations, tone, and sensitive details before anything is used or shared." },
+    { title: "Repeat", description: "Turn what works into a documented process with clear points for human review and approval." },
   ],
 };
 

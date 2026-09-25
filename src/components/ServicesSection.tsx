@@ -1,25 +1,25 @@
-import { User, Users, Building2, ArrowRight } from "lucide-react";
+import { User, Users, Building2, ArrowRight, Mail, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSiteContent } from "@/hooks/useSiteContent";
 
 const iconMap: Record<string, React.ElementType> = { User, Users, Building2 };
 
 const defaultIndividual = [
-  { name: "AI Work Starter", price: "$197", description: "90-minute 1:1 private session tailored to your role and industry. Includes 3–5 custom AI workflows, recording, notes, and 1 week follow-up.", icon: "User" },
-  { name: "4-Week Small Group Cohort", price: "$497", description: "4 weekly live sessions, max 8 participants. Hands-on exercises with your real work, peer community, certificate, and lifetime access to materials.", icon: "Users", featured: true },
-  { name: "Custom Coaching", price: "Custom", description: "Flexible schedule, tailored curriculum, ongoing 1:1 support, and progress tracking designed around your goals.", icon: "User" },
+  { name: "AI Work Starter", price: "$197", description: "A 90-minute private session focused on one real task. Build 3–5 reusable workflows, learn what to verify, and leave with a recording, notes, and one week of follow-up.", icon: "User" },
+  { name: "4-Week Small Group Cohort", price: "$497", description: "Four weekly live sessions for up to eight participants. Practice drafting, document review, research, and repeatable workflows using your real work.", icon: "Users", featured: true },
+  { name: "Custom Coaching", price: "Custom", description: "Individual support for your tools, responsibilities, and pace — including privacy decisions, source checking, and supervised task automation.", icon: "User" },
 ];
 
 const defaultCompany = [
-  { name: "Team Workshop", price: "$2,497", description: "Half-day interactive workshop for up to 20 participants. Customized to your team's workflows with AI policy overview and 30-day follow-up.", icon: "Building2" },
-  { name: "Workflow Design", price: "Custom", description: "Process audit, AI opportunity mapping, custom workflow design, team training, documentation, and quarterly optimization.", icon: "Building2" },
-  { name: "AI Enablement Program", price: "Custom", description: "Executive alignment, department-specific tracks, internal champion program, AI policy development, and 90-day dedicated support.", icon: "Building2", featured: true },
+  { name: "Team Workshop", price: "$2,497", description: "A half-day workshop for up to 20 people, tailored to approved tools and team workflows. Includes privacy guidance and a 30-day follow-up.", icon: "Building2" },
+  { name: "Workflow Design", price: "Custom", description: "Identify useful, repeatable tasks; define where people review and approve; then document and teach a safe working process.", icon: "Building2" },
+  { name: "AI Enablement Program", price: "Custom", description: "Role-specific training, internal champions, practical usage guidelines, and 90 days of support for responsible adoption.", icon: "Building2", featured: true },
 ];
 
 const defaults = {
   tagline: "Services",
-  headline: "Training designed for how you actually learn.",
-  subheadline: "No jargon. No condescension. Just practical AI skills built around your real work.",
+  headline: "Training built around the work you already do.",
+  subheadline: "Learn what to ask, what to check, what not to share, and when your judgment must take over.",
   individual_services: defaultIndividual,
   company_services: defaultCompany,
 };
@@ -66,10 +66,19 @@ const ServicesSection = () => {
           </div>
         </div>
 
-        <div className="text-center">
-          <Button variant="accent" size="lg" asChild>
-            <a href="#contact">Book a Free Consultation <ArrowRight className="ml-2 h-5 w-5" /></a>
-          </Button>
+        <div className="text-center space-y-4">
+          <p className="text-lg font-semibold text-foreground">Questions about fit, pricing, or team training?</p>
+          <div className="flex flex-col sm:flex-row justify-center gap-3">
+            <Button variant="accent" size="lg" asChild>
+              <a href="mailto:info@thesilvergap.com"><Mail className="mr-2 h-5 w-5" /> Email Us</a>
+            </Button>
+            <Button variant="outline" size="lg" asChild>
+              <a href="tel:+15619164420"><Phone className="mr-2 h-5 w-5" /> 561-916-4420</a>
+            </Button>
+            <Button variant="ghost" size="lg" asChild>
+              <a href="#contact">Send a Message <ArrowRight className="ml-2 h-5 w-5" /></a>
+            </Button>
+          </div>
         </div>
       </div>
     </section>

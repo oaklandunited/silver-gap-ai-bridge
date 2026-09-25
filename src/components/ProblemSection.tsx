@@ -1,12 +1,12 @@
 import { useSiteContent } from "@/hooks/useSiteContent";
 
 const defaults = {
-  headline: 'The people with the **most to gain** from AI are the **least supported** in learning it.',
-  body: "Most AI training moves too fast, uses too much jargon, and assumes you grew up with technology. But decades of professional judgment, relationships, and domain knowledge are exactly what make AI most powerful — when you know how to use it.",
+  headline: 'AI is changing the work. Your **judgment and experience** still lead it.',
+  body: "Most AI training focuses on features instead of the work in front of you. We slow down, use plain language, and practice on useful tasks — with privacy checks, source verification, and human review at every step.",
   stats: [
-    { stat: "72%", label: "of professionals 45+ feel anxious about AI at work" },
-    { stat: "3×", label: "productivity gains when AI is paired with deep expertise" },
-    { stat: "89%", label: "of our graduates use AI daily within 30 days" },
+    { stat: "Draft", label: "emails, reports, presentations, and first versions faster" },
+    { stat: "Review", label: "documents and research while checking sources and details" },
+    { stat: "Repeat", label: "useful workflows with clear human approval points" },
   ],
 };
 

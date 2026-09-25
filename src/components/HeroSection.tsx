@@ -4,13 +4,13 @@ import heroImage from "@/assets/hero-image.jpg";
 import { useSiteContent } from "@/hooks/useSiteContent";
 
 const defaults = {
-  tagline: "AI Training for Experienced Professionals",
-  headline: "Bridge the silver gap — turn experience into",
-  highlight: "leverage",
-  subheadline: "You have decades of expertise. We'll show you how AI amplifies it — step by step, jargon-free, and built around your real work.",
+  tagline: "Practical AI Training for Experienced Professionals",
+  headline: "Put your experience to work with",
+  highlight: "practical AI",
+  subheadline: "Learn to draft, research, review documents, and handle repeatable tasks with AI — while you stay the editor and decision-maker.",
   cta_primary: "Explore Training",
   cta_secondary: "How It Works",
-  trust_badges: ["No technical background needed", "100% satisfaction guarantee"],
+  trust_badges: ["No technical background needed", "Privacy and verification built in"],
 };
 
 const HeroSection = () => {
@@ -19,7 +19,7 @@ const HeroSection = () => {
   return (
     <section className="relative min-h-[90vh] flex items-center overflow-hidden pt-16">
       <div className="absolute inset-0">
-        <img src={heroImage} alt="Experienced professional using AI tools confidently" className="w-full h-full object-cover" loading="eager" />
+        <img src={heroImage} alt="Organized professional workspace for practical AI training" className="w-full h-full object-cover" loading="eager" />
         <div className="absolute inset-0 bg-gradient-to-r from-foreground/85 via-foreground/70 to-foreground/30" />
       </div>
 
@@ -30,7 +30,7 @@ const HeroSection = () => {
           </p>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] text-primary-foreground">
             {c.headline}{" "}
-            <span className="text-accent">{c.highlight}</span> with AI.
+            <span className="text-accent">{c.highlight}</span>.
           </h1>
           <p className="text-lg md:text-xl text-primary-foreground/80 leading-relaxed max-w-xl font-sans">
             {c.subheadline}
