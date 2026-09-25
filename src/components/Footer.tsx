@@ -1,7 +1,7 @@
 import { useSiteContent } from "@/hooks/useSiteContent";
 
 const defaults = {
-  tagline: "AI training built for experienced professionals.",
+  tagline: "Practical, privacy-first AI training for experienced professionals.",
   links: [
     { label: "Services", href: "#services" },
     { label: "FAQ", href: "#faq" },
@@ -11,7 +11,9 @@ const defaults = {
 
 const Footer = () => {
   const c = useSiteContent("footer", defaults);
+  const contact = useSiteContent("contact", { email: "info@thesilvergap.com", phone: "561-916-4420" });
   const links = Array.isArray(c.links) ? c.links : defaults.links;
+  const phoneDigits = String(contact.phone).replace(/\D/g, "");
 
   return (
     <footer className="bg-foreground px-6 py-12">
@@ -23,9 +25,9 @@ const Footer = () => {
             </p>
             <p className="text-sm text-primary-foreground/50 font-sans">{c.tagline}</p>
             <p className="text-sm text-primary-foreground/60 font-sans">
-              <a href="mailto:info@thesilvergap.com" className="hover:text-accent transition-colors">info@thesilvergap.com</a>
+              <a href={`mailto:${contact.email}`} className="hover:text-accent transition-colors">{contact.email}</a>
               <span className="mx-2 text-primary-foreground/30">·</span>
-              <a href="tel:+15619164420" className="hover:text-accent transition-colors">561-916-4420</a>
+              <a href={`tel:+1${phoneDigits}`} className="hover:text-accent transition-colors">{contact.phone}</a>
             </p>
           </div>
 
