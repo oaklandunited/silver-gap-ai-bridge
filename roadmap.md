@@ -14,6 +14,8 @@
 - [ ] Connect Instagram professional account to the Facebook Page (owner must complete in Meta)
 - [x] Prepare the Facebook/Instagram organic launch calendar and ready-to-paste captions
 - [ ] Upload profile designs and publish/schedule launch posts (owner action in Meta)
+- [ ] Connect project Git sync to the existing GitHub account (owner action in Project settings → Git)
+- [x] Revise the social kit with exact profile links and a ready-to-use posting calendar
 - [x] Add verified social links to the footer
 - [x] Expand and brand the downloadable AI Starter Kit
 - [x] Send a signup confirmation with the guide link and improve all email branding
