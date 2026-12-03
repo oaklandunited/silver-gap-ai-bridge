@@ -10,3 +10,8 @@
 - [ ] Fill in the About the Instructor placeholders (background, story, credentials)
 - [ ] First Facebook/Instagram campaign for the free AI Starter Kit (plan in Files: First campaign)
 - [ ] Real video lessons on the ChatGPT, Copilot and Gemini training pages (placeholders now)
+- [x] Prepare Facebook and Instagram branded profiles and starter posts
+- [ ] Connect Instagram professional account to the Facebook Page (owner must complete in Meta)
+- [x] Add verified social links to the footer
+- [x] Expand and brand the downloadable AI Starter Kit
+- [x] Send a signup confirmation with the guide link and improve all email branding

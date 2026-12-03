@@ -1,2 +1,5 @@
 
 - Public course pages (videos, slides, lesson plans) live in src/data/trainingCourses.ts and render at /training/:slug; slugs match workshops.slug. Why: static, fast, and links to the gated portal.
+- Starter Kit signups use a dedicated public function that validates input, saves the lead, and sends a fixed receipt keyed to the submission ID; email failure must not block the download. Why: retries should not duplicate leads or receipts.
+- Serve the fixed Starter Kit from public/downloads and mirror the identical file in public-assets for receipt emails. Why: same-origin browser downloads work reliably and email links work before frontend publication.
+- Account and app email templates share the email-brand frame. Why: consistent branding without changing authentication callback behavior.

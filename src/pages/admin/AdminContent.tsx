@@ -103,6 +103,9 @@ const sectionSchemas: Record<string, { label: string; fields: { key: string; lab
   footer: {
     label: "Footer",
     fields: [
+      { key: "facebook_url", label: "Facebook profile URL", type: "text" },
+      { key: "instagram_url", label: "Instagram profile URL (leave empty until created)", type: "text" },
+      { key: "linkedin_url", label: "LinkedIn profile URL", type: "text" },
       { key: "links", label: 'Nav links JSON: [{"label":"...","href":"..."}]', type: "textarea" },
     ],
   },

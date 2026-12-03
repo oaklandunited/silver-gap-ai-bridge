@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,10 +6,10 @@ import { Input } from "@/components/ui/input";
 import { CheckCircle, Shield, Lightbulb, Download } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { trackMetaLead } from "@/lib/metaPixel";
+import Footer from "@/components/Footer";
+import { Wordmark } from "@/components/Wordmark";
 
-const PDF_URL = supabase.storage
-  .from("public-assets")
-  .getPublicUrl("AI_Starter_Kit_The_Silver_Gap.pdf").data.publicUrl;
+const PDF_URL = "/downloads/AI_Starter_Kit_The_Silver_Gap.pdf";
 
 const EMAIL_REGEX = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -69,6 +69,9 @@ const AIStarterKit = () => {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [emailSent, setEmailSent] = useState(false);
+  const [website, setWebsite] = useState("");
+  const submissionId = useRef(crypto.randomUUID());
 
   const handleSignup = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -87,18 +90,22 @@ const AIStarterKit = () => {
     }
 
     setSubmitting(true);
-    const { error: insertError } = await supabase
-      .from("leads")
-      .insert({ name: trimmedName, email: trimmedEmail, source: "ai_starter_kit" });
-    setSubmitting(false);
-
-    if (insertError) {
+    try {
+      const { data, error: signupError } = await supabase.functions.invoke("starter-kit-signup", {
+        body: { name: trimmedName, email: trimmedEmail, submissionId: submissionId.current, website },
+      });
+      if (signupError || !data?.ok) {
+        setError("We couldn't save your signup right now. Please try again.");
+        return;
+      }
+      setEmailSent(data.emailSent === true);
+      setSubmitted(true);
+      await trackMetaLead();
+    } catch {
       setError("We couldn't save your signup right now. Please try again.");
-      return;
+    } finally {
+      setSubmitting(false);
     }
-
-    setSubmitted(true);
-    await trackMetaLead();
   };
 
   return (
@@ -106,7 +113,7 @@ const AIStarterKit = () => {
     <header className="border-b border-border bg-card">
       <div className="container mx-auto flex items-center justify-between h-16 px-6">
         <Link to="/" className="font-serif text-xl font-bold tracking-tight text-foreground">
-          The Silver <span className="text-orange">Gap</span>
+          <Wordmark />
         </Link>
         <Button variant="accent" size="sm" asChild>
           <Link to="/auth">Sign In</Link>
@@ -119,7 +126,7 @@ const AIStarterKit = () => {
         <p className="text-sm font-semibold uppercase tracking-widest text-accent font-sans">Free Resource</p>
         <h1 className="text-4xl font-bold font-serif text-foreground">AI Starter Kit</h1>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          Everything you need to start using AI confidently — 10 safe use-cases, privacy guidelines, and our proven 3-step prompt formula.
+          A 12-page practical guide with 10 safe starting workflows, privacy guidelines, copy-ready prompts, and a seven-day practice plan.
         </p>
       </div>
 
@@ -127,7 +134,7 @@ const AIStarterKit = () => {
       <Card className="border-accent/30 bg-card">
         <CardHeader>
           <CardTitle className="text-xl font-serif text-foreground">
-            Download the Free One-Page PDF Guide
+            Download the Free 12-Page PDF Guide
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -138,17 +145,25 @@ const AIStarterKit = () => {
                 You're all set! Your PDF is ready to download.
               </p>
               <Button variant="accent" size="lg" asChild>
-                <a href={PDF_URL} target="_blank" rel="noopener noreferrer" download="AI_Starter_Kit_The_Silver_Gap.pdf">
+                <a href={PDF_URL} download="AI_Starter_Kit_The_Silver_Gap.pdf">
                   <Download className="h-4 w-4 mr-2" />
                   Download AI Starter Kit (PDF)
                 </a>
               </Button>
+              <p role="status" className="text-muted-foreground">
+                {emailSent ? "We’ve also sent a confirmation with your guide link. Check your inbox and spam folder." : "Your signup is saved, but we couldn’t send the email confirmation. Download your guide here, or contact info@thesilvergap.com for help."}
+              </p>
             </div>
           ) : (
             <form onSubmit={handleSignup} className="space-y-4" noValidate>
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="starter-kit-website">Website</label>
+                <input id="starter-kit-website" value={website} onChange={e => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" />
+              </div>
               <p className="text-sm text-muted-foreground">
                 Enter your name and email to unlock the printable PDF version of the AI Starter Kit.
               </p>
+              <p className="text-sm text-muted-foreground">We’ll email your guide link and save your request. <Link to="/privacy" className="underline">Privacy Policy</Link></p>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label htmlFor="starter-kit-name" className="text-sm font-medium text-foreground">
@@ -308,6 +323,7 @@ const AIStarterKit = () => {
         </div>
       </div>
     </main>
+    <Footer />
   </div>
   );
 };

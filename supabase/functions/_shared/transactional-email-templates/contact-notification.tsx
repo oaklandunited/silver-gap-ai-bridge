@@ -1,5 +1,6 @@
 /// <reference types="npm:@types/react@18.3.1" />
 import * as React from 'npm:react@18.3.1'
+import { BrandHeader, BrandFooter, emailStyles } from '../email-brand/frame.tsx'
 import {
   Body,
   Container,
@@ -29,7 +30,7 @@ const ContactNotificationEmail = ({
     <Preview>New contact inquiry from {name} on The Silver Gap</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Text style={eyebrow}>THE SILVER GAP</Text>
+        <BrandHeader />
         <Heading style={heading}>New contact inquiry</Heading>
         <Text style={metaText}>
           <strong>Name:</strong> {name}
@@ -45,6 +46,7 @@ const ContactNotificationEmail = ({
         <Text style={footerNote}>
           Reply directly to this email to respond to {name}.
         </Text>
+        <BrandFooter />
       </Container>
     </Body>
   </Html>
@@ -87,6 +89,7 @@ const eyebrow = {
 }
 
 const heading = {
+  ...emailStyles.heading,
   fontSize: '24px',
   fontWeight: '700' as const,
   color: '#171d26',
@@ -95,7 +98,7 @@ const heading = {
 }
 
 const metaText = {
-  fontSize: '15px',
+  fontSize: '18px',
   lineHeight: '1.5',
   color: '#171d26',
   margin: '0 0 6px',
@@ -123,7 +126,7 @@ const messageLabel = {
 }
 
 const messageText = {
-  fontSize: '15px',
+  fontSize: '18px',
   lineHeight: '1.6',
   color: '#171d26',
   margin: '0',
@@ -131,7 +134,7 @@ const messageText = {
 }
 
 const footerNote = {
-  fontSize: '13px',
+  fontSize: '16px',
   color: '#64748b',
   margin: '20px 0 0',
 }

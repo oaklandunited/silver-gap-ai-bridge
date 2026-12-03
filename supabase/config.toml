@@ -7,3 +7,5 @@ project_id = "gbcnszsfanvvgfzybzrh"
     verify_jwt = false
   [functions.send-contact-email]
     verify_jwt = false
+  [functions.starter-kit-signup]
+    verify_jwt = false
