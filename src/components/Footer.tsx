@@ -1,4 +1,6 @@
+import { Link } from "react-router-dom";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import { openCookieSettings } from "@/components/CookieConsentBanner";
 
 const defaults = {
   tagline: "Practical, privacy-first AI training for experienced professionals.",
@@ -31,12 +33,22 @@ const Footer = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-6">
             {links.map((link: any) => (
               <a key={link.label} href={link.href} className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors font-sans">
                 {link.label}
               </a>
             ))}
+            <Link to="/privacy" className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors font-sans">
+              Privacy Policy
+            </Link>
+            <button
+              type="button"
+              onClick={openCookieSettings}
+              className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors font-sans"
+            >
+              Cookie settings
+            </button>
           </div>
         </div>
 
