@@ -23,10 +23,7 @@ const FAQSection = () => {
   return (
     <section id="faq" className="section-padding">
       <div className="container mx-auto max-w-3xl space-y-12">
-        <div className="text-center space-y-4">
-          <p className="text-sm font-semibold uppercase tracking-widest text-accent font-sans">{c.tagline}</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground">{c.headline}</h2>
-        </div>
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-tight">{c.headline}</h2>
 
         <Accordion type="single" collapsible className="w-full space-y-3">
           {items.map((faq: any, i: number) => (

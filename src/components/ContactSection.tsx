@@ -9,10 +9,10 @@ import { useSiteContent } from "@/hooks/useSiteContent";
 const defaults = {
   tagline: "Get Started",
   headline: "Ready to bridge the gap?",
-  body: "Book a free 15-minute consultation. We'll discuss your goals and recommend the right training path — no pressure, no jargon.",
+  body: "Book a free 15-minute consultation. We'll discuss your goals and recommend the right training path, with no pressure and no jargon.",
   email: "info@thesilvergap.com",
   phone: "(561) 916-5554",
-  phone_text: "Call or text (561) 916-5554 — we answer within 24 hours",
+  phone_text: "Call or text (561) 916-5554. We answer within 24 hours.",
 };
 
 const ContactSection = () => {
@@ -36,9 +36,8 @@ const ContactSection = () => {
         <div className="grid lg:grid-cols-2 gap-16">
           <div className="space-y-8">
             <div className="space-y-4">
-              <p className="text-sm font-semibold uppercase tracking-widest text-accent font-sans">{c.tagline}</p>
-              <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground">{c.headline}</h2>
-              <p className="text-primary-foreground/70 font-sans leading-relaxed text-lg">{c.body}</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground leading-tight">{c.headline}</h2>
+              <p className="text-primary-foreground/75 font-sans leading-relaxed text-base max-w-[52ch]">{c.body}</p>
             </div>
 
             <div className="space-y-4">
@@ -57,10 +56,10 @@ const ContactSection = () => {
 
             <div className="bg-sidebar-accent rounded-lg p-6 space-y-3">
               <p className="font-bold text-primary-foreground font-serif">Free Resource</p>
-              <p className="text-sm text-primary-foreground/70 font-sans">Explore our AI Starter Kit — 10 safe first use-cases, 5 privacy do's and don'ts, and our 3-step prompt formula.</p>
-              <Button variant="accent" size="sm" asChild>
-                <a href="/ai-starter-kit">Open AI Starter Kit <ArrowRight className="ml-2 h-4 w-4" /></a>
-              </Button>
+              <p className="text-sm text-primary-foreground/75 font-sans">Explore our AI Starter Kit with 10 safe first use-cases, 5 privacy do's and don'ts, and our 3-step prompt formula.</p>
+              <a href="/ai-starter-kit" className="inline-flex items-center text-sm font-medium text-accent hover:underline underline-offset-4">
+                Open AI Starter Kit <ArrowRight className="ml-2 h-4 w-4" />
+              </a>
             </div>
           </div>
 

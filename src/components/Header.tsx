@@ -1,12 +1,12 @@
-import { useState } from "react";
-import { Menu, X, LogIn } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
   { label: "Services", href: "#services" },
-  { label: "How It Works", href: "#methodology" },
-  { label: "Testimonials", href: "#testimonials" },
+  { label: "How it works", href: "#methodology" },
+  { label: "What you'll practice", href: "#testimonials" },
   { label: "FAQ", href: "#faq" },
   { label: "AI Starter Kit", href: "/ai-starter-kit" },
 ];
@@ -14,32 +14,69 @@ const navLinks = [
 const Header = () => {
   const { user } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const overHero = !scrolled && !mobileOpen;
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow] duration-200 ease-out ${
+        overHero
+          ? "bg-transparent border-b border-transparent"
+          : "bg-background/95 backdrop-blur-md border-b border-border shadow-sm"
+      }`}
+    >
       <div className="container mx-auto flex items-center justify-between h-16 px-6">
-        <a href="#" className="font-serif text-xl font-bold tracking-tight text-foreground">
+        <a
+          href="#"
+          className={`font-serif text-2xl font-bold tracking-tight transition-colors duration-200 ${
+            overHero ? "text-primary-foreground" : "text-foreground"
+          }`}
+        >
           The Silver <span className="text-orange">Gap</span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-7">
           {navLinks.map((l) => (
-            <a key={l.href} href={l.href} className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+            <a
+              key={l.href}
+              href={l.href}
+              className={`text-sm font-medium transition-colors duration-200 ${
+                overHero
+                  ? "text-primary-foreground/85 hover:text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
               {l.label}
             </a>
           ))}
+          <a
+            href={user ? "/dashboard" : "/auth"}
+            className={`text-sm font-medium transition-colors duration-200 ${
+              overHero
+                ? "text-primary-foreground/85 hover:text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {user ? "Portal" : "Sign in"}
+          </a>
           <Button variant="accent" size="sm" asChild>
-            <a href="#contact">Get Started</a>
-          </Button>
-          <Button variant="outline" size="sm" asChild>
-            <a href={user ? "/dashboard" : "/auth"} className="flex items-center gap-1.5">
-              <LogIn className="h-3.5 w-3.5" />
-              {user ? "Dashboard" : "Log In"}
-            </a>
+            <a href="#contact">Get started</a>
           </Button>
         </nav>
 
-        <button className="md:hidden text-foreground" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">
+        <button
+          className={`md:hidden transition-colors duration-200 ${overHero ? "text-primary-foreground" : "text-foreground"}`}
+          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label="Toggle menu"
+        >
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
@@ -51,14 +88,11 @@ const Header = () => {
               {l.label}
             </a>
           ))}
+          <a href={user ? "/dashboard" : "/auth"} onClick={() => setMobileOpen(false)} className="block text-base font-medium text-muted-foreground hover:text-foreground">
+            {user ? "Portal" : "Sign in"}
+          </a>
           <Button variant="accent" className="w-full" asChild>
-            <a href="#contact" onClick={() => setMobileOpen(false)}>Get Started</a>
-          </Button>
-          <Button variant="outline" className="w-full" asChild>
-            <a href={user ? "/dashboard" : "/auth"} onClick={() => setMobileOpen(false)} className="flex items-center justify-center gap-1.5">
-              <LogIn className="h-3.5 w-3.5" />
-              {user ? "Dashboard" : "Log In"}
-            </a>
+            <a href="#contact" onClick={() => setMobileOpen(false)}>Get started</a>
           </Button>
         </div>
       )}

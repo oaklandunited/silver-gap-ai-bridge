@@ -1,13 +1,12 @@
-import { User, Users, Building2, ArrowRight, Mail, Phone } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSiteContent } from "@/hooks/useSiteContent";
 
-const iconMap: Record<string, React.ElementType> = { User, Users, Building2 };
-
 const defaultIndividual = [
-  { name: "AI Work Starter", price: "$197", description: "A 90-minute private session focused on one real task. Build 3–5 reusable workflows, learn what to verify, and leave with a recording, notes, and one week of follow-up.", icon: "User" },
+  { name: "AI Work Starter", price: "$197", description: "A 90-minute private session focused on one real task. Build 3 to 5 reusable workflows, learn what to verify, and leave with a recording, notes, and one week of follow-up.", icon: "User" },
   { name: "4-Week Small Group Cohort", price: "$497", description: "Four weekly live sessions for up to eight participants. Practice drafting, document review, research, and repeatable workflows using your real work.", icon: "Users", featured: true },
-  { name: "Custom Coaching", price: "Custom", description: "Individual support for your tools, responsibilities, and pace — including privacy decisions, source checking, and supervised task automation.", icon: "User" },
+  { name: "Custom Coaching", price: "Custom", description: "Individual support for your tools, responsibilities, and pace, including privacy decisions, source checking, and supervised task automation.", icon: "User" },
 ];
 
 const defaultCompany = [
@@ -24,61 +23,92 @@ const defaults = {
   company_services: defaultCompany,
 };
 
-const ServiceCard = ({ name, price, description, icon, featured }: any) => {
-  const Icon = iconMap[icon] || User;
-  return (
-    <div className={`rounded-lg p-8 space-y-4 transition-all border ${featured ? "border-accent bg-card shadow-lg scale-[1.02]" : "border-border bg-card hover:shadow-md"}`}>
-      <div className={`inline-flex items-center justify-center w-12 h-12 rounded-lg ${featured ? "bg-accent text-accent-foreground" : "bg-secondary text-secondary-foreground"}`}>
-        <Icon className="h-6 w-6" />
-      </div>
-      <h3 className="text-xl font-bold font-serif text-card-foreground">{name}</h3>
-      <p className="text-2xl font-bold font-serif text-accent">{price}</p>
-      <p className="text-muted-foreground font-sans leading-relaxed text-[0.95rem]">{description}</p>
+const ServiceCard = ({ name, price, description, featured }: any) => (
+  <div
+    className={`rounded-lg p-8 space-y-4 transition-[border-color,box-shadow] duration-200 ease-out border ${
+      featured ? "border-accent bg-card shadow-md" : "border-border bg-card hover:border-foreground/25"
+    }`}
+  >
+    <div className="flex items-baseline justify-between gap-4">
+      <h3 className="text-base font-bold font-serif text-card-foreground">{name}</h3>
+      <p className="text-base font-bold font-sans tabular-nums text-accent shrink-0">{price}</p>
     </div>
-  );
-};
+    <p className="text-base text-muted-foreground font-sans leading-relaxed">{description}</p>
+  </div>
+);
 
 const ServicesSection = () => {
   const c = useSiteContent("services", defaults);
+  const [audience, setAudience] = useState<"individual" | "company">("individual");
   const individual = Array.isArray(c.individual_services) ? c.individual_services : defaultIndividual;
   const company = Array.isArray(c.company_services) ? c.company_services : defaultCompany;
+  const activeList = audience === "individual" ? individual : company;
 
   return (
     <section id="services" className="section-padding">
-      <div className="container mx-auto max-w-6xl space-y-16">
-        <div className="text-center space-y-4">
-          <p className="text-sm font-semibold uppercase tracking-widest text-accent font-sans">{c.tagline}</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground">{c.headline}</h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto font-sans">{c.subheadline}</p>
-        </div>
+      <div className="container mx-auto max-w-6xl space-y-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="max-w-[58ch] space-y-3">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-tight">{c.headline}</h2>
+            <p className="text-base text-muted-foreground font-sans leading-relaxed">{c.subheadline}</p>
+          </div>
 
-        <div className="space-y-6">
-          <h3 className="text-xl font-bold text-foreground font-serif">For Individuals</h3>
-          <div className="grid md:grid-cols-3 gap-6">
-            {individual.map((s: any) => <ServiceCard key={s.name} {...s} />)}
+          <div
+            role="tablist"
+            aria-label="Training audience"
+            className="inline-flex rounded-lg bg-secondary p-1 self-start md:self-auto"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={audience === "individual"}
+              onClick={() => setAudience("individual")}
+              className={`px-4 py-2 text-sm font-medium rounded-md transition-[background-color,color] duration-150 ${
+                audience === "individual"
+                  ? "bg-card text-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              For individuals
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={audience === "company"}
+              onClick={() => setAudience("company")}
+              className={`px-4 py-2 text-sm font-medium rounded-md transition-[background-color,color] duration-150 ${
+                audience === "company"
+                  ? "bg-card text-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              For companies
+            </button>
           </div>
         </div>
 
-        <div className="space-y-6">
-          <h3 className="text-xl font-bold text-foreground font-serif">For Companies</h3>
-          <div className="grid md:grid-cols-3 gap-6">
-            {company.map((s: any) => <ServiceCard key={s.name} {...s} />)}
-          </div>
+        <div className="grid md:grid-cols-3 gap-6">
+          {activeList.map((s: any) => <ServiceCard key={s.name} {...s} />)}
         </div>
 
-        <div className="text-center space-y-4">
-          <p className="text-lg font-semibold text-foreground">Questions about fit, pricing, or team training?</p>
-          <div className="flex flex-col sm:flex-row justify-center gap-3">
-            <Button variant="accent" size="lg" asChild>
-              <a href="mailto:info@thesilvergap.com"><Mail className="mr-2 h-5 w-5" /> Email Us</a>
-            </Button>
-            <Button variant="outline" size="lg" asChild>
-              <a href="tel:+15619165554"><Phone className="mr-2 h-5 w-5" /> (561) 916-5554</a>
-            </Button>
-            <Button variant="ghost" size="lg" asChild>
-              <a href="#contact">Send a Message <ArrowRight className="ml-2 h-5 w-5" /></a>
-            </Button>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-border pt-8">
+          <div className="space-y-1">
+            <p className="text-base font-semibold text-foreground">Questions about fit, pricing, or team training?</p>
+            <p className="text-sm text-muted-foreground font-sans">
+              Email{" "}
+              <a href="mailto:info@thesilvergap.com" className="text-foreground underline underline-offset-4 hover:text-accent transition-colors">
+                info@thesilvergap.com
+              </a>{" "}
+              or call{" "}
+              <a href="tel:+15619165554" className="text-foreground underline underline-offset-4 hover:text-accent transition-colors">
+                (561) 916-5554
+              </a>
+              .
+            </p>
           </div>
+          <Button variant="accent" size="lg" asChild>
+            <a href="#contact">Book a consultation <ArrowRight className="ml-2 h-5 w-5" /></a>
+          </Button>
         </div>
       </div>
     </section>
