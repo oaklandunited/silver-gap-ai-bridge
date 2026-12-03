@@ -5,6 +5,8 @@
 - [x] Review all site content for current AI trends and update copy
 - [x] Prominent email + phone CTAs on homepage, services, pricing, and training sections
 - [x] About the Instructor section with clearly marked placeholders
-- [ ] Super admin page: sections for imagery, content, theming, and branding
-- [ ] Make ai.legaltechnology@gmail.com the only super admin (only that account can open the page)
+- [x] Owner area for imagery, content, theming, and branding (admin/super)
+- [x] Only ai.legaltechnology@gmail.com can open the owner area
+- [ ] Fill in the About the Instructor placeholders (background, story, credentials)
 - [ ] First Facebook/Instagram campaign for the free AI Starter Kit (plan in Files: First campaign)
+- [ ] Real video lessons on the ChatGPT, Copilot and Gemini training pages (placeholders now)
