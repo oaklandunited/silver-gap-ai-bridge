@@ -14,6 +14,37 @@ export type Database = {
   }
   public: {
     Tables: {
+      contact_submissions: {
+        Row: {
+          created_at: string
+          email: string
+          email_sent: boolean
+          first_name: string
+          id: string
+          last_name: string
+          message: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          email_sent?: boolean
+          first_name: string
+          id?: string
+          last_name: string
+          message: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          email_sent?: boolean
+          first_name?: string
+          id?: string
+          last_name?: string
+          message?: string
+        }
+        Relationships: []
+      }
       enrollments: {
         Row: {
           enrolled_at: string

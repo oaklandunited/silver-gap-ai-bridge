@@ -21,6 +21,7 @@ import AdminOverview from "./pages/admin/AdminOverview";
 import AdminWorkshops from "./pages/admin/AdminWorkshops";
 import AdminMaterials from "./pages/admin/AdminMaterials";
 import AdminStudents from "./pages/admin/AdminStudents";
+import AdminMessages from "./pages/admin/AdminMessages";
 import AdminContent from "./pages/admin/AdminContent";
 import AdminSuper from "./pages/admin/AdminSuper";
 import { useSiteSettings } from "@/lib/siteSettings";
@@ -82,6 +83,7 @@ const App = () => (
                 <Route path="workshops" element={<AdminWorkshops />} />
                 <Route path="workshops/:workshopId/materials" element={<AdminMaterials />} />
                 <Route path="students" element={<AdminStudents />} />
+                <Route path="messages" element={<AdminMessages />} />
                 <Route path="content" element={<AdminContent />} />
                 <Route path="super" element={<AdminSuper />} />
               </Route>

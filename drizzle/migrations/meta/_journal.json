@@ -22,6 +22,13 @@
       "when": 1796326310633,
       "tag": "0002_restrict_site_settings_public_select",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796330437841,
+      "tag": "0003_save_contact_submissions",
+      "breakpoints": true
     }
   ]
 }

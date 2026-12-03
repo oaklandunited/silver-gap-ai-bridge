@@ -1,4 +1,4 @@
-import { LayoutDashboard, BookOpen, Users, FileText, LogOut, ShieldCheck } from "lucide-react";
+import { LayoutDashboard, BookOpen, Users, FileText, LogOut, ShieldCheck, Mail } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useAuth } from "@/hooks/useAuth";
 import { useSuperAdmin } from "@/hooks/useSuperAdmin";
@@ -21,6 +21,7 @@ const navItems = [
   { title: "Overview", url: "/admin", icon: LayoutDashboard },
   { title: "Workshops", url: "/admin/workshops", icon: BookOpen },
   { title: "Students", url: "/admin/students", icon: Users },
+  { title: "Contact Messages", url: "/admin/messages", icon: Mail },
   { title: "Site Content", url: "/admin/content", icon: FileText },
 ];
 

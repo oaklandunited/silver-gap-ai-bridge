@@ -19,3 +19,5 @@
 - [x] Add verified social links to the footer
 - [x] Expand and brand the downloadable AI Starter Kit
 - [x] Send a signup confirmation with the guide link and improve all email branding
+- [x] Save contact messages before emailing and show them in the admin area
+- [x] Verify a contact submission is saved and its owner notification sends

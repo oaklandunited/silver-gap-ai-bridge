@@ -3,3 +3,4 @@
 - Starter Kit signups use a dedicated public function that validates input, saves the lead, and sends a fixed receipt keyed to the submission ID; email failure must not block the download. Why: retries should not duplicate leads or receipts.
 - Serve the fixed Starter Kit from public/downloads and mirror the identical file in public-assets for receipt emails. Why: same-origin browser downloads work reliably and email links work before frontend publication.
 - Account and app email templates share the email-brand frame. Why: consistent branding without changing authentication callback behavior.
+- Contact submissions are saved server-side before fixed owner notifications; submission IDs deduplicate retries and admins read them in Contact Messages. Why: email failures must not lose inquiries or expose visitor details publicly.

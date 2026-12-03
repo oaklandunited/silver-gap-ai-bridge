@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -20,6 +20,7 @@ const defaults = {
 const ContactSection = () => {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+  const submissionId = useRef(crypto.randomUUID());
   const c = useSiteContent("contact", defaults);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -32,10 +33,11 @@ const ContactSection = () => {
       email: String(formData.get("email") ?? "").trim(),
       message: String(formData.get("message") ?? "").trim(),
       website: String(formData.get("website") ?? "").trim(),
+      submissionId: submissionId.current,
     };
 
     setLoading(true);
-    const { error } = await supabase.functions.invoke("send-contact-email", {
+    const { data, error } = await supabase.functions.invoke("send-contact-email", {
       body: payload,
     });
     setLoading(false);
@@ -51,7 +53,8 @@ const ContactSection = () => {
       return;
     }
 
-    toast({ title: "Message sent!", description: "We'll get back to you within 24 hours." });
+    toast({ title: "Message received!", description: data?.sent ? "Your message is saved and The Silver Gap has been emailed." : "Your message is saved for The Silver Gap to review." });
+    submissionId.current = crypto.randomUUID();
     form.reset();
   };
 
