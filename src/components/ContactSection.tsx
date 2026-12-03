@@ -5,6 +5,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Mail, Phone, ArrowRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import { FunctionsHttpError } from "@supabase/supabase-js";
+import { supabase } from "@/integrations/supabase/client";
 
 const defaults = {
   tagline: "Get Started",
@@ -20,14 +22,37 @@ const ContactSection = () => {
   const [loading, setLoading] = useState(false);
   const c = useSiteContent("contact", defaults);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const payload = {
+      firstName: String(formData.get("firstName") ?? "").trim(),
+      lastName: String(formData.get("lastName") ?? "").trim(),
+      email: String(formData.get("email") ?? "").trim(),
+      message: String(formData.get("message") ?? "").trim(),
+      website: String(formData.get("website") ?? "").trim(),
+    };
+
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      toast({ title: "Message sent!", description: "We'll get back to you within 24 hours." });
-      (e.target as HTMLFormElement).reset();
-    }, 1000);
+    const { error } = await supabase.functions.invoke("send-contact-email", {
+      body: payload,
+    });
+    setLoading(false);
+
+    if (error) {
+      const details = error instanceof FunctionsHttpError ? await error.context.text() : error.message;
+      console.error("send-contact-email failed:", details);
+      toast({
+        title: "Could not send message",
+        description: "Please try again or email info@thesilvergap.com directly.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    toast({ title: "Message sent!", description: "We'll get back to you within 24 hours." });
+    form.reset();
   };
 
   return (
@@ -68,20 +93,20 @@ const ContactSection = () => {
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <label className="text-sm font-medium text-card-foreground font-sans">First Name</label>
-                <Input required placeholder="Jane" maxLength={100} />
+                <Input name="firstName" required placeholder="Jane" maxLength={100} />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium text-card-foreground font-sans">Last Name</label>
-                <Input required placeholder="Doe" maxLength={100} />
+                <Input name="lastName" required placeholder="Doe" maxLength={100} />
               </div>
             </div>
             <div className="space-y-2">
               <label className="text-sm font-medium text-card-foreground font-sans">Email</label>
-              <Input required type="email" placeholder="jane@company.com" maxLength={255} />
+              <Input name="email" required type="email" placeholder="jane@company.com" maxLength={255} />
             </div>
             <div className="space-y-2">
               <label className="text-sm font-medium text-card-foreground font-sans">What are you looking for?</label>
-              <Textarea required placeholder="Tell us about your goals..." maxLength={1000} rows={4} />
+              <Textarea name="message" required placeholder="Tell us about your goals..." maxLength={1000} rows={4} />
             </div>
             <Button type="submit" variant="accent" className="w-full" disabled={loading}>
               {loading ? "Sending..." : "Send Message"}
