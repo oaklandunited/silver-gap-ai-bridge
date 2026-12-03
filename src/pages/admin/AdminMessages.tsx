@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { useWebMCP } from "use-webmcp-tool";
 import { supabase } from "@/integrations/supabase/client";
+import { runWebMCPTool } from "@/lib/webmcp-telemetry";
 import { Button } from "@/components/ui/button";
 import { Mail, RefreshCw } from "lucide-react";
 
@@ -23,6 +25,21 @@ export default function AdminMessages() {
     setLoading(false);
   };
   useEffect(() => { void load(); }, []);
+  useWebMCP({
+    name: "list_contact_messages", description: "List contact messages currently shown on this admin page.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, untrustedContentHint: true },
+    execute: () => runWebMCPTool("list_contact_messages", () => {
+      if (loading) return "Messages are loading.";
+      if (error) throw new Error(error);
+      return messages.length ? messages.map(item => `${item.id}: ${item.first_name} ${item.last_name} <${item.email}> — ${item.message}`).join("\n") : "No contact messages shown.";
+    }),
+  });
+  useWebMCP({
+    name: "refresh_contact_messages", description: "Reload the contact messages on this admin page.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    execute: () => runWebMCPTool("refresh_contact_messages", async () => { await load(); return "Messages refreshed."; }),
+  });
   return <div className="space-y-6">
     <div className="flex items-center justify-between gap-4">
       <h1 className="text-2xl font-bold font-serif text-foreground">Contact Messages</h1>

@@ -15,6 +15,7 @@ import AIStarterKit from "./pages/AIStarterKit";
 import AskCoach from "./pages/AskCoach";
 import Training from "./pages/Training";
 import Privacy from "./pages/Privacy";
+import OAuthConsent from "./pages/OAuthConsent";
 import NotFound from "./pages/NotFound";
 import { AdminLayout } from "./components/admin/AdminLayout";
 import AdminOverview from "./pages/admin/AdminOverview";
@@ -76,6 +77,7 @@ const App = () => (
               <Route path="/ask-coach" element={<AskCoach />} />
               <Route path="/training/:slug" element={<Training />} />
               <Route path="/privacy" element={<Privacy />} />
+              <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
 
               {/* Admin routes */}
               <Route path="/admin" element={<AdminLayout />}>

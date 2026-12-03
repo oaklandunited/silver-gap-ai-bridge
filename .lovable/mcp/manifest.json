@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "sdk_version": "3.6.2",
+  "path": "/functions/v1/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://gbcnszsfanvvgfzybzrh.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "silver-gap-ai",
+      "version": "0.1.0",
+      "title": "Silver Gap AI"
+    },
+    "tools": [
+      {
+        "name": "list_workshops",
+        "title": "List workshops",
+        "description": "List available workshops with descriptions and prices.",
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_my_enrollments",
+        "title": "My workshop enrollments",
+        "description": "Read the signed-in student's workshop enrollments and status.",
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "read_workshop_materials",
+        "title": "Read workshop materials",
+        "description": "Read lesson materials for a workshop allowed by the caller's enrollment or admin permissions.",
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "workshop_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Workshop ID from list_workshops or list_my_enrollments."
+            }
+          },
+          "required": [
+            "workshop_id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_contact_messages",
+        "title": "Read contact messages",
+        "description": "Read recent contact inquiries; only app admins can use this tool.",
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25,
+              "default": 10,
+              "description": "Number of recent messages to read, up to 25."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}

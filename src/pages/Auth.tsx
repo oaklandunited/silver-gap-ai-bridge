@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { oauthReturnPath } from "@/lib/oauth-return-path";
 import { useAuth } from "@/hooks/useAuth";
 import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,10 @@ const Auth = () => {
   const [loading, setLoading] = useState(false);
   const { signIn, signUp } = useAuth();
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const requestedNext = params.get("next");
+  const next = requestedNext ? oauthReturnPath(requestedNext) : "/dashboard";
+  const nextUrl = new URL(next, window.location.origin).href;
   const { toast } = useToast();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -24,7 +29,7 @@ const Auth = () => {
     setLoading(true);
 
     if (isSignUp) {
-      const { error } = await signUp(email, password, fullName);
+      const { error } = await signUp(email, password, fullName, next);
       if (error) {
         toast({ title: "Sign up failed", description: error.message, variant: "destructive" });
       } else {
@@ -35,7 +40,8 @@ const Auth = () => {
       if (error) {
         toast({ title: "Sign in failed", description: error.message, variant: "destructive" });
       } else {
-        navigate("/dashboard");
+        if (next.startsWith("/.lovable/oauth/consent")) window.location.assign(next);
+        else navigate(next);
       }
     }
     setLoading(false);
@@ -87,7 +93,7 @@ const Auth = () => {
               className="w-full"
               onClick={async () => {
                 const { error } = await lovable.auth.signInWithOAuth("google", {
-                  redirect_uri: window.location.origin,
+                  redirect_uri: nextUrl,
                 });
                 if (error) toast({ title: "Google sign-in failed", description: String(error), variant: "destructive" });
               }}
@@ -101,7 +107,7 @@ const Auth = () => {
               className="w-full"
               onClick={async () => {
                 const { error } = await lovable.auth.signInWithOAuth("apple", {
-                  redirect_uri: window.location.origin,
+                  redirect_uri: nextUrl,
                 });
                 if (error) toast({ title: "Apple sign-in failed", description: String(error), variant: "destructive" });
               }}

@@ -21,3 +21,5 @@
 - [x] Send a signup confirmation with the guide link and improve all email branding
 - [x] Save contact messages before emailing and show them in the admin area
 - [x] Verify a contact submission is saved and its owner notification sends
+- [ ] Add protected MCP access, consent, and browser-local read tools
+- [ ] Verify agent integration configuration and prepare publication
