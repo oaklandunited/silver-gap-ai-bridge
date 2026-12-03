@@ -11,8 +11,8 @@ const defaults = {
   headline: "Ready to bridge the gap?",
   body: "Book a free 15-minute consultation. We'll discuss your goals and recommend the right training path — no pressure, no jargon.",
   email: "info@thesilvergap.com",
-  phone: "561-916-4420",
-  phone_text: "Call or text 561-916-4420 — we answer within 24 hours",
+  phone: "(561) 916-5554",
+  phone_text: "Call or text (561) 916-5554 — we answer within 24 hours",
 };
 
 const ContactSection = () => {
@@ -48,8 +48,8 @@ const ContactSection = () => {
               </div>
               <div className="flex items-center gap-3 text-primary-foreground/80">
                 <Phone className="h-5 w-5 text-accent" />
-                <a href={`tel:+1${String((c as any).phone || "561-916-4420").replace(/\D/g, "")}`} className="font-sans hover:text-accent transition-colors">
-                  {(c as any).phone || "561-916-4420"}
+                <a href={`tel:+1${String((c as any).phone || "(561) 916-5554").replace(/\D/g, "")}`} className="font-sans hover:text-accent transition-colors">
+                  {(c as any).phone || "(561) 916-5554"}
                 </a>
               </div>
               <p className="text-sm text-primary-foreground/60 font-sans pl-8">{c.phone_text}</p>

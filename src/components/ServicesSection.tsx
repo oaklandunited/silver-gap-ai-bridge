@@ -73,7 +73,7 @@ const ServicesSection = () => {
               <a href="mailto:info@thesilvergap.com"><Mail className="mr-2 h-5 w-5" /> Email Us</a>
             </Button>
             <Button variant="outline" size="lg" asChild>
-              <a href="tel:+15619164420"><Phone className="mr-2 h-5 w-5" /> 561-916-4420</a>
+              <a href="tel:+15619165554"><Phone className="mr-2 h-5 w-5" /> (561) 916-5554</a>
             </Button>
             <Button variant="ghost" size="lg" asChild>
               <a href="#contact">Send a Message <ArrowRight className="ml-2 h-5 w-5" /></a>

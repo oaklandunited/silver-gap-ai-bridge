@@ -11,7 +11,7 @@ const defaults = {
 
 const Footer = () => {
   const c = useSiteContent("footer", defaults);
-  const contact = useSiteContent("contact", { email: "info@thesilvergap.com", phone: "561-916-4420" });
+  const contact = useSiteContent("contact", { email: "info@thesilvergap.com", phone: "(561) 916-5554" });
   const links = Array.isArray(c.links) ? c.links : defaults.links;
   const phoneDigits = String(contact.phone).replace(/\D/g, "");
 
