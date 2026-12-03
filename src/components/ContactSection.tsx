@@ -56,10 +56,10 @@ const ContactSection = () => {
             </div>
 
             <div className="bg-sidebar-accent rounded-lg p-6 space-y-3">
-              <p className="font-bold text-primary-foreground font-serif">Free Download</p>
-              <p className="text-sm text-primary-foreground/70 font-sans">Get our AI Starter Checklist — 10 safe first use-cases, 5 privacy do's and don'ts, and our 3-step prompt formula.</p>
+              <p className="font-bold text-primary-foreground font-serif">Free Resource</p>
+              <p className="text-sm text-primary-foreground/70 font-sans">Explore our AI Starter Kit — 10 safe first use-cases, 5 privacy do's and don'ts, and our 3-step prompt formula.</p>
               <Button variant="accent" size="sm" asChild>
-                <a href="/ai-starter-kit">Download Free Guide <ArrowRight className="ml-2 h-4 w-4" /></a>
+                <a href="/ai-starter-kit">Open AI Starter Kit <ArrowRight className="ml-2 h-4 w-4" /></a>
               </Button>
             </div>
           </div>

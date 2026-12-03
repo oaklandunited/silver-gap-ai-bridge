@@ -84,7 +84,7 @@ const Dashboard = () => {
                 <Sparkles className="h-5 w-5 text-accent" /> Ask Your Coach
               </h2>
               <p className="text-primary-foreground/70 mt-1">
-                Stuck on something? Ask a question and get a plain-English answer from your course materials.
+                Stuck on something? Ask our AI study assistant for a plain-English answer grounded in your course materials.
               </p>
             </div>
             <Button variant="accent" asChild>

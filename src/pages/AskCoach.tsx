@@ -18,7 +18,7 @@ const starters = [
   "What's the safest way to start using ChatGPT at work?",
   "How do I write a prompt that gets a useful answer?",
   "What information should I never share with an AI tool?",
-  "What's the difference between Copilot and Gemini?",
+  "What's the difference between ChatGPT, Microsoft 365 Copilot, and Google Gemini?",
 ];
 
 const AskCoach = () => {
@@ -142,7 +142,7 @@ const AskCoach = () => {
         <div>
           <h1 className="text-3xl font-bold font-serif text-foreground">Ask a question</h1>
           <p className="text-muted-foreground mt-2 text-lg">
-            Ask anything about your workshops. Answers come straight from your training materials, in plain English.
+            Ask our AI study assistant anything about your workshops. Responses are grounded in your training materials in plain English — always double-check important details.
           </p>
         </div>
 

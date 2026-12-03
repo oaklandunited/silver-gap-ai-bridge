@@ -5,7 +5,7 @@ import { CheckCircle, Shield, Lightbulb, ArrowLeft } from "lucide-react";
 
 const useCases = [
   "Draft professional emails — paste in your bullet points, ask AI to write a polished version",
-  "Summarize long documents — paste a report and ask for a 3-paragraph summary",
+  "Summarize long documents — use a public report (or an approved workplace tool) to get a 3-paragraph summary",
   "Prepare meeting agendas — describe the meeting goals and attendees, get a structured agenda",
   "Proofread your writing — paste text and ask AI to check grammar, tone, and clarity",
   "Research unfamiliar topics — ask AI to explain a concept at a level you choose",
@@ -17,19 +17,19 @@ const useCases = [
 ];
 
 const privacyDos = [
-  "DO use AI for publicly available information — anything you'd find on Google is fine",
+  "DO follow the Golden Rule — only enter information you'd share with an outside party unless your organization approved the tool for it",
   "DO use general templates — ask for frameworks, outlines, and structures without sensitive details",
   "DO anonymize before sharing — change names, companies, and specifics to fictional equivalents",
-  "DO check your company's AI policy first — know what's approved before you start",
-  "DO log out of shared computers — don't leave your AI chat history accessible to others",
+  "DO check your company's AI policy and account settings first — know what's approved and whether training is turned off",
+  "DO review app connector permissions and verify important facts, numbers, and citations before acting on AI output",
 ];
 
 const privacyDonts = [
-  "DON'T paste confidential contracts, financials, or legal documents into AI tools",
-  "DON'T share employee personal data (SSNs, salaries, performance reviews)",
+  "DON'T paste confidential contracts, financials, or legal documents into unapproved or personal AI accounts",
+  "DON'T share employee personal data (SSNs, salaries, performance reviews) outside approved enterprise tools",
   "DON'T input client proprietary information without explicit permission",
-  "DON'T assume conversations are private — AI providers may use your data for training",
-  "DON'T share passwords, API keys, or security credentials with AI tools",
+  "DON'T assume every AI account has the same privacy rules — personal plans and business plans handle data differently",
+  "DON'T share passwords, API keys, or security credentials, or let an AI agent send messages or change files without your review",
 ];
 
 const promptSteps = [
@@ -134,12 +134,12 @@ const AIStarterKit = () => (
           <Lightbulb className="h-6 w-6 text-accent" /> The 3-Step Prompt Formula
         </h2>
         <p className="text-muted-foreground">
-          The difference between useless AI output and genuinely helpful results comes down to how you ask. Use this formula every time:
+          Clear context, a specific task, and a requested format usually produce a much stronger first draft. Review and verify the result, then refine as needed:
         </p>
 
         <div className="text-center py-6">
           <p className="text-2xl font-bold font-serif text-foreground">
-            <span className="text-accent">Context</span> + <span className="text-primary">Task</span> + <span className="text-muted-foreground">Format</span> = Great Results
+            <span className="text-accent">Context</span> + <span className="text-primary">Task</span> + <span className="text-muted-foreground">Format</span> = Better First Drafts
           </p>
         </div>
 
