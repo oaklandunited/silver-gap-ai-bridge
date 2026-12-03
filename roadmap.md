@@ -12,6 +12,8 @@
 - [ ] Real video lessons on the ChatGPT, Copilot and Gemini training pages (placeholders now)
 - [x] Prepare Facebook and Instagram branded profiles and starter posts
 - [ ] Connect Instagram professional account to the Facebook Page (owner must complete in Meta)
+- [x] Prepare the Facebook/Instagram organic launch calendar and ready-to-paste captions
+- [ ] Upload profile designs and publish/schedule launch posts (owner action in Meta)
 - [x] Add verified social links to the footer
 - [x] Expand and brand the downloadable AI Starter Kit
 - [x] Send a signup confirmation with the guide link and improve all email branding
