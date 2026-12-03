@@ -5,15 +5,16 @@ import { useBranding } from "@/lib/branding";
 const defaults = {
   tagline: "About Your Instructor",
   headline: "Who teaches The Silver Gap",
-  name: "[Your name]",
-  role: "[Your title — for example, Founder & Lead Instructor]",
+  name: "Gregg Maynard",
+  role: "Founder & Lead Instructor, The Silver Gap · Lead Consultant, AI Expert Tech",
   background:
-    "[Add 1–2 sentences about your professional background: the field you worked in, how many years, and the kind of work you did.]",
+    "With nearly 30 years of experience spanning Silicon Valley technology and legal-industry consulting, Gregg helps organizations solve practical challenges where technology, data, and legal risk meet. Based in Palm Beach County, he works with small and midsize firms to adopt modern tools without disrupting how their teams already work.",
   story:
-    "[Add 2–3 sentences about why you started The Silver Gap: what you kept seeing people struggle with, and what you wanted to do differently.]",
+    "Working with law firms and experienced professionals made one thing clear: most people aren’t reluctant to use AI—they’re cautious about privacy, tired of hype, and short on time. The Silver Gap was built to offer the opposite: calm, hands-on training in plain English that puts confidentiality and real-world judgment first.",
   credentials: [
-    "[Add a credential, certification, or past role]",
-    "[Add another, or delete this line]",
+    "Nearly 30 years in technology and consulting, from Silicon Valley to Palm Beach County",
+    "Lead Consultant at AI Expert Tech, advising law firms on practical, privacy-aware technology adoption",
+    "Focus on the intersection of AI, data governance, and legal risk",
   ],
   expectations: [
     {
@@ -44,30 +45,6 @@ const resolve = (value: unknown, fallback: string) => {
   return v || fallback;
 };
 
-const isPlaceholder = (value: unknown, fallback: string) => {
-  const v = typeof value === "string" ? value.trim() : "";
-  return !v || v === fallback.trim();
-};
-
-const PlaceholderBox = ({
-  placeholder,
-  className = "",
-  children,
-}: {
-  placeholder: boolean;
-  className?: string;
-  children: React.ReactNode;
-}) =>
-  placeholder ? (
-    <div
-      className={`rounded-md border border-dashed border-primary-foreground/25 bg-primary-foreground/[0.05] p-4 ${className}`}
-    >
-      {children}
-    </div>
-  ) : (
-    <div className={className}>{children}</div>
-  );
-
 const AboutSection = () => {
   const c = useSiteContent("about", defaults);
   const { email, phone, phoneHref } = useBranding();
@@ -76,26 +53,15 @@ const AboutSection = () => {
     Array.isArray(c.expectations) && c.expectations.length
       ? c.expectations
       : defaults.expectations;
-  const credentials = Array.isArray(c.credentials) ? c.credentials : defaults.credentials;
+  const credentials =
+    Array.isArray(c.credentials) && c.credentials.length
+      ? c.credentials
+      : defaults.credentials;
 
   const name = resolve(c.name, defaults.name);
   const role = resolve(c.role, defaults.role);
   const background = resolve(c.background, defaults.background);
   const story = resolve(c.story, defaults.story);
-
-  const phName = isPlaceholder(c.name, defaults.name);
-  const phRole = isPlaceholder(c.role, defaults.role);
-  const phBackground = isPlaceholder(c.background, defaults.background);
-  const phStory = isPlaceholder(c.story, defaults.story);
-  const phCredential = (value: unknown, i: number) =>
-    isPlaceholder(value, defaults.credentials[i] ?? "[Add a credential, certification, or past role]");
-
-  const needsDetails =
-    phName ||
-    phRole ||
-    phBackground ||
-    phStory ||
-    credentials.some((value: unknown, i: number) => phCredential(value, i));
 
   return (
     <section id="about" className="section-padding bg-slate-dark">
@@ -109,38 +75,24 @@ const AboutSection = () => {
           </h2>
         </div>
 
-        {needsDetails && (
-          <p className="mt-8 inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-dashed border-primary-foreground/30 bg-primary-foreground/[0.05] px-4 py-3 text-sm font-sans text-primary-foreground/75">
-            <span className="font-semibold uppercase tracking-wider text-accent">
-              Placeholder
-            </span>
-            This text is not your story yet. Fill it in under Admin → Site Content →
-            About the Instructor.
-          </p>
-        )}
-
         <div className="mt-10 grid lg:grid-cols-12 gap-10 lg:gap-16">
           <div className="lg:col-span-7 space-y-6">
-            <PlaceholderBox placeholder={phName || phRole}>
+            <div>
               <p className="font-serif text-2xl font-bold text-primary-foreground leading-snug">
                 {name}
               </p>
               <p className="mt-1 text-sm font-sans font-semibold uppercase tracking-wider text-accent">
                 {role}
               </p>
-            </PlaceholderBox>
+            </div>
 
-            <PlaceholderBox placeholder={phBackground}>
-              <p className="text-base text-primary-foreground/80 font-sans leading-relaxed max-w-[60ch]">
-                {background}
-              </p>
-            </PlaceholderBox>
+            <p className="text-base text-primary-foreground/80 font-sans leading-relaxed max-w-[60ch]">
+              {background}
+            </p>
 
-            <PlaceholderBox placeholder={phStory}>
-              <p className="text-base text-primary-foreground/80 font-sans leading-relaxed max-w-[60ch]">
-                {story}
-              </p>
-            </PlaceholderBox>
+            <p className="text-base text-primary-foreground/80 font-sans leading-relaxed max-w-[60ch]">
+              {story}
+            </p>
 
             <div className="space-y-3 pt-2">
               <p className="text-xs font-sans font-semibold uppercase tracking-wider text-primary-foreground/55">
@@ -148,20 +100,15 @@ const AboutSection = () => {
               </p>
               <ul className="space-y-2">
                 {credentials.map((value: unknown, i: number) => {
-                  const text = resolve(value, defaults.credentials[i] ?? "[Add a credential, certification, or past role]");
+                  const text = resolve(value, defaults.credentials[i] ?? "");
+                  if (!text) return null;
                   return (
                     <li key={`${text}-${i}`} className="flex items-start gap-3">
                       <span
                         className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
                         aria-hidden="true"
                       />
-                      <span
-                        className={`text-base font-sans leading-relaxed max-w-[50ch] ${
-                          phCredential(value, i)
-                            ? "text-primary-foreground/55 italic"
-                            : "text-primary-foreground/80"
-                        }`}
-                      >
+                      <span className="text-base font-sans leading-relaxed max-w-[50ch] text-primary-foreground/80">
                         {text}
                       </span>
                     </li>
