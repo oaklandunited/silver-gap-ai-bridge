@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
-type Details = { client?: { name?: string; redirect_uri?: string }; scope?: string; redirect_url?: string; redirect_to?: string };
+type Details = { client?: { name?: string; client_name?: string; redirect_uri?: string }; scope?: string; scopes?: string[]; redirect_uri?: string; redirect_url?: string; redirect_to?: string };
 type OAuthResult = { data: Details | null; error: { message: string } | null };
 const oauth = () => (supabase.auth as unknown as { oauth: {
   getAuthorizationDetails(id: string): Promise<OAuthResult>;
@@ -49,7 +49,8 @@ export default function OAuthConsent() {
       window.location.assign(target);
     } catch { setBusy(false); setError(approve ? "Could not approve this connection. Please try again." : "Could not cancel this connection. Please try again."); }
   };
-  const client = details?.client?.name ?? "This assistant";
+  const client = details?.client?.name ?? details?.client?.client_name ?? "This assistant";
+  const scopes = details?.scopes ?? details?.scope?.split(" ").filter(Boolean) ?? [];
   return <main className="min-h-screen bg-background px-6 py-16 flex items-center justify-center">
     <Card className="w-full max-w-lg"><CardHeader>
       <CardTitle className="text-2xl">{details ? `Connect ${client} to The Silver Gap` : "Connect an assistant"}</CardTitle>
@@ -58,9 +59,10 @@ export default function OAuthConsent() {
       {error && <p role="alert" className="text-destructive">{error}</p>}
       {details && <>
         <p>Signed in as <strong>{account}</strong>.</p>
-        {details.client?.redirect_uri && <p className="break-all text-muted-foreground">Returns to: {details.client.redirect_uri}</p>}
-        <ul className="list-disc pl-6 space-y-2"><li>See your basic profile and email.</li><li>Read workshops, your enrollments, and materials you can already access.</li><li>If you are an admin, read recent contact messages.</li></ul>
-        <p className="text-muted-foreground">This does not bypass this app's permissions or backend policies. Requested access: {details.scope || "basic profile"}</p>
+        <Button variant="ghost" disabled={busy} onClick={async () => { await supabase.auth.signOut(); window.location.reload(); }}>Switch account</Button>
+        {(details.redirect_uri ?? details.client?.redirect_uri) && <p className="break-all text-muted-foreground">Returns to: {details.redirect_uri ?? details.client?.redirect_uri}</p>}
+        <ul className="list-disc pl-6 space-y-2">{scopes.map(scope => <li key={scope}>{scope === "openid" ? "Confirm your signed-in identity" : scope === "email" ? "Share your email address" : scope === "profile" ? "Share your basic profile" : `Additional permission requested: ${scope}`}</li>)}<li>Read workshops, your enrollments, and materials you can already access.</li><li>If you are an admin, read recent contact messages.</li></ul>
+        <p className="text-muted-foreground">This does not bypass this app's permissions or backend policies.</p>
         <div className="flex flex-col sm:flex-row gap-3"><Button variant="accent" disabled={busy} onClick={() => void decide(true)}>Approve</Button><Button variant="outline" disabled={busy} onClick={() => void decide(false)}>Cancel connection</Button></div>
       </>}
     </CardContent></Card>
