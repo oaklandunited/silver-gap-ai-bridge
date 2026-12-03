@@ -10,6 +10,7 @@ import Dashboard from "./pages/Dashboard";
 import Workshop from "./pages/Workshop";
 import AIStarterKit from "./pages/AIStarterKit";
 import AskCoach from "./pages/AskCoach";
+import Training from "./pages/Training";
 import NotFound from "./pages/NotFound";
 import { AdminLayout } from "./components/admin/AdminLayout";
 import AdminOverview from "./pages/admin/AdminOverview";
@@ -34,6 +35,7 @@ const App = () => (
             <Route path="/workshop/:slug" element={<Workshop />} />
             <Route path="/ai-starter-kit" element={<AIStarterKit />} />
             <Route path="/ask-coach" element={<AskCoach />} />
+            <Route path="/training/:slug" element={<Training />} />
 
             {/* Admin routes */}
             <Route path="/admin" element={<AdminLayout />}>
