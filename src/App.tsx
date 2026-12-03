@@ -22,6 +22,10 @@ import AdminWorkshops from "./pages/admin/AdminWorkshops";
 import AdminMaterials from "./pages/admin/AdminMaterials";
 import AdminStudents from "./pages/admin/AdminStudents";
 import AdminContent from "./pages/admin/AdminContent";
+import AdminSuper from "./pages/admin/AdminSuper";
+import { useSiteSettings } from "@/lib/siteSettings";
+import { useBranding } from "@/lib/branding";
+import { applyTheme, themeFallbacks as themeDefaults, type ThemeSettings } from "@/lib/theme";
 
 const queryClient = new QueryClient();
 
@@ -36,6 +40,22 @@ function MetaPixelTracker() {
   return null;
 }
 
+/** Applies the owner's saved colours, fonts and site name to the live page. */
+function SiteIdentity() {
+  const theme = useSiteSettings<ThemeSettings>("theme", themeDefaults);
+  const { siteName } = useBranding();
+
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
+
+  useEffect(() => {
+    document.title = `${siteName} — AI Training for Experienced Professionals`;
+  }, [siteName]);
+
+  return null;
+}
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <AuthProvider>
@@ -44,6 +64,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <MetaPixelTracker />
+          <SiteIdentity />
           <div id={APP_CONTENT_ID}>
             <Routes>
               <Route path="/" element={<Index />} />
@@ -62,6 +83,7 @@ const App = () => (
                 <Route path="workshops/:workshopId/materials" element={<AdminMaterials />} />
                 <Route path="students" element={<AdminStudents />} />
                 <Route path="content" element={<AdminContent />} />
+                <Route path="super" element={<AdminSuper />} />
               </Route>
 
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

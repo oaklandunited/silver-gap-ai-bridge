@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
+import { Wordmark } from "@/components/Wordmark";
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
@@ -37,11 +38,11 @@ const Header = () => {
       <div className="container mx-auto flex items-center justify-between h-16 px-6">
         <a
           href="#"
-          className={`font-serif text-2xl font-bold tracking-tight transition-colors duration-200 ${
+          className={`transition-colors duration-200 ${
             overHero ? "text-primary-foreground" : "text-foreground"
           }`}
         >
-          The Silver <span className="text-orange">Gap</span>
+          <Wordmark className="font-serif text-2xl font-bold tracking-tight" accentClassName="text-orange" />
         </a>
 
         <nav className="hidden md:flex items-center gap-7">

@@ -64,6 +64,23 @@ const sectionSchemas: Record<string, { label: string; fields: { key: string; lab
       { key: "items", label: 'Items JSON: [{"title":"...","description":"..."}]', type: "textarea" },
     ],
   },
+  about: {
+    label: "About the Instructor",
+    fields: [
+      { key: "tagline", label: "Tagline", type: "text" },
+      { key: "headline", label: "Headline", type: "text" },
+      { key: "name", label: "Instructor name", type: "text" },
+      { key: "role", label: "Title / role", type: "text" },
+      { key: "background", label: "Professional background", type: "textarea" },
+      { key: "story", label: "Why you started The Silver Gap", type: "textarea" },
+      { key: "credentials", label: "Credentials or past roles (one per line)", type: "list" },
+      {
+        key: "expectations",
+        label: 'What to expect JSON: [{"title":"...","description":"..."}]',
+        type: "textarea",
+      },
+    ],
+  },
   faq: {
     label: "FAQ Section",
     fields: [
@@ -86,7 +103,6 @@ const sectionSchemas: Record<string, { label: string; fields: { key: string; lab
   footer: {
     label: "Footer",
     fields: [
-      { key: "tagline", label: "Tagline", type: "text" },
       { key: "links", label: 'Nav links JSON: [{"label":"...","href":"..."}]', type: "textarea" },
     ],
   },

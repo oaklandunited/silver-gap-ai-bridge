@@ -1,0 +1,240 @@
+/**
+ * Runtime theming: turns the owner's saved choices into CSS custom properties
+ * and a font stylesheet, so the whole site follows them.
+ */
+
+export type ThemeSettings = {
+  accent: string;
+  dark: string;
+  warm: string;
+  serif_font: string;
+  sans_font: string;
+};
+
+export const SERIF_FONTS = [
+  "Source Serif 4",
+  "Lora",
+  "Fraunces",
+  "Spectral",
+  "Bitter",
+  "Libre Baskerville",
+];
+
+export const SANS_FONTS = [
+  "DM Sans",
+  "Manrope",
+  "Work Sans",
+  "Karla",
+  "Libre Franklin",
+];
+
+const FALLBACK: ThemeSettings = {
+  accent: "#f47825",
+  dark: "#171d26",
+  warm: "#faf7f5",
+  serif_font: "Source Serif 4",
+  sans_font: "DM Sans",
+};
+
+const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
+
+/** "#f47825" -> { h, s, l } with s and l as 0-100 numbers */
+export function hexToHsl(hex: string): { h: number; s: number; l: number } {
+  const clean = hex.replace("#", "").trim();
+  const full =
+    clean.length === 3
+      ? clean
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : clean.padEnd(6, "0").slice(0, 6);
+  const r = parseInt(full.slice(0, 2), 16) / 255;
+  const g = parseInt(full.slice(2, 4), 16) / 255;
+  const b = parseInt(full.slice(4, 6), 16) / 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const l = (max + min) / 2;
+  let h = 0;
+  let s = 0;
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+    else if (max === g) h = ((b - r) / d + 2) / 6;
+    else h = ((r - g) / d + 4) / 6;
+  }
+  return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
+}
+
+/** "#f47825" -> "24 90% 55%" — the format the stylesheet expects */
+export function hexToCssHsl(hex: string): string {
+  const { h, s, l } = hexToHsl(hex);
+  return `${h} ${s}% ${l}%`;
+}
+
+/** "24 90% 55%" -> "#f47825" */
+export function cssHslToHex(triplet: string): string | null {
+  const parts = triplet.trim().split(/\s+/);
+  if (parts.length < 3) return null;
+  const h = parseFloat(parts[0]) / 360;
+  const s = parseFloat(parts[1]) / 100;
+  const l = parseFloat(parts[2]) / 100;
+  if ([h, s, l].some((n) => Number.isNaN(n))) return null;
+
+  const hue2rgb = (p: number, q: number, t: number) => {
+    let tt = t;
+    if (tt < 0) tt += 1;
+    if (tt > 1) tt -= 1;
+    if (tt < 1 / 6) return p + (q - p) * 6 * tt;
+    if (tt < 1 / 2) return q;
+    if (tt < 2 / 3) return p + (q - p) * (2 / 3 - tt) * 6;
+    return p;
+  };
+
+  let r: number;
+  let g: number;
+  let b: number;
+  if (s === 0) {
+    r = g = b = l;
+  } else {
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    const p = 2 * l - q;
+    r = hue2rgb(p, q, h + 1 / 3);
+    g = hue2rgb(p, q, h);
+    b = hue2rgb(p, q, h - 1 / 3);
+  }
+  const toHex = (n: number) =>
+    Math.round(clamp(n, 0, 1) * 255)
+      .toString(16)
+      .padStart(2, "0");
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+
+/** A darker / lighter variant of a colour, used for hover and tinted backgrounds. */
+function shiftLightness(hex: string, delta: number): string {
+  const { h, s, l } = hexToHsl(hex);
+  const next = clamp(l + delta, 4, 96);
+  const s2 = s / 100;
+  const l2 = next / 100;
+  const c = (1 - Math.abs(2 * l2 - 1)) * s2;
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+  const m = l2 - c / 2;
+  let r = 0;
+  let g = 0;
+  let b = 0;
+  if (h < 60) [r, g, b] = [c, x, 0];
+  else if (h < 120) [r, g, b] = [x, c, 0];
+  else if (h < 180) [r, g, b] = [0, c, x];
+  else if (h < 240) [r, g, b] = [0, x, c];
+  else if (h < 300) [r, g, b] = [x, 0, c];
+  else [r, g, b] = [c, 0, x];
+  const toHex = (n: number) =>
+    Math.round(clamp(n + m, 0, 1) * 255)
+      .toString(16)
+      .padStart(2, "0");
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+
+const setVar = (name: string, value: string) =>
+  document.documentElement.style.setProperty(name, value);
+
+/** Reads the theme currently in effect on the page. */
+export function readCurrentTheme(): ThemeSettings {
+  const style = getComputedStyle(document.documentElement);
+  const hexFrom = (name: string, fallback: string) => {
+    const raw = (style.getPropertyValue(name) || "").trim();
+    return (raw && cssHslToHex(raw)) || fallback;
+  };
+  return {
+    accent: hexFrom("--accent", FALLBACK.accent),
+    dark: hexFrom("--slate-dark", FALLBACK.dark),
+    warm: hexFrom("--warm-bg", FALLBACK.warm),
+    serif_font: FALLBACK.serif_font,
+    sans_font: FALLBACK.sans_font,
+  };
+}
+
+function ensureFontStylesheet(serif: string, sans: string) {
+  const families = Array.from(new Set([serif, sans])).filter(Boolean);
+  const href =
+    "https://fonts.googleapis.com/css2?" +
+    families
+      .map((f) => `family=${encodeURIComponent(f).replace(/%20/g, "+")}:wght@400;500;600;700`)
+      .join("&") +
+    "&display=swap";
+
+  let link = document.getElementById("sg-theme-fonts") as HTMLLinkElement | null;
+  if (!link) {
+    link = document.createElement("link");
+    link.id = "sg-theme-fonts";
+    link.rel = "stylesheet";
+    document.head.appendChild(link);
+  }
+  if (link.getAttribute("href") !== href) link.setAttribute("href", href);
+
+  let tag = document.getElementById("sg-theme-font-rules") as HTMLStyleElement | null;
+  if (!tag) {
+    tag = document.createElement("style");
+    tag.id = "sg-theme-font-rules";
+    document.head.appendChild(tag);
+  }
+  tag.textContent = `
+    body { font-family: "${sans}", system-ui, sans-serif; }
+    .font-sans { font-family: "${sans}", system-ui, sans-serif; }
+    .font-serif, h1, h2, h3, h4, h5, h6 { font-family: "${serif}", Georgia, serif; }
+  `;
+}
+
+/** Applies saved theme choices to the live page. */
+export function applyTheme(theme: Partial<ThemeSettings> | null | undefined) {
+  if (!theme) return;
+
+  if (theme.accent) {
+    const accent = hexToCssHsl(theme.accent);
+    setVar("--accent", accent);
+    setVar("--ring", accent);
+    setVar("--orange-primary", accent);
+    setVar("--orange-hover", hexToCssHsl(shiftLightness(theme.accent, -7)));
+    setVar("--orange-light", hexToCssHsl(shiftLightness(theme.accent, 40)));
+    setVar("--sidebar-primary", accent);
+    setVar("--sidebar-ring", accent);
+  }
+
+  if (theme.dark) {
+    const dark = hexToCssHsl(theme.dark);
+    setVar("--slate-dark", dark);
+    setVar("--sidebar-background", dark);
+  }
+
+  if (theme.warm) {
+    setVar("--warm-bg", hexToCssHsl(theme.warm));
+  }
+
+  if (theme.serif_font || theme.sans_font) {
+    ensureFontStylesheet(
+      theme.serif_font || FALLBACK.serif_font,
+      theme.sans_font || FALLBACK.sans_font,
+    );
+  }
+}
+
+/** Clears every applied choice so the stylesheet defaults come back. */
+export function resetAppliedTheme() {
+  const vars = [
+    "--accent",
+    "--ring",
+    "--orange-primary",
+    "--orange-hover",
+    "--orange-light",
+    "--sidebar-primary",
+    "--sidebar-ring",
+    "--slate-dark",
+    "--sidebar-background",
+    "--warm-bg",
+  ];
+  vars.forEach((v) => document.documentElement.style.removeProperty(v));
+  document.getElementById("sg-theme-font-rules")?.remove();
+  document.getElementById("sg-theme-fonts")?.remove();
+}
+
+export const themeFallbacks = FALLBACK;

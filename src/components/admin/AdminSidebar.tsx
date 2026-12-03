@@ -1,6 +1,8 @@
-import { LayoutDashboard, BookOpen, Users, FileText, LogOut } from "lucide-react";
+import { LayoutDashboard, BookOpen, Users, FileText, LogOut, ShieldCheck } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useAuth } from "@/hooks/useAuth";
+import { useSuperAdmin } from "@/hooks/useSuperAdmin";
+import { Wordmark } from "@/components/Wordmark";
 import { useNavigate } from "react-router-dom";
 import {
   Sidebar,
@@ -22,17 +24,23 @@ const navItems = [
   { title: "Site Content", url: "/admin/content", icon: FileText },
 ];
 
+const ownerItem = { title: "Owner Area", url: "/admin/super", icon: ShieldCheck };
+
 export const AdminSidebar = () => {
   const { signOut } = useAuth();
+  const { isSuperAdmin } = useSuperAdmin();
   const navigate = useNavigate();
+
+  const items = isSuperAdmin ? [...navItems, ownerItem] : navItems;
 
   return (
     <Sidebar>
       <SidebarContent>
         <div className="px-4 py-4">
-          <span className="font-serif text-lg font-bold text-sidebar-foreground">
-            The Silver <span className="text-sidebar-primary">Gap</span>
-          </span>
+          <Wordmark
+            className="font-serif text-lg font-bold text-sidebar-foreground"
+            accentClassName="text-sidebar-primary"
+          />
           <p className="text-xs text-sidebar-foreground/50 mt-1">Admin Dashboard</p>
         </div>
 
@@ -40,7 +48,7 @@ export const AdminSidebar = () => {
           <SidebarGroupLabel>Management</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {navItems.map((item) => (
+              {items.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild>
                     <NavLink

@@ -2,6 +2,8 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import heroImage from "@/assets/hero-image.jpg";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import { useSiteSettings } from "@/lib/siteSettings";
+import { imageryDefaults, type Imagery } from "@/lib/imagery";
 
 const defaults = {
   tagline: "Practical AI Training for Experienced Professionals",
@@ -15,11 +17,14 @@ const defaults = {
 
 const HeroSection = () => {
   const c = useSiteContent("hero", defaults);
+  const imagery = useSiteSettings<Imagery>("imagery", imageryDefaults);
+  const heroSrc = imagery.hero_image_url?.trim() || heroImage;
+  const heroAlt = imagery.hero_alt?.trim() || imageryDefaults.hero_alt;
 
   return (
     <section className="relative min-h-[100dvh] flex items-end overflow-hidden">
       <div className="absolute inset-0">
-        <img src={heroImage} alt="Organized professional workspace for practical AI training" className="w-full h-full object-cover" loading="eager" />
+        <img src={heroSrc} alt={heroAlt} className="w-full h-full object-cover" loading="eager" />
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/55 to-foreground/25" />
       </div>
 
