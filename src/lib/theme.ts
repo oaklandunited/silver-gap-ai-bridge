@@ -29,7 +29,7 @@ export const SANS_FONTS = [
 ];
 
 const FALLBACK: ThemeSettings = {
-  accent: "#f47825",
+  accent: "#c44d0e",
   dark: "#171d26",
   warm: "#faf7f5",
   serif_font: "Source Serif 4",
@@ -191,13 +191,15 @@ export function applyTheme(theme: Partial<ThemeSettings> | null | undefined) {
 
   if (theme.accent) {
     const accent = hexToCssHsl(theme.accent);
+    const bright = hexToCssHsl(shiftLightness(theme.accent, 18));
     setVar("--accent", accent);
     setVar("--ring", accent);
     setVar("--orange-primary", accent);
     setVar("--orange-hover", hexToCssHsl(shiftLightness(theme.accent, -7)));
     setVar("--orange-light", hexToCssHsl(shiftLightness(theme.accent, 40)));
-    setVar("--sidebar-primary", accent);
-    setVar("--sidebar-ring", accent);
+    setVar("--orange-on-dark", bright);
+    setVar("--sidebar-primary", bright);
+    setVar("--sidebar-ring", bright);
   }
 
   if (theme.dark) {
@@ -226,6 +228,7 @@ export function resetAppliedTheme() {
     "--orange-primary",
     "--orange-hover",
     "--orange-light",
+    "--orange-on-dark",
     "--sidebar-primary",
     "--sidebar-ring",
     "--slate-dark",
