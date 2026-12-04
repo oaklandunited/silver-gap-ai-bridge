@@ -4,6 +4,8 @@ import heroImage from "@/assets/hero-image.jpg";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { useSiteSettings } from "@/lib/siteSettings";
 import { imageryDefaults, type Imagery } from "@/lib/imagery";
+import { Wordmark } from "@/components/Wordmark";
+import { useBranding } from "@/lib/branding";
 
 const defaults = {
   tagline: "Practical AI Training for Experienced Professionals",
@@ -18,6 +20,7 @@ const defaults = {
 const HeroSection = () => {
   const c = useSiteContent("hero", defaults);
   const imagery = useSiteSettings<Imagery>("imagery", imageryDefaults);
+  const { tagline } = useBranding();
   const heroSrc = imagery.hero_image_url?.trim() || heroImage;
   const heroAlt = imagery.hero_alt?.trim() || imageryDefaults.hero_alt;
 
@@ -25,24 +28,33 @@ const HeroSection = () => {
     <section className="relative min-h-[100dvh] flex items-end overflow-hidden">
       <div className="absolute inset-0">
         <img src={heroSrc} alt={heroAlt} className="w-full h-full object-cover" loading="eager" />
-        <div className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/55 to-foreground/25" />
+        <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-foreground/70 via-foreground/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/55 to-foreground/20" />
       </div>
 
       <div className="relative container mx-auto px-6 pt-32 pb-16 md:pb-24">
         <div className="max-w-4xl space-y-6">
           <h1 className="text-[clamp(2.75rem,6.5vw,5.5rem)] font-bold leading-[0.98] tracking-[-0.03em] text-primary-foreground">
             {c.headline}{" "}
-            <span className="text-accent">{c.highlight}</span>.
+            <span className="text-orange-bright">{c.highlight}</span>.
           </h1>
-          <p className="text-base md:text-lg text-primary-foreground/85 leading-relaxed max-w-[54ch] font-sans">
+          <p className="text-base md:text-lg text-primary-foreground/90 leading-relaxed max-w-[54ch] font-sans">
             {c.subheadline}
           </p>
-          <div className="pt-2">
+          <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-6">
             <Button variant="accent" size="lg" asChild>
               <a href="#services">
                 {c.cta_primary} <ArrowRight className="ml-2 h-5 w-5" />
               </a>
             </Button>
+            <div className="flex flex-col gap-0.5 sm:border-l sm:border-primary-foreground/25 sm:pl-6">
+              <Wordmark
+                showMark
+                className="font-serif text-lg font-bold tracking-[-0.02em] text-primary-foreground"
+                accentClassName="text-orange-bright"
+              />
+              <span className="text-sm text-primary-foreground/75 font-sans">{tagline}</span>
+            </div>
           </div>
         </div>
       </div>

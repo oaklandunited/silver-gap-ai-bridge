@@ -34,7 +34,7 @@ const Training = () => {
   if (!course) {
     return (
       <>
-        <Header />
+        <Header solid />
         <main className="section-padding pt-32 text-center space-y-4">
           <h1 className="text-3xl font-bold">Course not found</h1>
           <Link to="/#curriculum" className="text-accent underline">Back to the curriculum</Link>

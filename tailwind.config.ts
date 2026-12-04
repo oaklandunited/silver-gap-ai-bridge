@@ -15,7 +15,7 @@ export default {
     extend: {
       fontFamily: {
         serif: ['"Source Serif 4"', 'Georgia', 'serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -70,6 +70,7 @@ export default {
           DEFAULT: "hsl(var(--orange-primary))",
           hover: "hsl(var(--orange-hover))",
           light: "hsl(var(--orange-light))",
+          bright: "hsl(var(--orange-on-dark))",
         },
       },
       borderRadius: {

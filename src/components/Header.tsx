@@ -1,20 +1,19 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Wordmark } from "@/components/Wordmark";
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
-  { label: "Services", href: "#services" },
+  { label: "Services", href: "/#services" },
   { label: "Curriculum", href: "/#curriculum" },
-  { label: "How it works", href: "#methodology" },
-  { label: "What you'll practice", href: "#testimonials" },
-  { label: "FAQ", href: "#faq" },
-  { label: "AI Starter Kit", href: "/ai-starter-kit" },
   { label: "Free tools", href: "/ai-skills-check" },
+  { label: "AI Starter Kit", href: "/ai-starter-kit" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
-const Header = () => {
+const Header = ({ solid = false }: { solid?: boolean }) => {
   const { user } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -26,7 +25,7 @@ const Header = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const overHero = !scrolled && !mobileOpen;
+  const overHero = !solid && !scrolled && !mobileOpen;
 
   return (
     <header
@@ -36,24 +35,31 @@ const Header = () => {
           : "bg-background/95 backdrop-blur-md border-b border-border shadow-sm"
       }`}
     >
-      <div className="container mx-auto flex items-center justify-between h-16 px-6">
-        <a
-          href="#"
-          className={`transition-colors duration-200 ${
-            overHero ? "text-primary-foreground" : "text-foreground"
+      <div className="container mx-auto flex items-center justify-between gap-6 h-20 px-6">
+        <Link
+          to="/"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className={`shrink-0 transition-colors duration-200 ${
+            overHero
+              ? "text-primary-foreground drop-shadow-[0_1px_10px_rgba(0,0,0,0.45)]"
+              : "text-foreground"
           }`}
         >
-          <Wordmark className="font-serif text-2xl font-bold tracking-tight" accentClassName="text-orange" />
-        </a>
+          <Wordmark
+            showMark
+            className="font-serif text-[1.6rem] sm:text-[1.85rem] font-bold tracking-[-0.03em] leading-none"
+            accentClassName={overHero ? "text-orange-bright" : "text-orange"}
+          />
+        </Link>
 
-        <nav className="hidden xl:flex items-center gap-4">
+        <nav className="hidden lg:flex items-center gap-5 whitespace-nowrap">
           {navLinks.map((l) => (
             <a
               key={l.href}
               href={l.href}
               className={`text-sm font-medium transition-colors duration-200 ${
                 overHero
-                  ? "text-primary-foreground/85 hover:text-primary-foreground"
+                  ? "text-primary-foreground/90 hover:text-primary-foreground"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -64,20 +70,20 @@ const Header = () => {
             href={user ? "/dashboard" : "/auth"}
             className={`text-sm font-medium transition-colors duration-200 ${
               overHero
-                ? "text-primary-foreground/85 hover:text-primary-foreground"
+                ? "text-primary-foreground/90 hover:text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
             {user ? "Portal" : "Sign in"}
           </a>
           <Button variant="accent" size="sm" asChild>
-            <a href="#contact">Get started</a>
+            <a href="/#contact">Get started</a>
           </Button>
         </nav>
 
         <Button
           variant="ghost" size="icon"
-          className={`xl:hidden transition-colors duration-200 ${overHero ? "text-primary-foreground" : "text-foreground"}`}
+          className={`lg:hidden transition-colors duration-200 ${overHero ? "text-primary-foreground" : "text-foreground"}`}
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}
@@ -87,7 +93,7 @@ const Header = () => {
       </div>
 
       {mobileOpen && (
-        <div className="xl:hidden bg-background border-b border-border px-6 pb-6 space-y-4 max-h-[calc(100dvh-4rem)] overflow-y-auto">
+        <div className="lg:hidden bg-background border-b border-border px-6 pb-6 space-y-4 max-h-[calc(100dvh-5rem)] overflow-y-auto">
           {navLinks.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="block text-base font-medium text-muted-foreground hover:text-foreground">
               {l.label}
@@ -97,7 +103,7 @@ const Header = () => {
             {user ? "Portal" : "Sign in"}
           </a>
           <Button variant="accent" className="w-full" asChild>
-            <a href="#contact" onClick={() => setMobileOpen(false)}>Get started</a>
+            <a href="/#contact" onClick={() => setMobileOpen(false)}>Get started</a>
           </Button>
         </div>
       )}

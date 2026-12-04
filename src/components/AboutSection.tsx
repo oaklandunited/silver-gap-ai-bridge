@@ -66,14 +66,9 @@ const AboutSection = () => {
   return (
     <section id="about" className="section-padding bg-slate-dark">
       <div className="container mx-auto max-w-5xl">
-        <div className="space-y-4">
-          <p className="text-sm font-semibold uppercase tracking-wider text-accent font-sans">
-            {c.tagline}
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground max-w-[24ch] leading-tight font-serif">
-            {c.headline}
-          </h2>
-        </div>
+        <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground max-w-[24ch] leading-tight font-serif">
+          {c.headline}
+        </h2>
 
         <div className="mt-10 grid lg:grid-cols-12 gap-10 lg:gap-16">
           <div className="lg:col-span-7 space-y-6">
@@ -81,23 +76,23 @@ const AboutSection = () => {
               <p className="font-serif text-2xl font-bold text-primary-foreground leading-snug">
                 {name}
               </p>
-              <p className="mt-1 text-sm font-sans font-semibold uppercase tracking-wider text-accent">
+              <p className="mt-1.5 text-base font-sans font-medium text-orange-bright">
                 {role}
               </p>
             </div>
 
-            <p className="text-base text-primary-foreground/80 font-sans leading-relaxed max-w-[60ch]">
+            <p className="text-base text-primary-foreground/85 font-sans leading-relaxed max-w-[60ch]">
               {background}
             </p>
 
-            <p className="text-base text-primary-foreground/80 font-sans leading-relaxed max-w-[60ch]">
+            <p className="text-base text-primary-foreground/85 font-sans leading-relaxed max-w-[60ch]">
               {story}
             </p>
 
             <div className="space-y-3 pt-2">
-              <p className="text-xs font-sans font-semibold uppercase tracking-wider text-primary-foreground/55">
+              <h3 className="text-base font-sans font-semibold text-primary-foreground">
                 Background &amp; credentials
-              </p>
+              </h3>
               <ul className="space-y-2">
                 {credentials.map((value: unknown, i: number) => {
                   const text = resolve(value, defaults.credentials[i] ?? "");
@@ -105,10 +100,10 @@ const AboutSection = () => {
                   return (
                     <li key={`${text}-${i}`} className="flex items-start gap-3">
                       <span
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-bright"
                         aria-hidden="true"
                       />
-                      <span className="text-base font-sans leading-relaxed max-w-[50ch] text-primary-foreground/80">
+                      <span className="text-base font-sans leading-relaxed max-w-[50ch] text-primary-foreground/85">
                         {text}
                       </span>
                     </li>
@@ -119,16 +114,16 @@ const AboutSection = () => {
           </div>
 
           <div className="lg:col-span-5">
-            <p className="text-xs font-sans font-semibold uppercase tracking-wider text-primary-foreground/55">
+            <h3 className="text-base font-sans font-semibold text-primary-foreground">
               What you can expect
-            </p>
+            </h3>
             <ul className="mt-4 divide-y divide-primary-foreground/15 border-t border-primary-foreground/15">
               {expectations.map((item: any) => (
                 <li key={item.title} className="py-5 space-y-1.5">
-                  <h3 className="text-base font-bold font-serif text-primary-foreground">
+                  <h4 className="text-base font-bold font-serif text-primary-foreground">
                     {item.title}
-                  </h3>
-                  <p className="text-base text-primary-foreground/70 font-sans leading-relaxed max-w-[45ch]">
+                  </h4>
+                  <p className="text-base text-primary-foreground/75 font-sans leading-relaxed max-w-[45ch]">
                     {item.description}
                   </p>
                 </li>
@@ -138,16 +133,16 @@ const AboutSection = () => {
             <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-primary-foreground/15 pt-5 text-sm font-sans">
               <a
                 href={`mailto:${email}`}
-                className="inline-flex items-center gap-2 text-primary-foreground/80 hover:text-primary-foreground underline-offset-4 hover:underline"
+                className="inline-flex items-center gap-2 text-primary-foreground/85 hover:text-primary-foreground underline-offset-4 hover:underline"
               >
-                <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
+                <Mail className="h-4 w-4 text-orange-bright" aria-hidden="true" />
                 {email}
               </a>
               <a
                 href={phoneHref}
-                className="inline-flex items-center gap-2 text-primary-foreground/80 hover:text-primary-foreground underline-offset-4 hover:underline"
+                className="inline-flex items-center gap-2 text-primary-foreground/85 hover:text-primary-foreground underline-offset-4 hover:underline"
               >
-                <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
+                <Phone className="h-4 w-4 text-orange-bright" aria-hidden="true" />
                 {phone}
               </a>
             </div>

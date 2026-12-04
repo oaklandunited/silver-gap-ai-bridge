@@ -7,7 +7,7 @@ import { CheckCircle, Shield, Lightbulb, Download } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { trackMetaLead } from "@/lib/metaPixel";
 import Footer from "@/components/Footer";
-import { Wordmark } from "@/components/Wordmark";
+import Header from "@/components/Header";
 
 const PDF_URL = "/downloads/AI_Starter_Kit_The_Silver_Gap.pdf";
 
@@ -110,20 +110,10 @@ const AIStarterKit = () => {
 
   return (
     <div className="min-h-screen bg-background">
-    <header className="border-b border-border bg-card">
-      <div className="container mx-auto flex items-center justify-between h-16 px-6">
-        <Link to="/" className="font-serif text-xl font-bold tracking-tight text-foreground">
-          <Wordmark />
-        </Link>
-        <Button variant="accent" size="sm" asChild>
-          <Link to="/auth">Sign In</Link>
-        </Button>
-      </div>
-    </header>
+    <Header solid />
 
-    <main className="container mx-auto max-w-4xl px-6 py-12 space-y-16">
+    <main className="container mx-auto max-w-4xl px-6 pt-28 pb-16 space-y-16">
       <div className="text-center space-y-4">
-        <p className="text-sm font-semibold uppercase tracking-widest text-accent font-sans">Free Resource</p>
         <h1 className="text-4xl font-bold font-serif text-foreground">AI Starter Kit</h1>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
           A 12-page practical guide with 10 safe starting workflows, privacy guidelines, copy-ready prompts, and a seven-day practice plan.

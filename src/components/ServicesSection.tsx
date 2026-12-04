@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import { useBranding } from "@/lib/branding";
 
 const defaultIndividual = [
   { name: "AI Work Starter", price: "$197", description: "A 90-minute private session focused on one real task. Build 3 to 5 reusable workflows, learn what to verify, and leave with a recording, notes, and one week of follow-up.", icon: "User" },
@@ -23,22 +24,39 @@ const defaults = {
   company_services: defaultCompany,
 };
 
-const ServiceCard = ({ name, price, description, featured }: any) => (
-  <div
-    className={`rounded-lg p-8 space-y-4 transition-[border-color,box-shadow] duration-200 ease-out border ${
-      featured ? "border-accent bg-card shadow-md" : "border-border bg-card hover:border-foreground/25"
-    }`}
-  >
-    <div className="flex items-baseline justify-between gap-4">
-      <h3 className="text-base font-bold font-serif text-card-foreground">{name}</h3>
-      <p className="text-base font-bold font-sans tabular-nums text-accent shrink-0">{price}</p>
+const ServiceCard = ({ name, price, description, featured }: any) => {
+  const handleSelect = () => {
+    window.dispatchEvent(new CustomEvent("sg:select-service", { detail: name }));
+  };
+
+  return (
+    <div
+      className={`rounded-lg p-8 flex flex-col gap-4 transition-[border-color,box-shadow] duration-200 ease-out border ${
+        featured ? "border-accent bg-card shadow-md" : "border-border bg-card hover:border-foreground/25"
+      }`}
+    >
+      <div className="flex items-baseline justify-between gap-4">
+        <h3 className="text-base font-bold font-serif text-card-foreground">{name}</h3>
+        <p className="text-base font-bold font-sans tabular-nums text-accent shrink-0">{price}</p>
+      </div>
+      <p className="text-base text-muted-foreground font-sans leading-relaxed flex-1">{description}</p>
+      <div className="pt-2">
+        <a
+          href="#contact"
+          onClick={handleSelect}
+          className="inline-flex items-center text-sm font-semibold text-accent hover:underline underline-offset-4 group"
+        >
+          Ask about this option
+          <ArrowRight className="ml-1.5 h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true" />
+        </a>
+      </div>
     </div>
-    <p className="text-base text-muted-foreground font-sans leading-relaxed">{description}</p>
-  </div>
-);
+  );
+};
 
 const ServicesSection = () => {
   const c = useSiteContent("services", defaults);
+  const { email, phone, phoneHref } = useBranding();
   const [audience, setAudience] = useState<"individual" | "company">("individual");
   const individual = Array.isArray(c.individual_services) ? c.individual_services : defaultIndividual;
   const company = Array.isArray(c.company_services) ? c.company_services : defaultCompany;
@@ -96,12 +114,12 @@ const ServicesSection = () => {
             <p className="text-base font-semibold text-foreground">Questions about fit, pricing, or team training?</p>
             <p className="text-sm text-muted-foreground font-sans">
               Email{" "}
-              <a href="mailto:info@thesilvergap.com" className="text-foreground underline underline-offset-4 hover:text-accent transition-colors">
-                info@thesilvergap.com
+              <a href={`mailto:${email}`} className="text-foreground underline underline-offset-4 hover:text-accent transition-colors">
+                {email}
               </a>{" "}
               or call{" "}
-              <a href="tel:+15619165554" className="text-foreground underline underline-offset-4 hover:text-accent transition-colors">
-                (561) 916-5554
+              <a href={phoneHref} className="text-foreground underline underline-offset-4 hover:text-accent transition-colors">
+                {phone}
               </a>
               .
             </p>
