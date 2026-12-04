@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -20,9 +21,11 @@ const defaults = {
 
 const ContactSection = () => {
   const { toast } = useToast();
+  const { hash } = useLocation();
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const submissionId = useRef(crypto.randomUUID());
+  const sectionRef = useRef<HTMLElement>(null);
   const c = useSiteContent("contact", defaults);
   const branding = useBranding();
 
@@ -54,6 +57,15 @@ const ContactSection = () => {
     window.addEventListener("sg:select-service", onSelectService);
     return () => window.removeEventListener("sg:select-service", onSelectService);
   }, []);
+
+  // React Router client navigations to /#contact do not always scroll; do it explicitly.
+  useEffect(() => {
+    if (hash !== "#contact") return;
+    const id = window.setTimeout(() => {
+      sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, [hash]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -92,7 +104,7 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="section-padding bg-slate-dark">
+    <section ref={sectionRef} id="contact" className="section-padding bg-slate-dark">
       <div className="container mx-auto max-w-5xl">
         <div className="grid lg:grid-cols-2 gap-16">
           <div className="space-y-8">

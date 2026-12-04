@@ -112,7 +112,12 @@ const Training = () => {
 
               <Tabs value={tab} onValueChange={(v) => setP("view", v)}>
                 <TabsList className="grid w-full grid-cols-3 h-auto min-h-11">
-                  <TabsTrigger value="video" className="text-xs sm:text-sm px-1 sm:px-3 py-2 whitespace-normal">
+                  <TabsTrigger
+                    value="video"
+                    disabled={!lesson.videoUrl}
+                    title={lesson.videoUrl ? undefined : "Video recording coming soon"}
+                    className="text-xs sm:text-sm px-1 sm:px-3 py-2 whitespace-normal"
+                  >
                     Video
                   </TabsTrigger>
                   <TabsTrigger value="slides" className="text-xs sm:text-sm px-1 sm:px-3 py-2 whitespace-normal">
