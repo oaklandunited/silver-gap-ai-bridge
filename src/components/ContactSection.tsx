@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, Phone, ArrowRight } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { useBranding } from "@/lib/branding";
@@ -20,9 +21,11 @@ const defaults = {
 
 const ContactSection = () => {
   const { toast } = useToast();
+  const { hash } = useLocation();
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const submissionId = useRef(crypto.randomUUID());
+  const sectionRef = useRef<HTMLElement>(null);
   const c = useSiteContent("contact", defaults);
   const branding = useBranding();
 
@@ -31,16 +34,38 @@ const ContactSection = () => {
   const contactPhoneHref = `tel:+1${contactPhone.replace(/\D/g, "")}`;
 
   useEffect(() => {
-    const onSelectService = (event: Event) => {
-      const name = (event as CustomEvent<string>).detail;
+    const applyServiceName = (name: string) => {
       if (!name) return;
       setMessage((prev) =>
         prev.trim() ? prev : `I'd like to learn more about ${name}.`
       );
     };
+
+    try {
+      const pending = sessionStorage.getItem("sg:select-service");
+      if (pending) {
+        applyServiceName(pending);
+        sessionStorage.removeItem("sg:select-service");
+      }
+    } catch {
+      // ignore storage failures
+    }
+
+    const onSelectService = (event: Event) => {
+      applyServiceName((event as CustomEvent<string>).detail);
+    };
     window.addEventListener("sg:select-service", onSelectService);
     return () => window.removeEventListener("sg:select-service", onSelectService);
   }, []);
+
+  // React Router client navigations to /#contact do not always scroll; do it explicitly.
+  useEffect(() => {
+    if (hash !== "#contact") return;
+    const id = window.setTimeout(() => {
+      sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, [hash]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -79,7 +104,7 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="section-padding bg-slate-dark">
+    <section ref={sectionRef} id="contact" className="section-padding bg-slate-dark">
       <div className="container mx-auto max-w-5xl">
         <div className="grid lg:grid-cols-2 gap-16">
           <div className="space-y-8">
@@ -91,23 +116,15 @@ const ContactSection = () => {
             <div className="space-y-4">
               <div className="flex items-center gap-3 text-primary-foreground/85">
                 <Mail className="h-5 w-5 text-orange-bright" aria-hidden="true" />
-                <a href={`mailto:${contactEmail}`} className="font-sans hover:text-orange-bright transition-colors">{contactEmail}</a>
+                <a href={`mailto:${contactEmail}`} className="font-sans hover:text-orange-bright transition-colors py-1">{contactEmail}</a>
               </div>
               <div className="flex items-center gap-3 text-primary-foreground/85">
                 <Phone className="h-5 w-5 text-orange-bright" aria-hidden="true" />
-                <a href={contactPhoneHref} className="font-sans hover:text-orange-bright transition-colors">
+                <a href={contactPhoneHref} className="font-sans hover:text-orange-bright transition-colors py-1">
                   {contactPhone}
                 </a>
               </div>
               <p className="text-sm text-primary-foreground/70 font-sans pl-8">{c.phone_text}</p>
-            </div>
-
-            <div className="bg-sidebar-accent rounded-lg p-6 space-y-3">
-              <p className="font-bold text-primary-foreground font-serif">Free Resource</p>
-              <p className="text-sm text-primary-foreground/80 font-sans">Explore our AI Starter Kit with 10 safe first use-cases, 5 privacy do's and don'ts, and our 3-step prompt formula.</p>
-              <a href="/ai-starter-kit" className="inline-flex items-center text-sm font-medium text-orange-bright hover:underline underline-offset-4">
-                Open AI Starter Kit <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-              </a>
             </div>
           </div>
 

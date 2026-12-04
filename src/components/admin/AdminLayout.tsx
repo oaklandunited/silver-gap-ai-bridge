@@ -3,6 +3,7 @@ import { Outlet, useNavigate } from "react-router-dom";
 import { useAdmin } from "@/hooks/useAdmin";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AdminSidebar } from "./AdminSidebar";
+import { PageLoading } from "@/components/PageLoading";
 
 export const AdminLayout = () => {
   const { isAdmin, loading } = useAdmin();
@@ -13,11 +14,7 @@ export const AdminLayout = () => {
   }, [isAdmin, loading, navigate]);
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <p className="text-muted-foreground">Loading...</p>
-      </div>
-    );
+    return <PageLoading label="Loading admin…" />;
   }
 
   if (!isAdmin) return null;

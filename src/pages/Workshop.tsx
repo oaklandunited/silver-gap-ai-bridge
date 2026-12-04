@@ -8,6 +8,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ArrowLeft, CheckSquare, BookOpen, HelpCircle, Award } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { Wordmark } from "@/components/Wordmark";
+import { PageLoading } from "@/components/PageLoading";
 
 interface Material {
   id: string;
@@ -117,7 +119,7 @@ const Workshop = () => {
   };
 
   if (authLoading || loading) {
-    return <div className="min-h-screen flex items-center justify-center bg-background"><p className="text-muted-foreground">Loading...</p></div>;
+    return <PageLoading label="Loading workshop materials…" />;
   }
 
   const checklists = materials.filter((m) => m.type === "checklist");
@@ -130,8 +132,12 @@ const Workshop = () => {
     <div className="min-h-screen bg-background">
       <header className="border-b border-border bg-card">
         <div className="container mx-auto flex items-center justify-between h-16 px-6">
-          <Link to="/" className="font-serif text-xl font-bold tracking-tight text-foreground">
-            The Silver <span className="text-orange">Gap</span>
+          <Link to="/" className="text-foreground">
+            <Wordmark
+              showMark
+              className="font-serif text-xl font-bold tracking-tight"
+              accentClassName="text-orange"
+            />
           </Link>
         </div>
       </header>

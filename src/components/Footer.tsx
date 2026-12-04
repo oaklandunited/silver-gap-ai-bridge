@@ -12,6 +12,7 @@ const defaults = {
   linkedin_url: "https://www.linkedin.com/in/greggmaynard/",
   links: [
     { label: "Services", href: "#services" },
+    { label: "AI Starter Kit", href: "/ai-starter-kit" },
     { label: "FAQ", href: "#faq" },
     { label: "Contact", href: "#contact" },
   ],
@@ -49,19 +50,26 @@ const Footer = () => {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-6">
-            {links.map((link: any) => (
-              <a key={link.label} href={link.href} className="text-sm text-primary-foreground/75 hover:text-primary-foreground transition-colors font-sans">
+            {links.map((link: { label: string; href: string }) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="inline-flex items-center min-h-11 text-sm text-primary-foreground/75 hover:text-primary-foreground transition-colors font-sans"
+              >
                 {link.label}
               </a>
             ))}
-            <Link to="/privacy" className="text-sm text-primary-foreground/75 hover:text-primary-foreground transition-colors font-sans">
+            <Link
+              to="/privacy"
+              className="inline-flex items-center min-h-11 text-sm text-primary-foreground/75 hover:text-primary-foreground transition-colors font-sans"
+            >
               Privacy Policy
             </Link>
             <Button
               variant="link"
               type="button"
               onClick={openCookieSettings}
-              className="text-sm text-primary-foreground/75 hover:text-primary-foreground transition-colors font-sans"
+              className="min-h-11 text-sm text-primary-foreground/75 hover:text-primary-foreground transition-colors font-sans"
             >
               Cookie settings
             </Button>

@@ -57,11 +57,11 @@ const sectionSchemas: Record<string, { label: string; fields: { key: string; lab
     ],
   },
   testimonials: {
-    label: "What You'll Practice Section",
+    label: "Skills You'll Practice (homepage)",
     fields: [
       { key: "tagline", label: "Tagline", type: "text" },
       { key: "headline", label: "Headline", type: "text" },
-      { key: "items", label: 'Items JSON: [{"title":"...","description":"..."}]', type: "textarea" },
+      { key: "items", label: 'Skill items JSON: [{"title":"...","description":"..."}]', type: "textarea" },
     ],
   },
   about: {
