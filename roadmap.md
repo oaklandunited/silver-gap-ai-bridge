@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Build and verify a public practical AI Skills Check with immediate strengths, gaps, and lesson recommendations
+- [x] Build and verify a free Context + Task + Format Prompt Builder with copyable output
+
 - [x] Real contact info (info@thesilvergap.com, (561) 916-5554) in contact section + footer
 - [x] Ask Your Coach: AI Q&A grounded in training materials
 - [x] Review all site content for current AI trends and update copy

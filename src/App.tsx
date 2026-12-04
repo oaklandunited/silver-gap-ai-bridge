@@ -14,6 +14,8 @@ import Workshop from "./pages/Workshop";
 import AIStarterKit from "./pages/AIStarterKit";
 import AskCoach from "./pages/AskCoach";
 import Training from "./pages/Training";
+import AISkillsCheck from "./pages/AISkillsCheck";
+import PromptBuilder from "./pages/PromptBuilder";
 import Privacy from "./pages/Privacy";
 import OAuthConsent from "./pages/OAuthConsent";
 import NotFound from "./pages/NotFound";
@@ -76,6 +78,8 @@ const App = () => (
               <Route path="/ai-starter-kit" element={<AIStarterKit />} />
               <Route path="/ask-coach" element={<AskCoach />} />
               <Route path="/training/:slug" element={<Training />} />
+              <Route path="/ai-skills-check" element={<AISkillsCheck />} />
+              <Route path="/prompt-builder" element={<PromptBuilder />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
 

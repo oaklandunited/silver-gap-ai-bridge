@@ -11,6 +11,7 @@ const navLinks = [
   { label: "What you'll practice", href: "#testimonials" },
   { label: "FAQ", href: "#faq" },
   { label: "AI Starter Kit", href: "/ai-starter-kit" },
+  { label: "Free tools", href: "/ai-skills-check" },
 ];
 
 const Header = () => {
@@ -45,7 +46,7 @@ const Header = () => {
           <Wordmark className="font-serif text-2xl font-bold tracking-tight" accentClassName="text-orange" />
         </a>
 
-        <nav className="hidden md:flex items-center gap-7">
+        <nav className="hidden xl:flex items-center gap-4">
           {navLinks.map((l) => (
             <a
               key={l.href}
@@ -74,17 +75,19 @@ const Header = () => {
           </Button>
         </nav>
 
-        <button
-          className={`md:hidden transition-colors duration-200 ${overHero ? "text-primary-foreground" : "text-foreground"}`}
+        <Button
+          variant="ghost" size="icon"
+          className={`xl:hidden transition-colors duration-200 ${overHero ? "text-primary-foreground" : "text-foreground"}`}
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
         >
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        </Button>
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden bg-background border-b border-border px-6 pb-6 space-y-4">
+        <div className="xl:hidden bg-background border-b border-border px-6 pb-6 space-y-4 max-h-[calc(100dvh-4rem)] overflow-y-auto">
           {navLinks.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="block text-base font-medium text-muted-foreground hover:text-foreground">
               {l.label}
