@@ -1,9 +1,8 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { CheckCircle, Shield, Lightbulb, Download } from "lucide-react";
+import { CheckCircle, Download } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { trackMetaLead } from "@/lib/metaPixel";
 import Footer from "@/components/Footer";
@@ -27,37 +26,34 @@ const useCases = [
 ];
 
 const privacyDos = [
-  "DO follow the Golden Rule — only enter information you'd share with an outside party unless your organization approved the tool for it",
-  "DO use general templates — ask for frameworks, outlines, and structures without sensitive details",
-  "DO anonymize before sharing — change names, companies, and specifics to fictional equivalents",
-  "DO check your company's AI policy and account settings first — know what's approved and whether training is turned off",
-  "DO review app connector permissions and verify important facts, numbers, and citations before acting on AI output",
+  "Follow the Golden Rule — only enter information you'd share with an outside party unless your organization approved the tool for it",
+  "Use general templates — ask for frameworks, outlines, and structures without sensitive details",
+  "Anonymize before sharing — change names, companies, and specifics to fictional equivalents",
+  "Check your company's AI policy and account settings first — know what's approved and whether training is turned off",
+  "Review app connector permissions and verify important facts, numbers, and citations before acting on AI output",
 ];
 
 const privacyDonts = [
-  "DON'T paste confidential contracts, financials, or legal documents into unapproved or personal AI accounts",
-  "DON'T share employee personal data (SSNs, salaries, performance reviews) outside approved enterprise tools",
-  "DON'T input client proprietary information without explicit permission",
-  "DON'T assume every AI account has the same privacy rules — personal plans and business plans handle data differently",
-  "DON'T share passwords, API keys, or security credentials, or let an AI agent send messages or change files without your review",
+  "Paste confidential contracts, financials, or legal documents into unapproved or personal AI accounts",
+  "Share employee personal data (SSNs, salaries, performance reviews) outside approved enterprise tools",
+  "Input client proprietary information without explicit permission",
+  "Assume every AI account has the same privacy rules — personal plans and business plans handle data differently",
+  "Share passwords, API keys, or security credentials, or let an AI agent send messages or change files without your review",
 ];
 
 const promptSteps = [
   {
     step: "Context",
-    color: "bg-accent/10 text-accent",
     description: "Tell AI who you are and what situation you're in",
     example: "\"I'm a senior project manager at a mid-size construction company...\"",
   },
   {
     step: "Task",
-    color: "bg-primary/10 text-primary",
     description: "Clearly state what you want AI to do",
     example: "\"Write a professional email to my team announcing the new timeline...\"",
   },
   {
     step: "Format",
-    color: "bg-secondary text-secondary-foreground",
     description: "Specify how you want the output structured",
     example: "\"Keep it under 200 words, use bullet points for the key dates, and end with next steps.\"",
   },
@@ -110,53 +106,69 @@ const AIStarterKit = () => {
 
   return (
     <div className="min-h-screen bg-background">
-    <Header solid />
+      <Header solid />
 
-    <main className="container mx-auto max-w-4xl px-6 pt-28 pb-16 space-y-16">
-      <div className="text-center space-y-4">
-        <h1 className="text-4xl font-bold font-serif text-foreground">AI Starter Kit</h1>
-        <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          A 12-page practical guide with 10 safe starting workflows, privacy guidelines, copy-ready prompts, and a seven-day practice plan.
-        </p>
-      </div>
+      <main className="container mx-auto max-w-3xl px-6 pt-28 pb-16 space-y-16">
+        <div className="space-y-4 max-w-[58ch]">
+          <h1 className="text-4xl font-bold font-serif text-foreground leading-tight">AI Starter Kit</h1>
+          <p className="text-lg text-muted-foreground font-sans leading-relaxed">
+            Read the essentials here, then email yourself the printable 12-page PDF with workflows, privacy guidance, and a seven-day practice plan.
+          </p>
+        </div>
 
-      {/* Download Signup Form */}
-      <Card className="border-accent/30 bg-card">
-        <CardHeader>
-          <CardTitle className="text-xl font-serif text-foreground">
-            Download the Free 12-Page PDF Guide
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
+        <section
+          id="download"
+          className="border-y border-border py-8 space-y-5"
+          aria-labelledby="starter-kit-download-heading"
+        >
+          <div className="space-y-2 max-w-[54ch]">
+            <h2 id="starter-kit-download-heading" className="text-2xl font-bold font-serif text-foreground">
+              Get the printable PDF
+            </h2>
+            <p className="text-base text-muted-foreground font-sans leading-relaxed">
+              The guide below is free to read on this page. Leave your name and email if you want the PDF download and a copy sent to your inbox.
+            </p>
+          </div>
+
           {submitted ? (
             <div className="space-y-4">
-              <p className="text-foreground font-medium flex items-center gap-2">
-                <CheckCircle className="h-5 w-5 text-accent flex-shrink-0" />
-                You're all set! Your PDF is ready to download.
+              <p className="text-foreground font-medium flex items-center gap-2 font-sans">
+                <CheckCircle className="h-5 w-5 text-accent flex-shrink-0" aria-hidden="true" />
+                You're all set. Your PDF is ready.
               </p>
               <Button variant="accent" size="lg" asChild>
                 <a href={PDF_URL} download="AI_Starter_Kit_The_Silver_Gap.pdf">
-                  <Download className="h-4 w-4 mr-2" />
+                  <Download className="h-4 w-4 mr-2" aria-hidden="true" />
                   Download AI Starter Kit (PDF)
                 </a>
               </Button>
-              <p role="status" className="text-muted-foreground">
-                {emailSent ? "We’ve also sent a confirmation with your guide link. Check your inbox and spam folder." : "Your signup is saved, but we couldn’t send the email confirmation. Download your guide here, or contact info@thesilvergap.com for help."}
+              <p role="status" className="text-muted-foreground font-sans">
+                {emailSent
+                  ? "We've also sent a confirmation with your guide link. Check your inbox and spam folder."
+                  : "Your signup is saved, but we couldn't send the email confirmation. Download your guide here, or contact info@thesilvergap.com for help."}
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSignup} className="space-y-4" noValidate>
+            <form onSubmit={handleSignup} className="space-y-4 max-w-xl" noValidate>
               <div className="hidden" aria-hidden="true">
                 <label htmlFor="starter-kit-website">Website</label>
-                <input id="starter-kit-website" value={website} onChange={e => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" />
+                <input
+                  id="starter-kit-website"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
               </div>
-              <p className="text-sm text-muted-foreground">
-                Enter your name and email to unlock the printable PDF version of the AI Starter Kit.
+              <p className="text-sm text-muted-foreground font-sans">
+                We'll email your guide link and save your request.{" "}
+                <Link to="/privacy" className="underline underline-offset-4">
+                  Privacy Policy
+                </Link>
               </p>
-              <p className="text-sm text-muted-foreground">We’ll email your guide link and save your request. <Link to="/privacy" className="underline">Privacy Policy</Link></p>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="starter-kit-name" className="text-sm font-medium text-foreground">
+                  <label htmlFor="starter-kit-name" className="text-sm font-medium text-foreground font-sans">
                     Full Name
                   </label>
                   <Input
@@ -171,7 +183,7 @@ const AIStarterKit = () => {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label htmlFor="starter-kit-email" className="text-sm font-medium text-foreground">
+                  <label htmlFor="starter-kit-email" className="text-sm font-medium text-foreground font-sans">
                     Email Address
                   </label>
                   <Input
@@ -187,134 +199,127 @@ const AIStarterKit = () => {
                 </div>
               </div>
               {error && (
-                <p role="alert" className="text-sm text-destructive font-medium">
+                <p role="alert" className="text-sm text-destructive font-medium font-sans">
                   {error}
                 </p>
               )}
               <Button type="submit" variant="accent" size="lg" disabled={submitting}>
-                <Download className="h-4 w-4 mr-2" />
-                {submitting ? "Unlocking PDF..." : "Get the Free PDF"}
+                <Download className="h-4 w-4 mr-2" aria-hidden="true" />
+                {submitting ? "Sending…" : "Email me the PDF"}
               </Button>
             </form>
           )}
-        </CardContent>
-      </Card>
+        </section>
 
-      {/* 10 Safe Use Cases */}
-      <section className="space-y-6">
-        <h2 className="text-2xl font-bold font-serif text-foreground flex items-center gap-3">
-          <Lightbulb className="h-6 w-6 text-accent" /> 10 Safe First Use-Cases
-        </h2>
-        <p className="text-muted-foreground">Start here. These are low-risk, high-value ways to begin using AI tools today:</p>
-        <div className="space-y-3">
-          {useCases.map((uc, i) => (
-            <div key={i} className="flex items-start gap-3 p-4 rounded-lg bg-card border border-border">
-              <span className="flex-shrink-0 w-8 h-8 rounded-full bg-accent/10 text-accent font-bold flex items-center justify-center text-sm">{i + 1}</span>
-              <p className="text-foreground text-sm leading-relaxed">{uc}</p>
+        <section className="space-y-6" aria-labelledby="use-cases-heading">
+          <div className="space-y-2 max-w-[54ch]">
+            <h2 id="use-cases-heading" className="text-2xl font-bold font-serif text-foreground">
+              10 safe first use-cases
+            </h2>
+            <p className="text-muted-foreground font-sans">
+              Low-risk, high-value ways to begin using AI tools today.
+            </p>
+          </div>
+          <ol className="divide-y divide-border border-t border-b border-border">
+            {useCases.map((uc, i) => (
+              <li key={uc} className="flex items-start gap-4 py-4">
+                <span className="shrink-0 w-8 text-accent font-serif font-bold tabular-nums">{i + 1}</span>
+                <p className="text-foreground text-base leading-relaxed font-sans">{uc}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="space-y-8" aria-labelledby="privacy-heading">
+          <div className="space-y-2 max-w-[54ch]">
+            <h2 id="privacy-heading" className="text-2xl font-bold font-serif text-foreground">
+              AI privacy quick guide
+            </h2>
+            <p className="text-muted-foreground font-sans">
+              Follow these rules to stay safe when using AI tools.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-10">
+            <div className="space-y-4">
+              <h3 className="text-lg font-bold font-serif text-accent">Do</h3>
+              <ul className="space-y-3">
+                {privacyDos.map((d) => (
+                  <li key={d} className="flex items-start gap-3">
+                    <CheckCircle className="h-4 w-4 text-accent flex-shrink-0 mt-1" aria-hidden="true" />
+                    <p className="text-base text-foreground font-sans leading-relaxed">{d}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
-          ))}
-        </div>
-      </section>
+            <div className="space-y-4">
+              <h3 className="text-lg font-bold font-serif text-foreground">Don't</h3>
+              <ul className="space-y-3">
+                {privacyDonts.map((d) => (
+                  <li key={d} className="flex items-start gap-3">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-destructive" aria-hidden="true" />
+                    <p className="text-base text-foreground font-sans leading-relaxed">{d}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
 
-      {/* Privacy Guide */}
-      <section className="space-y-6">
-        <h2 className="text-2xl font-bold font-serif text-foreground flex items-center gap-3">
-          <Shield className="h-6 w-6 text-accent" /> AI Privacy Quick Guide
-        </h2>
-        <p className="text-muted-foreground">Your data matters. Follow these rules to stay safe when using AI tools:</p>
+        <section className="space-y-8" aria-labelledby="prompt-formula-heading">
+          <div className="space-y-3 max-w-[54ch]">
+            <h2 id="prompt-formula-heading" className="text-2xl font-bold font-serif text-foreground">
+              The 3-step prompt formula
+            </h2>
+            <p className="text-muted-foreground font-sans leading-relaxed">
+              Clear context, a specific task, and a requested format usually produce a stronger first draft. Review and verify the result, then refine as needed.
+            </p>
+            <p className="text-xl font-bold font-serif text-foreground">
+              <span className="text-accent">Context</span> + Task + Format = better first drafts
+            </p>
+          </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          <Card className="border-accent/20">
-            <CardHeader>
-              <CardTitle className="text-lg text-accent">5 Do's ✓</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {privacyDos.map((d, i) => (
-                <div key={i} className="flex items-start gap-2">
-                  <CheckCircle className="h-4 w-4 text-accent flex-shrink-0 mt-0.5" />
-                  <p className="text-sm text-foreground">{d}</p>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
-          <Card className="border-destructive/20">
-            <CardHeader>
-              <CardTitle className="text-lg text-destructive">5 Don'ts ✗</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {privacyDonts.map((d, i) => (
-                <div key={i} className="flex items-start gap-2">
-                  <Shield className="h-4 w-4 text-destructive flex-shrink-0 mt-0.5" />
-                  <p className="text-sm text-foreground">{d}</p>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
-        </div>
-      </section>
+          <div className="divide-y divide-border border-t border-b border-border">
+            {promptSteps.map((s, i) => (
+              <div key={s.step} className="py-6 space-y-2">
+                <p className="text-sm font-semibold text-accent font-sans">
+                  Step {i + 1} · {s.step}
+                </p>
+                <p className="font-medium text-foreground font-sans">{s.description}</p>
+                <p className="text-base text-muted-foreground font-sans italic leading-relaxed">{s.example}</p>
+              </div>
+            ))}
+          </div>
 
-      {/* 3-Step Prompt Formula */}
-      <section className="space-y-6">
-        <h2 className="text-2xl font-bold font-serif text-foreground flex items-center gap-3">
-          <Lightbulb className="h-6 w-6 text-accent" /> The 3-Step Prompt Formula
-        </h2>
-        <p className="text-muted-foreground">
-          Clear context, a specific task, and a requested format usually produce a much stronger first draft. Review and verify the result, then refine as needed:
-        </p>
+          <div className="space-y-3 border-l-4 border-orange bg-warm p-5 md:p-6">
+            <h3 className="font-bold font-serif text-foreground">Full example prompt</h3>
+            <p className="text-base text-foreground leading-relaxed font-sans">
+              <span className="text-accent font-medium">[Context]</span> "I'm a senior HR director at a healthcare company with 200 employees. We're rolling out a new PTO policy."
+              <br /><br />
+              <span className="font-medium">[Task]</span> "Write an announcement email to all staff explaining the changes and why we're making them."
+              <br /><br />
+              <span className="font-medium">[Format]</span> "Keep it under 300 words, use a warm but professional tone, include the 3 key changes as bullet points, and end with who to contact for questions."
+            </p>
+          </div>
+        </section>
 
-        <div className="text-center py-6">
-          <p className="text-2xl font-bold font-serif text-foreground">
-            <span className="text-accent">Context</span> + <span className="text-primary">Task</span> + <span className="text-muted-foreground">Format</span> = Better First Drafts
+        <div className="border-t border-border pt-10 space-y-4 max-w-[54ch]">
+          <h2 className="text-xl font-bold font-serif text-foreground">Ready to go deeper?</h2>
+          <p className="text-muted-foreground font-sans">
+            Our workshops give you hands-on practice with your real work — not generic exercises.
           </p>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <Button variant="accent" size="lg" asChild>
+              <Link to="/#contact">Book a free consultation</Link>
+            </Button>
+            <Button variant="outline" size="lg" asChild>
+              <Link to="/#services">View services</Link>
+            </Button>
+          </div>
         </div>
-
-        <div className="space-y-6">
-          {promptSteps.map((s) => (
-            <Card key={s.step}>
-              <CardContent className="p-6 space-y-3">
-                <div className="flex items-center gap-3">
-                  <span className={`px-3 py-1 rounded-full text-sm font-semibold ${s.color}`}>{s.step}</span>
-                  <p className="font-medium text-foreground">{s.description}</p>
-                </div>
-                <div className="bg-muted rounded-lg p-4">
-                  <p className="text-sm text-muted-foreground italic">{s.example}</p>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        <Card className="bg-accent/5 border-accent/20">
-          <CardContent className="p-6 space-y-3">
-            <h3 className="font-bold font-serif text-foreground">Full Example Prompt:</h3>
-            <div className="bg-card rounded-lg p-4 border border-border">
-              <p className="text-sm text-foreground leading-relaxed">
-                <span className="text-accent font-medium">[Context]</span> "I'm a senior HR director at a healthcare company with 200 employees. We're rolling out a new PTO policy."
-                <br /><br />
-                <span className="text-primary font-medium">[Task]</span> "Write an announcement email to all staff explaining the changes and why we're making them."
-                <br /><br />
-                <span className="text-muted-foreground font-medium">[Format]</span> "Keep it under 300 words, use a warm but professional tone, include the 3 key changes as bullet points, and end with who to contact for questions."
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-      </section>
-
-      <div className="text-center space-y-4 py-8">
-        <h3 className="text-xl font-bold font-serif text-foreground">Ready to go deeper?</h3>
-        <p className="text-muted-foreground">Our workshops give you hands-on practice with your real work — not generic exercises.</p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button variant="accent" size="lg" asChild>
-            <Link to="/#contact">Book a Free Consultation</Link>
-          </Button>
-          <Button variant="outline" size="lg" asChild>
-            <Link to="/#services">View Services</Link>
-          </Button>
-        </div>
-      </div>
-    </main>
-    <Footer />
-  </div>
+      </main>
+      <Footer />
+    </div>
   );
 };
 

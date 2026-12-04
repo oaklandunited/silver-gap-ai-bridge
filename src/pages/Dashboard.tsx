@@ -5,6 +5,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { BookOpen, CheckCircle, LogOut, GraduationCap, Sparkles } from "lucide-react";
+import { Wordmark } from "@/components/Wordmark";
+import { PageLoading } from "@/components/PageLoading";
 
 interface Workshop {
   id: string;
@@ -41,26 +43,38 @@ const Dashboard = () => {
         supabase.from("enrollments").select("*, workshops(*)").eq("user_id", user.id),
         supabase.from("workshops").select("*").eq("is_active", true),
       ]);
-      if (enrollRes.data) setEnrollments(enrollRes.data as any);
-      if (workshopRes.data) setWorkshops(workshopRes.data as any);
+      if (enrollRes.data) setEnrollments(enrollRes.data as Enrollment[]);
+      if (workshopRes.data) setWorkshops(workshopRes.data as Workshop[]);
       setLoading(false);
     };
     fetchData();
   }, [user]);
 
   if (authLoading || loading) {
-    return <div className="min-h-screen flex items-center justify-center bg-background"><p className="text-muted-foreground">Loading...</p></div>;
+    return <PageLoading label="Loading your learning portal…" />;
   }
 
   const enrolledIds = new Set(enrollments.map((e) => e.workshop_id));
   const availableWorkshops = workshops.filter((w) => !enrolledIds.has(w.id));
 
+  const contactAboutWorkshop = (title: string) => {
+    try {
+      sessionStorage.setItem("sg:select-service", title);
+    } catch {
+      // ignore storage failures
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b border-border bg-card">
         <div className="container mx-auto flex items-center justify-between h-16 px-6">
-          <Link to="/" className="font-serif text-xl font-bold tracking-tight text-foreground">
-            The Silver <span className="text-orange">Gap</span>
+          <Link to="/" className="text-foreground">
+            <Wordmark
+              showMark
+              className="font-serif text-xl font-bold tracking-tight"
+              accentClassName="text-orange"
+            />
           </Link>
           <div className="flex items-center gap-4">
             <span className="text-sm text-muted-foreground hidden sm:inline">{user?.email}</span>
@@ -135,7 +149,12 @@ const Dashboard = () => {
                   </CardHeader>
                   <CardContent>
                     <Button variant="outline" size="sm" asChild>
-                      <a href="#contact">Contact to Enroll</a>
+                      <Link
+                        to="/#contact"
+                        onClick={() => contactAboutWorkshop(workshop.title)}
+                      >
+                        Contact to Enroll
+                      </Link>
                     </Button>
                   </CardContent>
                 </Card>
@@ -145,16 +164,16 @@ const Dashboard = () => {
         )}
 
         {enrollments.length === 0 && availableWorkshops.length === 0 && (
-          <Card className="text-center py-12">
-            <CardContent>
-              <BookOpen className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-              <h3 className="text-lg font-semibold font-serif">No workshops yet</h3>
-              <p className="text-muted-foreground mt-2">Contact us to get started with your AI training journey.</p>
-              <Button variant="accent" className="mt-4" asChild>
-                <Link to="/#contact">Get Started</Link>
-              </Button>
-            </CardContent>
-          </Card>
+          <div className="text-center py-12 border border-border rounded-lg space-y-4 px-6">
+            <BookOpen className="h-12 w-12 mx-auto text-muted-foreground" aria-hidden="true" />
+            <h3 className="text-lg font-semibold font-serif">No workshops yet</h3>
+            <p className="text-muted-foreground max-w-[40ch] mx-auto">
+              Contact us to get started with your AI training journey.
+            </p>
+            <Button variant="accent" asChild>
+              <Link to="/#contact">Get Started</Link>
+            </Button>
+          </div>
         )}
       </main>
     </div>

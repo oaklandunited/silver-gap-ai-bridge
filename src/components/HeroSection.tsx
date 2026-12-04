@@ -20,9 +20,13 @@ const defaults = {
 const HeroSection = () => {
   const c = useSiteContent("hero", defaults);
   const imagery = useSiteSettings<Imagery>("imagery", imageryDefaults);
-  const { tagline } = useBranding();
+  const { tagline: brandingTagline } = useBranding();
   const heroSrc = imagery.hero_image_url?.trim() || heroImage;
   const heroAlt = imagery.hero_alt?.trim() || imageryDefaults.hero_alt;
+  const tagline = String(c.tagline ?? "").trim() || brandingTagline;
+  const trustBadges = Array.isArray(c.trust_badges)
+    ? c.trust_badges.map((b: unknown) => String(b ?? "").trim()).filter(Boolean)
+    : defaults.trust_badges;
 
   return (
     <section className="relative min-h-[100dvh] flex items-end overflow-hidden">
@@ -33,28 +37,40 @@ const HeroSection = () => {
       </div>
 
       <div className="relative container mx-auto px-6 pt-32 pb-16 md:pb-24">
-        <div className="max-w-4xl space-y-6">
-          <h1 className="text-[clamp(2.75rem,6.5vw,5.5rem)] font-bold leading-[0.98] tracking-[-0.03em] text-primary-foreground">
+        <div className="max-w-4xl space-y-5 md:space-y-6">
+          <div className="space-y-3">
+            <h1 className="text-primary-foreground">
+              <Wordmark
+                showMark
+                className="font-serif text-[clamp(2.5rem,7vw,4.75rem)] font-bold tracking-[-0.03em] leading-[0.98]"
+                accentClassName="text-orange-bright"
+              />
+            </h1>
+            <p className="text-base md:text-lg text-primary-foreground/85 font-sans max-w-[42ch]">
+              {tagline}
+            </p>
+          </div>
+
+          <p className="text-[clamp(1.35rem,3.2vw,2rem)] font-serif font-bold leading-snug tracking-[-0.02em] text-primary-foreground/95 max-w-[28ch]">
             {c.headline}{" "}
             <span className="text-orange-bright">{c.highlight}</span>.
-          </h1>
+          </p>
+
           <p className="text-base md:text-lg text-primary-foreground/90 leading-relaxed max-w-[54ch] font-sans">
             {c.subheadline}
           </p>
-          <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-6">
+
+          <div className="pt-1 flex flex-col sm:flex-row sm:items-center gap-4">
             <Button variant="accent" size="lg" asChild>
               <a href="#services">
                 {c.cta_primary} <ArrowRight className="ml-2 h-5 w-5" />
               </a>
             </Button>
-            <div className="flex flex-col gap-0.5 sm:border-l sm:border-primary-foreground/25 sm:pl-6">
-              <Wordmark
-                showMark
-                className="font-serif text-lg font-bold tracking-[-0.02em] text-primary-foreground"
-                accentClassName="text-orange-bright"
-              />
-              <span className="text-sm text-primary-foreground/75 font-sans">{tagline}</span>
-            </div>
+            {trustBadges.length > 0 && (
+              <p className="text-sm text-primary-foreground/75 font-sans sm:border-l sm:border-primary-foreground/25 sm:pl-6 max-w-[40ch]">
+                {trustBadges.join(" · ")}
+              </p>
+            )}
           </div>
         </div>
       </div>

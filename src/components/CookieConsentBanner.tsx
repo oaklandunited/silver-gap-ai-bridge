@@ -26,7 +26,6 @@ function isGpcEnabled(): boolean {
 
 export function CookieConsentBanner({ appContentId }: { appContentId: string }) {
   const { pathname } = useLocation();
-  const isPrivacyPage = pathname === "/privacy";
   const [showBanner, setShowBanner] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [analyticsOn, setAnalyticsOn] = useState(false);
@@ -64,9 +63,11 @@ export function CookieConsentBanner({ appContentId }: { appContentId: string }) 
     };
   }, [pathname]);
 
-  const isBlockingModal = showSettings || (showBanner && !isPrivacyPage);
+  // Full modal only for Cookie settings; first-visit consent uses a compact bottom bar
+  // so marketing pages keep the brand/hero visible.
+  const isBlockingModal = showSettings;
 
-  // Inert background + scroll lock + focus trap for blocking modal
+  // Inert background + scroll lock + focus trap for settings modal only
   useEffect(() => {
     const appEl = document.getElementById(appContentId) as (HTMLElement & { inert?: boolean }) | null;
     if (!isBlockingModal) {
@@ -112,9 +113,9 @@ export function CookieConsentBanner({ appContentId }: { appContentId: string }) 
     };
   }, [isBlockingModal, appContentId]);
 
-  // Pad page bottom on /privacy while the non-blocking bottom panel is shown
+  // Pad page bottom while the non-blocking consent bar is shown
   useEffect(() => {
-    if (!showBanner || !isPrivacyPage || showSettings) {
+    if (!showBanner || showSettings) {
       document.body.style.paddingBottom = "";
       return;
     }
@@ -128,7 +129,7 @@ export function CookieConsentBanner({ appContentId }: { appContentId: string }) 
       window.removeEventListener("resize", updatePadding);
       document.body.style.paddingBottom = "";
     };
-  }, [showBanner, isPrivacyPage, showSettings]);
+  }, [showBanner, showSettings]);
 
   const handleRejectAll = () => {
     saveChoices({ analytics: "denied", advertising: "denied" });
@@ -159,28 +160,24 @@ export function CookieConsentBanner({ appContentId }: { appContentId: string }) 
   if (!showBanner && !showSettings) return null;
 
   const bannerBody = (
-    <div className="space-y-4">
-      <div className="space-y-2">
-        <h2 className="font-serif text-xl font-bold text-foreground">Your privacy choices</h2>
+    <div className="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6">
+      <div className="space-y-1 flex-1 min-w-0">
+        <h2 className="font-serif text-lg font-bold text-foreground">Your privacy choices</h2>
         <p className="text-sm leading-relaxed text-muted-foreground font-sans">
-          We count visits without identifying you. If you accept, we also measure clicks and use advertising cookies to
-          measure our ads. This helps us improve the site and measure our advertising. Read our{" "}
+          We count visits without identifying you. Accepting also measures clicks and ads.{" "}
           <Link to="/privacy" className="text-accent underline underline-offset-4 hover:text-accent/80">
             Privacy Policy
           </Link>
-          .
         </p>
       </div>
-      <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-        <div className="grid grid-cols-2 gap-3 flex-1">
-          <Button type="button" variant="accent" onClick={handleRejectAll} className="w-full font-semibold">
-            Reject all
-          </Button>
-          <Button type="button" variant="accent" onClick={handleAcceptAll} className="w-full font-semibold">
-            Accept all
-          </Button>
-        </div>
-        <Button type="button" variant="ghost" onClick={openSettings} className="text-muted-foreground">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 shrink-0">
+        <Button type="button" variant="outline" onClick={handleRejectAll} className="min-h-11 font-semibold">
+          Reject all
+        </Button>
+        <Button type="button" variant="accent" onClick={handleAcceptAll} className="min-h-11 font-semibold">
+          Accept all
+        </Button>
+        <Button type="button" variant="ghost" onClick={openSettings} className="text-muted-foreground min-h-11">
           Cookie settings
         </Button>
       </div>
@@ -260,9 +257,11 @@ export function CookieConsentBanner({ appContentId }: { appContentId: string }) 
     return (
       <div
         ref={panelRef}
-        className="fixed bottom-0 inset-x-0 z-50 border-t border-border bg-card shadow-lg px-6 py-5"
+        className="fixed bottom-0 inset-x-0 z-50 border-t border-border bg-card/95 backdrop-blur-md shadow-lg px-4 sm:px-6 py-4"
+        role="region"
+        aria-label="Your privacy choices"
       >
-        <div className="container mx-auto max-w-4xl">{bannerBody}</div>
+        <div className="container mx-auto max-w-5xl">{bannerBody}</div>
       </div>
     );
   }
@@ -273,10 +272,10 @@ export function CookieConsentBanner({ appContentId }: { appContentId: string }) 
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-label={showSettings ? "Cookie settings" : "Your privacy choices"}
+        aria-label="Cookie settings"
         className="w-full max-w-lg rounded-xl border border-border bg-card p-6 shadow-2xl"
       >
-        {showSettings ? settingsBody : bannerBody}
+        {settingsBody}
       </div>
     </div>
   );

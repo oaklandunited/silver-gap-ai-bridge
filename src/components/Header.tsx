@@ -26,6 +26,9 @@ const Header = ({ solid = false }: { solid?: boolean }) => {
   }, []);
 
   const overHero = !solid && !scrolled && !mobileOpen;
+  const linkClass = overHero
+    ? "text-primary-foreground/90 hover:text-primary-foreground"
+    : "text-muted-foreground hover:text-foreground";
 
   return (
     <header
@@ -57,28 +60,29 @@ const Header = ({ solid = false }: { solid?: boolean }) => {
             <a
               key={l.href}
               href={l.href}
-              className={`text-sm font-medium transition-colors duration-200 ${
-                overHero
-                  ? "text-primary-foreground/90 hover:text-primary-foreground"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
+              className={`text-sm font-medium transition-colors duration-200 ${linkClass}`}
             >
               {l.label}
             </a>
           ))}
           <a
             href={user ? "/dashboard" : "/auth"}
-            className={`text-sm font-medium transition-colors duration-200 ${
-              overHero
-                ? "text-primary-foreground/90 hover:text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
+            className={`text-sm font-medium transition-colors duration-200 ${linkClass}`}
           >
             {user ? "Portal" : "Sign in"}
           </a>
-          <Button variant="accent" size="sm" asChild>
-            <a href="/#contact">Get started</a>
-          </Button>
+          {overHero ? (
+            <a
+              href="/#contact"
+              className={`text-sm font-medium transition-colors duration-200 ${linkClass}`}
+            >
+              Get started
+            </a>
+          ) : (
+            <Button variant="accent" size="sm" asChild>
+              <a href="/#contact">Get started</a>
+            </Button>
+          )}
         </nav>
 
         <Button
@@ -95,14 +99,14 @@ const Header = ({ solid = false }: { solid?: boolean }) => {
       {mobileOpen && (
         <div className="lg:hidden bg-background border-b border-border px-6 pb-6 space-y-4 max-h-[calc(100dvh-5rem)] overflow-y-auto">
           {navLinks.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="block text-base font-medium text-muted-foreground hover:text-foreground">
+            <a key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="block text-base font-medium text-muted-foreground hover:text-foreground py-1">
               {l.label}
             </a>
           ))}
-          <a href={user ? "/dashboard" : "/auth"} onClick={() => setMobileOpen(false)} className="block text-base font-medium text-muted-foreground hover:text-foreground">
+          <a href={user ? "/dashboard" : "/auth"} onClick={() => setMobileOpen(false)} className="block text-base font-medium text-muted-foreground hover:text-foreground py-1">
             {user ? "Portal" : "Sign in"}
           </a>
-          <Button variant="accent" className="w-full" asChild>
+          <Button variant="accent" className="w-full min-h-12" asChild>
             <a href="/#contact" onClick={() => setMobileOpen(false)}>Get started</a>
           </Button>
         </div>
