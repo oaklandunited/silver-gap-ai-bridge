@@ -11,10 +11,10 @@ const defaults = {
   instagram_url: "https://www.instagram.com/thesilvergap/",
   linkedin_url: "https://www.linkedin.com/in/greggmaynard/",
   links: [
-    { label: "Services", href: "#services" },
+    { label: "Services", href: "/#services" },
     { label: "AI Starter Kit", href: "/ai-starter-kit" },
-    { label: "FAQ", href: "#faq" },
-    { label: "Contact", href: "#contact" },
+    { label: "FAQ", href: "/#faq" },
+    { label: "Contact", href: "/#contact" },
   ],
 };
 
@@ -50,15 +50,21 @@ const Footer = () => {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-6">
-            {links.map((link: { label: string; href: string }) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="inline-flex items-center min-h-11 text-sm text-primary-foreground/75 hover:text-primary-foreground transition-colors font-sans"
-              >
-                {link.label}
-              </a>
-            ))}
+            {links.map((link: { label: string; href: string }) => {
+              const raw = String(link.href ?? "").trim();
+              const target = raw.startsWith("#") ? `/${raw}` : raw;
+              const isExternal = /^(https?:\/\/|mailto:|tel:)/i.test(target);
+              const cls = "inline-flex items-center min-h-11 text-sm text-primary-foreground/75 hover:text-primary-foreground transition-colors font-sans";
+              return isExternal ? (
+                <a key={link.label} href={target} className={cls}>
+                  {link.label}
+                </a>
+              ) : (
+                <Link key={link.label} to={target || "/"} className={cls}>
+                  {link.label}
+                </Link>
+              );
+            })}
             <Link
               to="/privacy"
               className="inline-flex items-center min-h-11 text-sm text-primary-foreground/75 hover:text-primary-foreground transition-colors font-sans"

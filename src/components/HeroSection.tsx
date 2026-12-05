@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import heroImage from "@/assets/hero-image.jpg";
@@ -62,9 +63,9 @@ const HeroSection = () => {
 
           <div className="pt-1 flex flex-col sm:flex-row sm:items-center gap-4">
             <Button variant="accent" size="lg" asChild>
-              <a href="#services">
+              <Link to="/#services">
                 {c.cta_primary} <ArrowRight className="ml-2 h-5 w-5" />
-              </a>
+              </Link>
             </Button>
             {trustBadges.length > 0 && (
               <p className="text-sm text-primary-foreground/75 font-sans sm:border-l sm:border-primary-foreground/25 sm:pl-6 max-w-[40ch]">
