@@ -1,6 +1,6 @@
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ChevronLeft, ChevronRight, PlayCircle, Clock } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ContactCTA from "@/components/ContactCTA";
@@ -34,6 +34,7 @@ const Training = () => {
   const { slug } = useParams();
   const course = getCourse(slug);
   const [params, setParams] = useSearchParams();
+  const lessonTopRef = useRef<HTMLDivElement>(null);
 
   if (!course) {
     return (
@@ -62,6 +63,13 @@ const Training = () => {
       n.set(k, v);
       return n;
     });
+
+  const selectLesson = (lessonNumber: number) => {
+    setP("lesson", String(lessonNumber));
+    window.requestAnimationFrame(() => {
+      lessonTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  };
 
   return (
     <>
@@ -100,7 +108,7 @@ const Training = () => {
             </nav>
 
             <div className="space-y-6 min-w-0">
-              <div>
+              <div ref={lessonTopRef} className="scroll-mt-24">
                 <p className="text-sm text-accent font-semibold">Lesson {idx + 1}</p>
                 <h2 className="text-2xl sm:text-3xl font-bold">{lesson.title}</h2>
                 <p className="flex items-center gap-1 text-muted-foreground mt-1">
@@ -184,7 +192,7 @@ const Training = () => {
                   variant="ghost"
                   className="min-h-11"
                   disabled={idx === 0}
-                  onClick={() => setP("lesson", String(idx))}
+                  onClick={() => selectLesson(idx)}
                 >
                   <ChevronLeft className="h-4 w-4 mr-1" />Previous lesson
                 </Button>
@@ -192,7 +200,7 @@ const Training = () => {
                   variant="accent"
                   className="min-h-11"
                   disabled={idx === course.lessons.length - 1}
-                  onClick={() => setP("lesson", String(idx + 2))}
+                  onClick={() => selectLesson(idx + 2)}
                 >
                   Next lesson<ChevronRight className="h-4 w-4 ml-1" />
                 </Button>

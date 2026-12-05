@@ -41,7 +41,7 @@ const Header = ({ solid = false }: { solid?: boolean }) => {
       <div className="container mx-auto flex items-center justify-between gap-6 h-20 px-6">
         <Link
           to="/"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={() => setMobileOpen(false)}
           className={`shrink-0 transition-colors duration-200 ${
             overHero
               ? "text-primary-foreground drop-shadow-[0_1px_10px_rgba(0,0,0,0.45)]"
@@ -57,30 +57,30 @@ const Header = ({ solid = false }: { solid?: boolean }) => {
 
         <nav className="hidden lg:flex items-center gap-5 whitespace-nowrap">
           {navLinks.map((l) => (
-            <a
+            <Link
               key={l.href}
-              href={l.href}
+              to={l.href}
               className={`text-sm font-medium transition-colors duration-200 ${linkClass}`}
             >
               {l.label}
-            </a>
+            </Link>
           ))}
-          <a
-            href={user ? "/dashboard" : "/auth"}
+          <Link
+            to={user ? "/dashboard" : "/auth"}
             className={`text-sm font-medium transition-colors duration-200 ${linkClass}`}
           >
             {user ? "Portal" : "Sign in"}
-          </a>
+          </Link>
           {overHero ? (
-            <a
-              href="/#contact"
+            <Link
+              to="/#contact"
               className={`text-sm font-medium transition-colors duration-200 ${linkClass}`}
             >
               Get started
-            </a>
+            </Link>
           ) : (
             <Button variant="accent" size="sm" asChild>
-              <a href="/#contact">Get started</a>
+              <Link to="/#contact">Get started</Link>
             </Button>
           )}
         </nav>
@@ -99,15 +99,15 @@ const Header = ({ solid = false }: { solid?: boolean }) => {
       {mobileOpen && (
         <div className="lg:hidden bg-background border-b border-border px-6 pb-6 space-y-4 max-h-[calc(100dvh-5rem)] overflow-y-auto">
           {navLinks.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="block text-base font-medium text-muted-foreground hover:text-foreground py-1">
+            <Link key={l.href} to={l.href} onClick={() => setMobileOpen(false)} className="block text-base font-medium text-muted-foreground hover:text-foreground py-1">
               {l.label}
-            </a>
+            </Link>
           ))}
-          <a href={user ? "/dashboard" : "/auth"} onClick={() => setMobileOpen(false)} className="block text-base font-medium text-muted-foreground hover:text-foreground py-1">
+          <Link to={user ? "/dashboard" : "/auth"} onClick={() => setMobileOpen(false)} className="block text-base font-medium text-muted-foreground hover:text-foreground py-1">
             {user ? "Portal" : "Sign in"}
-          </a>
+          </Link>
           <Button variant="accent" className="w-full min-h-12" asChild>
-            <a href="/#contact" onClick={() => setMobileOpen(false)}>Get started</a>
+            <Link to="/#contact" onClick={() => setMobileOpen(false)}>Get started</Link>
           </Button>
         </div>
       )}

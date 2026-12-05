@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSiteContent } from "@/hooks/useSiteContent";
@@ -41,14 +42,14 @@ const ServiceCard = ({ name, price, description, featured }: any) => {
       </div>
       <p className="text-base text-muted-foreground font-sans leading-relaxed flex-1">{description}</p>
       <div className="pt-2">
-        <a
-          href="#contact"
+        <Link
+          to="/#contact"
           onClick={handleSelect}
           className="inline-flex items-center text-sm font-semibold text-accent hover:underline underline-offset-4 group"
         >
           Ask about this option
           <ArrowRight className="ml-1.5 h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true" />
-        </a>
+        </Link>
       </div>
     </div>
   );
@@ -125,7 +126,7 @@ const ServicesSection = () => {
             </p>
           </div>
           <Button variant="accent" size="lg" asChild>
-            <a href="#contact">Book a consultation <ArrowRight className="ml-2 h-5 w-5" /></a>
+            <Link to="/#contact">Book a consultation <ArrowRight className="ml-2 h-5 w-5" /></Link>
           </Button>
         </div>
       </div>
