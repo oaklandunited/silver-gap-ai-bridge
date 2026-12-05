@@ -61,16 +61,16 @@ Deno.serve(async (req) => {
     const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
     if (!url || !key) throw new Error("Contact messages temporarily unavailable");
     const db = createClient(url, key);
+    let inserted = false;
     const result = await saveAndNotifyContact(async () => {
-      const { data: existing, error: lookupError } = await db.from("contact_submissions").select("first_name,last_name,email,message").eq("id", submissionId).maybeSingle();
-      if (lookupError) throw new Error("Could not save message");
-      if (existing) {
-        if (existing.first_name !== firstName || existing.last_name !== lastName || existing.email !== email || existing.message !== message) throw new Error("Please refresh and try again");
+      const { error } = await db.from("contact_submissions").insert({ id: submissionId, first_name: firstName, last_name: lastName, email, message });
+      if (error?.code === "23505") {
         return;
       }
-      const { error } = await db.from("contact_submissions").insert({ id: submissionId, first_name: firstName, last_name: lastName, email, message });
       if (error) throw new Error("Could not save message");
+      inserted = true;
     }, async () => {
+      if (!inserted) return true;
       const notification = await sendTemplateEmail("contact-notification", "info@thesilvergap.com", {
         templateData: { name: `${firstName} ${lastName}`, email, message }, replyTo: email,
         idempotencyKey: `contact-notification-${submissionId}`,

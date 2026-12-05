@@ -22,12 +22,18 @@ interface Enrollment {
   profiles: { full_name: string | null };
 }
 
+const sanitizeCsvCell = (value: unknown): string => {
+  const str = String(value ?? "");
+  const safe = /^[\s]*[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+  return `"${safe.replace(/"/g, '""')}"`;
+};
+
 const downloadCSV = (rows: Record<string, any>[], filename: string) => {
   if (!rows.length) return;
   const headers = Object.keys(rows[0]);
   const csv = [
     headers.join(","),
-    ...rows.map((r) => headers.map((h) => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(",")),
+    ...rows.map((r) => headers.map((h) => sanitizeCsvCell(r[h])).join(",")),
   ].join("\n");
   const blob = new Blob([csv], { type: "text/csv" });
   const url = URL.createObjectURL(blob);

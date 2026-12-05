@@ -94,28 +94,25 @@ const Workshop = () => {
 
   const submitQuiz = async (materialId: string, questions: any[], answers: Record<number, string>) => {
     if (!user) return;
-    let correct = 0;
-    questions.forEach((q: any, i: number) => {
-      if (answers[i] === q.correct) correct++;
-    });
-    const score = Math.round((correct / questions.length) * 100);
-
     const payload = {
       user_id: user.id,
       material_id: materialId,
       answers,
-      score,
       completed: true,
       completed_at: new Date().toISOString(),
     };
 
-    if (progress[materialId]) {
-      await supabase.from("student_progress").update(payload).eq("user_id", user.id).eq("material_id", materialId);
-    } else {
-      await supabase.from("student_progress").insert(payload);
+    const query = progress[materialId]
+      ? supabase.from("student_progress").update(payload).eq("user_id", user.id).eq("material_id", materialId)
+      : supabase.from("student_progress").insert(payload);
+    const { data, error } = await query.select("material_id, completed, answers, score").single();
+    if (error || !data) {
+      toast({ title: "Could not save quiz", description: "Please try submitting again.", variant: "destructive" });
+      return;
     }
-    setProgress((p) => ({ ...p, [materialId]: payload }));
-    toast({ title: `Quiz Complete!`, description: `You scored ${score}% (${correct}/${questions.length})` });
+    const savedScore = data.score ?? 0;
+    setProgress((p) => ({ ...p, [materialId]: data as Progress }));
+    toast({ title: `Quiz Complete!`, description: `You scored ${savedScore}% (${Math.round((savedScore / 100) * questions.length)}/${questions.length})` });
   };
 
   if (authLoading || loading) {

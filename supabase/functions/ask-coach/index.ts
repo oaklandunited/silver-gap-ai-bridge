@@ -93,17 +93,13 @@ How to answer:
 TRAINING CONTENT:
 ${context}`;
 
-    const input = [
-      ...messages.slice(-10).map((m) => ({
-        role: m.role === "assistant" ? "assistant" : "user",
-        content: [
-          {
-            type: m.role === "assistant" ? "output_text" : "input_text",
-            text: String(m.content ?? "").slice(0, 4000),
-          },
-        ],
-      })),
-    ];
+    const input = messages
+      .filter((m) => m?.role === "user" && typeof m?.content === "string" && m.content.trim().length > 0)
+      .slice(-10)
+      .map((m) => ({
+        role: "user" as const,
+        content: [{ type: "input_text" as const, text: m.content.slice(0, 4000) }],
+      }));
 
     const aiRes = await fetch("https://ai.gateway.lovable.dev/v1/responses", {
       method: "POST",
