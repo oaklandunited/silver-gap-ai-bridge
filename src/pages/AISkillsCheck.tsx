@@ -42,8 +42,11 @@ export default function AISkillsCheck() {
       <section className="border-y border-border py-8" aria-labelledby="recommendation">
         <p className="text-base font-semibold text-primary mb-2">Recommended next lesson</p>
         <h3 id="recommendation" className="text-2xl font-bold">{lesson?.title}</h3>
-        <p className="mt-3 mb-5 text-muted-foreground">{result.recommendation} These habits apply across tools; start with the ChatGPT lesson plan and slides.</p>
-        <Button variant="accent" asChild className="text-base h-auto min-h-12 whitespace-normal"><Link to={`/training/chatgpt-mastery?lesson=${result.lesson}&view=plan`}>Open recommended lesson<ArrowRight aria-hidden="true" /></Link></Button>
+        <p className="mt-3 mb-5 text-muted-foreground">{result.recommendation} These habits apply across ChatGPT (OpenAI), Claude, Perplexity, Microsoft Copilot, and Google Gemini; start with the ChatGPT &amp; OpenAI lesson plan and slides, or pick another platform in the curriculum.</p>
+        <div className="flex flex-wrap gap-3">
+          <Button variant="accent" asChild className="text-base h-auto min-h-12 whitespace-normal"><Link to={`/training/chatgpt-mastery?lesson=${result.lesson}&view=plan`}>Open recommended lesson<ArrowRight aria-hidden="true" /></Link></Button>
+          <Button variant="outline" asChild className="text-base h-auto min-h-12 whitespace-normal"><Link to="/#curriculum">Browse all platforms<ArrowRight aria-hidden="true" /></Link></Button>
+        </div>
       </section>
       <section><h3 className="text-2xl font-bold mb-5">Review your answers</h3>
         <div className="divide-y divide-border">{skillQuestions.map((q, i) => <details key={q.id} className="py-4"><summary className="cursor-pointer font-medium focus-visible:outline-ring">{i + 1}. {q.question} <span className="text-muted-foreground">— {answers[q.id] === q.correct ? "Correct" : "Practice this"}</span></summary><div className="pt-4 space-y-2"><p>Your answer: {q.options[answers[q.id]]}</p>{answers[q.id] !== q.correct && <p className="font-semibold">Better choice: {q.options[q.correct]}</p>}<p className="text-muted-foreground">{q.explanation}</p></div></details>)}</div>

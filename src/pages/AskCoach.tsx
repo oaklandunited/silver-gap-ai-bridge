@@ -17,10 +17,10 @@ interface Msg {
 }
 
 const starters = [
-  "What's the safest way to start using ChatGPT at work?",
-  "How do I write a prompt that gets a useful answer?",
-  "What information should I never share with an AI tool?",
-  "What's the difference between ChatGPT, Microsoft 365 Copilot, and Google Gemini?",
+  "How do Projects, Spaces, and NotebookLM keep my work organized and private?",
+  "How do I write a prompt—and use Canvas or Artifacts—to refine a draft?",
+  "What should I check before connecting work apps or trying an AI agent like Cowork or Operator?",
+  "How do I choose between ChatGPT (OpenAI), Claude, Perplexity, Copilot, and Gemini?",
 ];
 
 const AskCoach = () => {
@@ -212,7 +212,7 @@ const AskCoach = () => {
             }}
             rows={3}
             maxLength={2000}
-            placeholder="For example: How do I ask ChatGPT to summarize a long document?"
+            placeholder="For example: How do I ask ChatGPT, Claude, or Perplexity to summarize a long document?"
             className="text-lg"
           />
           <div className="flex items-center justify-between gap-4">

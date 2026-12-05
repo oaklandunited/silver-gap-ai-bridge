@@ -69,10 +69,9 @@ const Training = () => {
       <main className="overflow-x-hidden">
         <section className="bg-slate-dark text-primary-foreground px-6 pt-32 pb-14 md:px-12 lg:px-20">
           <div className="container mx-auto max-w-5xl space-y-4">
-            <Link to="/#curriculum" className="inline-flex items-center text-primary-foreground/80 hover:text-primary-foreground min-h-11">
-              <ArrowLeft className="h-4 w-4 mr-1" />All courses
-            </Link>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold">{course.name}</h1>
+            <Link to="/#curriculum" className="inline-flex items-center text-primary-foreground/80 hover:text-primary-foreground"><ArrowLeft className="h-4 w-4 mr-1" />All courses</Link>
+            <p className="text-sm font-semibold uppercase tracking-wider text-accent">{course.provider}</p>
+            <h1 className="text-4xl md:text-5xl font-bold">{course.name}</h1>
             <p className="text-lg text-primary-foreground/80 max-w-[60ch]">{course.summary}</p>
             <p className="text-base text-primary-foreground/65">{course.audience}</p>
           </div>
@@ -198,13 +197,17 @@ const Training = () => {
                   Next lesson<ChevronRight className="h-4 w-4 ml-1" />
                 </Button>
               </div>
-              <p className="text-muted-foreground">
-                Enrolled? Your checklists and quizzes are in the{" "}
-                <Link to={`/workshop/${course.slug}`} className="text-accent underline">
-                  workshop portal
-                </Link>
-                .
-              </p>
+              <p className="text-muted-foreground">Enrolled? Your checklists and quizzes are in the <Link to={`/workshop/${course.slug}`} className="text-accent underline">workshop portal</Link>.</p>
+              <div className="pt-4 border-t border-border space-y-2">
+                <p className="text-sm font-semibold text-foreground">Other platform courses</p>
+                <div className="flex flex-wrap gap-2">
+                  {trainingCourses.filter((c) => c.slug !== course.slug).map((c) => (
+                    <Button key={c.slug} variant="outline" size="sm" asChild>
+                      <Link to={`/training/${c.slug}`}>{c.name}</Link>
+                    </Button>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </section>
