@@ -2,11 +2,11 @@ import { useSiteContent } from "@/hooks/useSiteContent";
 
 const defaults = {
   headline: 'AI is changing the work. Your **judgment and experience** still lead it.',
-  body: "Most AI training focuses on features instead of the work in front of you. We slow down, use plain language, and practice on real tasks with privacy checks, source verification, and human review at every step.",
+  body: "Most AI training stops at basic chatbot tips—or rushes through hype about autonomous agents. We slow down, use plain language, and teach you how to put today's connected workspaces, deep research engines, and supervised agents to work with privacy checks and human review at every step.",
   stats: [
-    { stat: "Draft", label: "emails, reports, presentations, and first versions faster" },
-    { stat: "Review", label: "documents and research while checking sources and details" },
-    { stat: "Repeat", label: "useful workflows with clear human approval points" },
+    { stat: "Draft & Create", label: "turn rough notes into polished emails, Canvas docs, Artifacts, and briefings" },
+    { stat: "Research & Verify", label: "run multi-source Deep Research and audit every citation against primary sources" },
+    { stat: "Delegate Safely", label: "use Projects, Spaces, Notebooks, and supervised agents with human approval gates" },
   ],
 };
 

@@ -2,11 +2,11 @@ import { useSiteContent } from "@/hooks/useSiteContent";
 
 const defaults = {
   tagline: "What You’ll Practice",
-  headline: "Useful skills for today’s AI-assisted workplace.",
+  headline: "Modern AI skills for today’s connected workplace.",
   items: [
-    { title: "Draft and analyze", description: "Create first drafts, summarize long documents, compare information, and turn notes into clear next steps." },
-    { title: "Check and protect", description: "Verify claims and sources, remove sensitive details, and follow your organization’s AI policy." },
-    { title: "Build repeatable workflows", description: "Create reliable instructions for recurring tasks while keeping a person responsible for review and approval." },
+    { title: "Workspaces, Canvas & Artifacts", description: "Move beyond one-off chats using isolated Projects, Perplexity Spaces, source-grounded Notebooks, and side-by-side editing in Canvas and Artifacts." },
+    { title: "Deep Research & citation audits", description: "Run multi-step research reports across OpenAI, Claude, Perplexity, Copilot, and Gemini—then check primary sources, dates, and calculations by hand." },
+    { title: "App connectors & supervised agents", description: "Connect approved work tools safely, delegate multi-step tasks with Operator, Cowork, or Copilot agents, and keep human approval on every consequential step." },
   ],
 };
 

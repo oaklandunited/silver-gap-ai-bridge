@@ -9,7 +9,7 @@ const defaults = {
   tagline: "Practical AI Training for Experienced Professionals",
   headline: "Put your experience to work with",
   highlight: "practical AI",
-  subheadline: "Draft, research, and review documents faster with privacy-first AI training built for experienced professionals.",
+  subheadline: "Master today's AI workspaces, deep research tools, and supervised agents—privacy-first training built for experienced professionals.",
   cta_primary: "Explore training",
   cta_secondary: "How It Works",
   trust_badges: ["No technical background needed", "Privacy and verification built in"],
