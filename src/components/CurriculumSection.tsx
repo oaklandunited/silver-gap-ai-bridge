@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { trainingCourses } from "@/data/trainingCourses";
-import { Button } from "@/components/ui/button";
 
 const CurriculumSection = () => (
   <section id="curriculum" className="section-padding bg-warm">

@@ -24,9 +24,9 @@ const MethodologySection = () => {
           {steps.map((step: any, i: number) => {
             return (
               <li key={step.title} className="space-y-3">
-                <p className="text-sm font-semibold text-accent font-sans">Step {i + 1}</p>
+                <p className="text-sm font-semibold text-orange-bright font-sans">Step {i + 1}</p>
                 <h3 className="text-base font-bold text-primary-foreground font-serif">{step.title}</h3>
-                <p className="text-base text-primary-foreground/75 font-sans leading-relaxed">{step.description}</p>
+                <p className="text-base text-primary-foreground/80 font-sans leading-relaxed">{step.description}</p>
               </li>
             );
           })}

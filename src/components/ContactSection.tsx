@@ -1,10 +1,12 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, Phone, ArrowRight } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import { useBranding } from "@/lib/branding";
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -19,9 +21,51 @@ const defaults = {
 
 const ContactSection = () => {
   const { toast } = useToast();
+  const { hash } = useLocation();
   const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
   const submissionId = useRef(crypto.randomUUID());
+  const sectionRef = useRef<HTMLElement>(null);
   const c = useSiteContent("contact", defaults);
+  const branding = useBranding();
+
+  const contactEmail = String(c.email ?? "").trim() || branding.email;
+  const contactPhone = String((c as any).phone ?? "").trim() || branding.phone;
+  const contactPhoneHref = `tel:+1${contactPhone.replace(/\D/g, "")}`;
+
+  useEffect(() => {
+    const applyServiceName = (name: string) => {
+      if (!name) return;
+      setMessage((prev) =>
+        prev.trim() ? prev : `I'd like to learn more about ${name}.`
+      );
+    };
+
+    try {
+      const pending = sessionStorage.getItem("sg:select-service");
+      if (pending) {
+        applyServiceName(pending);
+        sessionStorage.removeItem("sg:select-service");
+      }
+    } catch {
+      // ignore storage failures
+    }
+
+    const onSelectService = (event: Event) => {
+      applyServiceName((event as CustomEvent<string>).detail);
+    };
+    window.addEventListener("sg:select-service", onSelectService);
+    return () => window.removeEventListener("sg:select-service", onSelectService);
+  }, []);
+
+  // React Router client navigations to /#contact do not always scroll; do it explicitly.
+  useEffect(() => {
+    if (hash !== "#contact") return;
+    const id = window.setTimeout(() => {
+      sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, [hash]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -31,7 +75,7 @@ const ContactSection = () => {
       firstName: String(formData.get("firstName") ?? "").trim(),
       lastName: String(formData.get("lastName") ?? "").trim(),
       email: String(formData.get("email") ?? "").trim(),
-      message: String(formData.get("message") ?? "").trim(),
+      message: message.trim(),
       website: String(formData.get("website") ?? "").trim(),
       submissionId: submissionId.current,
     };
@@ -47,7 +91,7 @@ const ContactSection = () => {
       console.error("send-contact-email failed:", details);
       toast({
         title: "Could not send message",
-        description: "Please try again or email info@thesilvergap.com directly.",
+        description: `Please try again or email ${contactEmail} directly.`,
         variant: "destructive",
       });
       return;
@@ -55,39 +99,32 @@ const ContactSection = () => {
 
     toast({ title: "Message received!", description: data?.sent ? "Your message is saved and The Silver Gap has been emailed." : "Your message is saved for The Silver Gap to review." });
     submissionId.current = crypto.randomUUID();
+    setMessage("");
     form.reset();
   };
 
   return (
-    <section id="contact" className="section-padding bg-slate-dark">
+    <section ref={sectionRef} id="contact" className="section-padding bg-slate-dark">
       <div className="container mx-auto max-w-5xl">
         <div className="grid lg:grid-cols-2 gap-16">
           <div className="space-y-8">
             <div className="space-y-4">
               <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground leading-tight">{c.headline}</h2>
-              <p className="text-primary-foreground/75 font-sans leading-relaxed text-base max-w-[52ch]">{c.body}</p>
+              <p className="text-primary-foreground/80 font-sans leading-relaxed text-base max-w-[52ch]">{c.body}</p>
             </div>
 
             <div className="space-y-4">
-              <div className="flex items-center gap-3 text-primary-foreground/80">
-                <Mail className="h-5 w-5 text-accent" />
-                <a href={`mailto:${c.email}`} className="font-sans hover:text-accent transition-colors">{c.email}</a>
+              <div className="flex items-center gap-3 text-primary-foreground/85">
+                <Mail className="h-5 w-5 text-orange-bright" aria-hidden="true" />
+                <a href={`mailto:${contactEmail}`} className="font-sans hover:text-orange-bright transition-colors py-1">{contactEmail}</a>
               </div>
-              <div className="flex items-center gap-3 text-primary-foreground/80">
-                <Phone className="h-5 w-5 text-accent" />
-                <a href={`tel:+1${String((c as any).phone || "(561) 916-5554").replace(/\D/g, "")}`} className="font-sans hover:text-accent transition-colors">
-                  {(c as any).phone || "(561) 916-5554"}
+              <div className="flex items-center gap-3 text-primary-foreground/85">
+                <Phone className="h-5 w-5 text-orange-bright" aria-hidden="true" />
+                <a href={contactPhoneHref} className="font-sans hover:text-orange-bright transition-colors py-1">
+                  {contactPhone}
                 </a>
               </div>
-              <p className="text-sm text-primary-foreground/60 font-sans pl-8">{c.phone_text}</p>
-            </div>
-
-            <div className="bg-sidebar-accent rounded-lg p-6 space-y-3">
-              <p className="font-bold text-primary-foreground font-serif">Free Resource</p>
-              <p className="text-sm text-primary-foreground/75 font-sans">Explore our AI Starter Kit with 10 safe first use-cases, 5 privacy do's and don'ts, and our 3-step prompt formula.</p>
-              <a href="/ai-starter-kit" className="inline-flex items-center text-sm font-medium text-accent hover:underline underline-offset-4">
-                Open AI Starter Kit <ArrowRight className="ml-2 h-4 w-4" />
-              </a>
+              <p className="text-sm text-primary-foreground/70 font-sans pl-8">{c.phone_text}</p>
             </div>
           </div>
 
@@ -95,21 +132,30 @@ const ContactSection = () => {
             <input type="text" name="website" className="hidden" tabIndex={-1} autoComplete="off" />
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label className="text-sm font-medium text-card-foreground font-sans">First Name</label>
-                <Input name="firstName" required placeholder="Jane" maxLength={100} />
+                <label htmlFor="contact-first-name" className="text-sm font-medium text-card-foreground font-sans">First Name</label>
+                <Input id="contact-first-name" name="firstName" required placeholder="Jane" maxLength={100} />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-medium text-card-foreground font-sans">Last Name</label>
-                <Input name="lastName" required placeholder="Doe" maxLength={100} />
+                <label htmlFor="contact-last-name" className="text-sm font-medium text-card-foreground font-sans">Last Name</label>
+                <Input id="contact-last-name" name="lastName" required placeholder="Doe" maxLength={100} />
               </div>
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-medium text-card-foreground font-sans">Email</label>
-              <Input name="email" required type="email" placeholder="jane@company.com" maxLength={255} />
+              <label htmlFor="contact-email" className="text-sm font-medium text-card-foreground font-sans">Email</label>
+              <Input id="contact-email" name="email" required type="email" placeholder="jane@company.com" maxLength={255} />
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-medium text-card-foreground font-sans">What are you looking for?</label>
-              <Textarea name="message" required placeholder="Tell us about your goals..." maxLength={1000} rows={4} />
+              <label htmlFor="contact-message" className="text-sm font-medium text-card-foreground font-sans">What are you looking for?</label>
+              <Textarea
+                id="contact-message"
+                name="message"
+                required
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Tell us about your goals..."
+                maxLength={1000}
+                rows={4}
+              />
             </div>
             <Button type="submit" variant="accent" className="w-full" disabled={loading}>
               {loading ? "Sending..." : "Send Message"}

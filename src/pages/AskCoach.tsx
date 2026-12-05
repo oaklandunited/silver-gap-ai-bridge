@@ -8,6 +8,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, Send, Sparkles, User } from "lucide-react";
+import { Wordmark } from "@/components/Wordmark";
+import { PageLoading } from "@/components/PageLoading";
 
 interface Msg {
   role: "user" | "assistant";
@@ -118,23 +120,24 @@ const AskCoach = () => {
   };
 
   if (authLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <p className="text-muted-foreground">Loading...</p>
-      </div>
-    );
+    return <PageLoading label="Loading your coach…" />;
   }
 
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b border-border bg-card">
-        <div className="container mx-auto flex items-center justify-between h-16 px-6">
-          <Link to="/dashboard" className="text-sm font-medium text-muted-foreground hover:text-foreground flex items-center gap-2">
-            <ArrowLeft className="h-4 w-4" /> Back to portal
+        <div className="container mx-auto flex items-center justify-between gap-4 h-16 px-6">
+          <Link
+            to="/dashboard"
+            className="text-sm font-medium text-muted-foreground hover:text-foreground inline-flex items-center gap-2 min-h-11"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to portal
           </Link>
-          <span className="font-serif text-lg font-bold text-foreground">
-            Ask Your <span className="text-orange">Coach</span>
-          </span>
+          <Wordmark
+            showMark
+            className="font-serif text-lg font-bold text-foreground hidden sm:inline-flex"
+            accentClassName="text-orange"
+          />
         </div>
       </header>
 
