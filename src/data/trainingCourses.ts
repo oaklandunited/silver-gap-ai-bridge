@@ -579,6 +579,117 @@ export const trainingCourses: TrainingCourse[] = [
       },
     ],
   },
+  {
+    slug: "apple-intelligence",
+    provider: "Apple",
+    name: "Apple Intelligence Essentials",
+    short: "Apple Intelligence",
+    summary: "Use Apple Intelligence across Mac, iPhone, and iPad—system-wide Writing Tools, Mail summaries, Visual Intelligence, Private Cloud Compute, and optional ChatGPT handoffs.",
+    audience: "Professionals using Apple devices (iPhone, iPad, or Mac) across Mail, Notes, Pages, Messages, and Safari.",
+    lessons: [
+      {
+        title: "Getting started safely on Mac, iPhone, and iPad",
+        duration: "25 min",
+        objectives: [
+          "Enable Apple Intelligence on supported Mac, iPhone, and iPad devices",
+          "Understand how on-device processing and Private Cloud Compute (PCC) protect data",
+          "Review Apple Intelligence & Siri privacy settings and ChatGPT extension permissions",
+        ],
+        videoChapters: [
+          { time: "0:00", label: "Why built-in device AI feels different from a browser chatbot" },
+          { time: "8:00", label: "On-device processing vs. Private Cloud Compute" },
+          { time: "16:00", label: "Reviewing Apple Intelligence, Siri, and ChatGPT handoff settings" },
+        ],
+        slides: [
+          { title: "What Apple Intelligence does well", points: ["System-wide Writing Tools in Mail, Notes, and Pages", "Priority Inbox and notification summaries", "Audio note transcription and summaries in Notes", "Private on-device help without opening another browser tab"] },
+          { title: "How Apple handles privacy", points: ["Simple tasks stay directly on your device", "Larger requests use Apple's Private Cloud Compute without storing your data", "External ChatGPT requests ask for your explicit permission first"] },
+          { title: "Settings to check today", points: ["System Settings → Apple Intelligence & Siri", "Check whether the ChatGPT extension is on, off, or set to ask every time", "Verify workplace IT rules for work-managed devices"] },
+        ],
+        plan: [
+          "Watch the setup video (15 min)",
+          "Open Settings → Apple Intelligence & Siri on your Mac or iPhone",
+          "Check the ChatGPT extension setting and confirm it asks before sending anything",
+          "Try one harmless Writing Tools summary on a public webpage in Safari",
+        ],
+        exercise: "Open a public article in Safari Reader, use Summarize, and compare Apple Intelligence's key points against the full text.",
+      },
+      {
+        title: "Writing Tools in Mail, Notes, and Pages",
+        duration: "30 min",
+        objectives: [
+          "Proofread, rewrite, and change tone (Friendly, Professional, Concise) inside any Apple app",
+          "Turn messy bullet points into tables or structured summaries directly in Notes or Pages",
+          "Keep your own voice and catch subtle changes before clicking Send",
+        ],
+        videoChapters: [
+          { time: "0:00", label: "Highlighting text to summon Writing Tools" },
+          { time: "10:00", label: "Proofread vs. Rewrite vs. Describe Your Change" },
+          { time: "20:00", label: "Reviewing edits before sending email" },
+        ],
+        slides: [
+          { title: "Writing Tools everywhere", points: ["Works right inside Mail, Notes, Pages, and supported third-party apps", "No copy-pasting sensitive drafts into random websites"] },
+          { title: "Picking the right action", points: ["Proofread for grammar without changing your voice", "Concise or Professional when tightening long replies", "Summary, Key Points, List, or Table for dense notes"] },
+          { title: "Before you send", points: ["Check names, dates, and numbers—rewrites can soften critical caveats", "Reject any edit that changes your intended meaning"] },
+        ],
+        plan: [
+          "Watch the Writing Tools walkthrough",
+          "Use Proofread on a draft note and review each suggested fix",
+          "Convert a messy meeting note into Key Points and a clean Table",
+        ],
+        exercise: "Write a 200-word draft email in Mail or Notes, run Concise and Professional rewrites side by side, and verify every factual detail.",
+      },
+      {
+        title: "Priority Mail, Notes audio, and Visual Intelligence",
+        duration: "35 min",
+        objectives: [
+          "Tame busy inboxes with Priority Messages and multi-message thread summaries in Apple Mail",
+          "Record, transcribe, and summarize meetings or voice memos in Apple Notes",
+          "Use Visual Intelligence and Clean Up responsibly on screenshots, whiteboards, and documents",
+        ],
+        videoChapters: [
+          { time: "0:00", label: "Priority Mail and notification summaries" },
+          { time: "12:00", label: "Recording and summarizing audio inside Apple Notes" },
+          { time: "23:00", label: "Visual Intelligence and Clean Up in Photos" },
+        ],
+        slides: [
+          { title: "Inbox & notifications", points: ["Priority Messages surfaces time-sensitive emails at the top", "Summarize long Mail threads in one tap—then read the latest message yourself"] },
+          { title: "Audio in Apple Notes", points: ["Record approved meetings or voice thoughts and get an instant transcript + summary", "Always tell participants before recording"] },
+          { title: "Visual Intelligence", points: ["Point your camera at a printed flyer, whiteboard, or sign to extract dates or summaries", "Review extracted text and numbers before saving to Calendar"] },
+        ],
+        plan: [
+          "Test Mail thread summaries on a harmless multi-reply thread",
+          "Record a 60-second voice memo in Notes and inspect the transcript and summary",
+          "Try Visual Intelligence on a public event poster or printed handout",
+        ],
+        exercise: "Record a short practice voice briefing in Apple Notes, generate a summary, and correct any misheard names or figures.",
+      },
+      {
+        title: "Context-aware Siri, Shortcuts, and ChatGPT handoffs",
+        duration: "30 min",
+        objectives: [
+          "Use Siri's on-screen and personal context across Mail, Calendar, and Messages",
+          "Combine Apple Shortcuts with Writing Tools for repeatable daily routines",
+          "Decide when to stay on-device/PCC vs. approving an optional ChatGPT handoff",
+        ],
+        videoChapters: [
+          { time: "0:00", label: "On-screen awareness and Type to Siri" },
+          { time: "11:00", label: "Simple Apple Shortcuts paired with Writing Tools" },
+          { time: "21:00", label: "Managing ChatGPT handoffs and workplace boundaries" },
+        ],
+        slides: [
+          { title: "Siri & personal context", points: ["Type or speak naturally—even when you correct yourself mid-sentence", "Ask Siri to find a file, message, or calendar detail without hunting across apps"] },
+          { title: "Knowing the boundary", points: ["Stay on-device or in Private Cloud Compute for routine personal/work writing", "Approve ChatGPT handoffs only for non-confidential tasks or approved accounts"] },
+          { title: "Repeatable routines", points: ["Build a one-tap Shortcut that summarizes your day's notes for review", "Keep human approval before sending any message"] },
+        ],
+        plan: [
+          "Practice Type to Siri on Mac or iPhone for a calendar or note lookup",
+          "Check your Siri & ChatGPT handoff prompt behavior",
+          "Document one morning or post-meeting routine using Notes + Writing Tools",
+        ],
+        exercise: "Write a 3-step Apple routine (capture note → summarize with Writing Tools → human review) and test it on a sample task.",
+      },
+    ],
+  },
 ];
 
 export const getCourse = (slug?: string) => trainingCourses.find((c) => c.slug === slug);
