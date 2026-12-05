@@ -11,7 +11,14 @@ export type ThemeSettings = {
   sans_font: string;
 };
 
+/** The site face. Headlines and body share it. */
+export const SITE_FONT = "Schibsted Grotesk";
+
+const PREVIOUS_HEADLINE_FONT = "Source Serif 4";
+const PREVIOUS_BODY_FONT = "DM Sans";
+
 export const SERIF_FONTS = [
+  SITE_FONT,
   "Source Serif 4",
   "Lora",
   "Fraunces",
@@ -21,6 +28,7 @@ export const SERIF_FONTS = [
 ];
 
 export const SANS_FONTS = [
+  SITE_FONT,
   "DM Sans",
   "Manrope",
   "Work Sans",
@@ -32,8 +40,8 @@ const FALLBACK: ThemeSettings = {
   accent: "#c44d0e",
   dark: "#171d26",
   warm: "#faf7f5",
-  serif_font: "Source Serif 4",
-  sans_font: "DM Sans",
+  serif_font: SITE_FONT,
+  sans_font: SITE_FONT,
 };
 
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
@@ -181,7 +189,7 @@ function ensureFontStylesheet(serif: string, sans: string) {
   tag.textContent = `
     body { font-family: "${sans}", system-ui, sans-serif; }
     .font-sans { font-family: "${sans}", system-ui, sans-serif; }
-    .font-serif, h1, h2, h3, h4, h5, h6 { font-family: "${serif}", Georgia, serif; }
+    .font-serif, h1, h2, h3, h4, h5, h6 { font-family: "${serif}", system-ui, sans-serif; }
   `;
 }
 
@@ -213,10 +221,15 @@ export function applyTheme(theme: Partial<ThemeSettings> | null | undefined) {
   }
 
   if (theme.serif_font || theme.sans_font) {
-    ensureFontStylesheet(
-      theme.serif_font || FALLBACK.serif_font,
-      theme.sans_font || FALLBACK.sans_font,
-    );
+    const headline =
+      !theme.serif_font || theme.serif_font === PREVIOUS_HEADLINE_FONT
+        ? FALLBACK.serif_font
+        : theme.serif_font;
+    const body =
+      !theme.sans_font || theme.sans_font === PREVIOUS_BODY_FONT
+        ? FALLBACK.sans_font
+        : theme.sans_font;
+    ensureFontStylesheet(headline, body);
   }
 }
 

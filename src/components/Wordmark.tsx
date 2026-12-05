@@ -1,66 +1,114 @@
 import { useBranding } from "@/lib/branding";
+import { useLogoChoice, type LogoMark } from "@/lib/logoChoice";
+import { BridgeMark, KeystoneMark, MonogramMark } from "@/components/logoMarks";
+
+function splitAccent(siteName: string, accentWord: string) {
+  const index = accentWord ? siteName.indexOf(accentWord) : -1;
+  if (index === -1) return { before: siteName, accent: "", after: "" };
+  return {
+    before: siteName.slice(0, index),
+    accent: siteName.slice(index, index + accentWord.length),
+    after: siteName.slice(index + accentWord.length),
+  };
+}
+
+function NameText({
+  siteName,
+  accentWord,
+  accentClassName,
+}: {
+  siteName: string;
+  accentWord: string;
+  accentClassName: string;
+}) {
+  const { before, accent, after } = splitAccent(siteName, accentWord);
+  if (!accent) return <>{siteName}</>;
+  return (
+    <>
+      {before}
+      <span className={accentClassName}>{accent}</span>
+      {after}
+    </>
+  );
+}
 
 /**
- * Geometric bridge emblem: two grounded pillars connected by an accent arc.
+ * Wordmark whose silver rule covers "The Silver" and stops where the copper
+ * word begins. The unfinished line is the gap.
  */
-const BridgeMark = ({ accentClassName }: { accentClassName: string }) => (
-  <svg
-    viewBox="0 0 28 24"
-    fill="none"
-    aria-hidden="true"
-    className="h-[0.92em] w-auto shrink-0"
-  >
-    <path
-      d="M3 20V11M25 20V11M2 20H8M20 20H26"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-    />
-    <path
-      d="M5 13C8.5 5.5 19.5 5.5 23 13"
-      className={accentClassName}
-      stroke="currentColor"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-    />
-  </svg>
-);
+function MeasuredName({
+  siteName,
+  accentWord,
+  accentClassName,
+}: {
+  siteName: string;
+  accentWord: string;
+  accentClassName: string;
+}) {
+  const { before, accent, after } = splitAccent(siteName, accentWord);
+  if (!accent) return <>{siteName}</>;
+
+  return (
+    <span className="inline-flex items-baseline leading-none">
+      <span className="relative">
+        <span
+          aria-hidden="true"
+          className="absolute bottom-full left-0 mb-[0.18em] h-[0.06em] w-full rounded-full bg-silver"
+        />
+        {before.trim()}
+      </span>
+      <span aria-hidden="true" className="inline-block w-[0.32em]" />
+      <span className={`${accentClassName} tracking-[0.08em] -mr-[0.08em]`}>{accent}</span>
+      {after}
+    </span>
+  );
+}
+
+const marks = {
+  bridge: BridgeMark,
+  monogram: MonogramMark,
+  keystone: KeystoneMark,
+} as const;
 
 /**
  * The site name, with its accent word highlighted.
- * Reads the owner's branding settings, so it follows the owner area.
+ * In local review, the header mark follows the logo switcher.
  */
 export const Wordmark = ({
   className = "",
   accentClassName = "text-accent",
   showMark = false,
+  mark,
 }: {
   className?: string;
   accentClassName?: string;
   showMark?: boolean;
+  mark?: LogoMark;
 }) => {
   const { siteName, accentWord } = useBranding();
-  const index = accentWord ? siteName.indexOf(accentWord) : -1;
-
-  const text =
-    index === -1 ? (
-      siteName
-    ) : (
-      <>
-        {siteName.slice(0, index)}
-        <span className={accentClassName}>{accentWord}</span>
-        {siteName.slice(index + accentWord.length)}
-      </>
-    );
+  const { mark: chosen } = useLogoChoice();
+  const active = mark ?? chosen;
+  const name = (
+    <NameText siteName={siteName} accentWord={accentWord} accentClassName={accentClassName} />
+  );
 
   if (!showMark) {
-    return <span className={className}>{text}</span>;
+    return <span className={className}>{name}</span>;
   }
 
+  if (active === "measured") {
+    return (
+      <span className={`inline-flex items-center whitespace-nowrap ${className}`}>
+        <MeasuredName siteName={siteName} accentWord={accentWord} accentClassName={accentClassName} />
+      </span>
+    );
+  }
+
+  const Mark = marks[active];
   return (
     <span className={`inline-flex items-center gap-2.5 whitespace-nowrap ${className}`}>
-      <BridgeMark accentClassName={accentClassName} />
-      <span>{text}</span>
+      <Mark accentClassName={accentClassName} />
+      <span>{name}</span>
     </span>
   );
 };

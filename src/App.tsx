@@ -31,6 +31,8 @@ import AdminSuper from "./pages/admin/AdminSuper";
 import { useSiteSettings } from "@/lib/siteSettings";
 import { useBranding } from "@/lib/branding";
 import { applyTheme, themeFallbacks as themeDefaults, type ThemeSettings } from "@/lib/theme";
+import { LogoChoiceProvider } from "@/lib/logoChoice";
+import { LogoReviewDock } from "@/components/LogoReviewDock";
 
 const queryClient = new QueryClient();
 
@@ -68,6 +70,7 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <LogoChoiceProvider>
           <ScrollManager />
           <MetaPixelTracker />
           <SiteIdentity />
@@ -101,6 +104,8 @@ const App = () => (
             </Routes>
           </div>
           <CookieConsentBanner appContentId={APP_CONTENT_ID} />
+          <LogoReviewDock />
+          </LogoChoiceProvider>
         </BrowserRouter>
       </TooltipProvider>
     </AuthProvider>

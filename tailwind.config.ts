@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        serif: ['"Source Serif 4"', 'Georgia', 'serif'],
-        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        serif: ['"Schibsted Grotesk"', 'system-ui', 'sans-serif'],
+        sans: ['"Schibsted Grotesk"', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -72,6 +72,7 @@ export default {
           light: "hsl(var(--orange-light))",
           bright: "hsl(var(--orange-on-dark))",
         },
+        silver: "hsl(var(--silver))",
       },
       borderRadius: {
         lg: "var(--radius)",
