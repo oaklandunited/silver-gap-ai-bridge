@@ -2,13 +2,14 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trainingCourses } from "@/data/trainingCourses";
+import { Button } from "@/components/ui/button";
 
 const CurriculumSection = () => (
   <section id="curriculum" className="section-padding bg-warm">
     <div className="container mx-auto max-w-5xl space-y-10">
       <div className="space-y-3">
         <h2 className="text-3xl md:text-4xl font-bold max-w-[30ch] leading-tight">Curriculum: one course for each major platform.</h2>
-        <p className="text-muted-foreground max-w-[68ch]">Current, hands-on courses covering OpenAI (ChatGPT), Anthropic (Claude), Perplexity, Microsoft 365 Copilot, and Google Gemini—from foundational prompting to Deep Research, workspaces, and supervised agents.</p>
+        <p className="text-muted-foreground max-w-[68ch]">Current, hands-on courses covering OpenAI (ChatGPT), Anthropic (Claude), Perplexity, Microsoft 365 Copilot, Google Gemini, and Apple Intelligence—from foundational prompting to Deep Research, workspaces, and supervised agents.</p>
       </div>
       <div className="border-b border-border pb-8 space-y-4">
         <h3 className="text-2xl font-bold">Find your starting point.</h3>

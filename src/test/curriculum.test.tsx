@@ -7,7 +7,7 @@ import { getCourse, trainingCourses } from "@/data/trainingCourses";
 afterEach(cleanup);
 
 describe("training curriculum", () => {
-  it("includes OpenAI, Claude, Perplexity, Microsoft Copilot, and Google Gemini", () => {
+  it("includes OpenAI, Claude, Perplexity, Microsoft Copilot, Google Gemini, and Apple Intelligence", () => {
     const slugs = trainingCourses.map((c) => c.slug);
     expect(slugs).toEqual([
       "chatgpt-mastery",
@@ -15,10 +15,11 @@ describe("training curriculum", () => {
       "perplexity-research",
       "microsoft-copilot",
       "google-gemini",
+      "apple-intelligence",
     ]);
 
     const providers = trainingCourses.map((c) => c.provider);
-    expect(providers).toEqual(["OpenAI", "Anthropic", "Perplexity", "Microsoft", "Google"]);
+    expect(providers).toEqual(["OpenAI", "Anthropic", "Perplexity", "Microsoft", "Google", "Apple"]);
 
     for (const course of trainingCourses) {
       expect(getCourse(course.slug)).toBe(course);
@@ -45,6 +46,7 @@ describe("training curriculum", () => {
     expect(textFor("perplexity-research")).toMatch(/Spaces.*Labs.*Deep Research.*Comet/s);
     expect(textFor("microsoft-copilot")).toMatch(/Copilot Pages.*Analyst.*Researcher.*Copilot Studio/s);
     expect(textFor("google-gemini")).toMatch(/Canvas.*NotebookLM.*Deep Research.*Gems/s);
+    expect(textFor("apple-intelligence")).toMatch(/Private Cloud Compute.*Writing Tools.*Visual Intelligence.*ChatGPT/s);
   });
 
   it("renders every major platform course in CurriculumSection", () => {
@@ -59,6 +61,7 @@ describe("training curriculum", () => {
     expect(screen.getByText("Perplexity")).toBeInTheDocument();
     expect(screen.getByText("Microsoft")).toBeInTheDocument();
     expect(screen.getByText("Google")).toBeInTheDocument();
+    expect(screen.getByText("Apple")).toBeInTheDocument();
 
     for (const course of trainingCourses) {
       const link = screen.getByRole("link", { name: new RegExp(course.name) });

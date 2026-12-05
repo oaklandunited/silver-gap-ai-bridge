@@ -42,7 +42,7 @@ export default function AISkillsCheck() {
       <section className="border-y border-border py-8" aria-labelledby="recommendation">
         <p className="text-base font-semibold text-primary mb-2">Recommended next lesson</p>
         <h3 id="recommendation" className="text-2xl font-bold">{lesson?.title}</h3>
-        <p className="mt-3 mb-5 text-muted-foreground">{result.recommendation} These habits apply across ChatGPT (OpenAI), Claude, Perplexity, Microsoft Copilot, and Google Gemini; start with the ChatGPT &amp; OpenAI lesson plan and slides, or pick another platform in the curriculum.</p>
+        <p className="mt-3 mb-5 text-muted-foreground">{result.recommendation} These habits apply across ChatGPT (OpenAI), Claude, Perplexity, Microsoft Copilot, Google Gemini, and Apple Intelligence; start with the ChatGPT &amp; OpenAI lesson plan and slides, or pick another platform in the curriculum.</p>
         <div className="flex flex-wrap gap-3">
           <Button variant="accent" asChild className="text-base h-auto min-h-12 whitespace-normal"><Link to={`/training/chatgpt-mastery?lesson=${result.lesson}&view=plan`}>Open recommended lesson<ArrowRight aria-hidden="true" /></Link></Button>
           <Button variant="outline" asChild className="text-base h-auto min-h-12 whitespace-normal"><Link to="/#curriculum">Browse all platforms<ArrowRight aria-hidden="true" /></Link></Button>

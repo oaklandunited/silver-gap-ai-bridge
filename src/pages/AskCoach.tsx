@@ -20,7 +20,7 @@ const starters = [
   "How do Projects, Spaces, and NotebookLM keep my work organized and private?",
   "How do I write a prompt—and use Canvas or Artifacts—to refine a draft?",
   "What should I check before connecting work apps or trying an AI agent like Cowork or Operator?",
-  "How do I choose between ChatGPT (OpenAI), Claude, Perplexity, Copilot, and Gemini?",
+  "How do I choose between ChatGPT (OpenAI), Claude, Perplexity, Copilot, Gemini, and Apple Intelligence?",
 ];
 
 const AskCoach = () => {
