@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import ContactCTA from "@/components/ContactCTA";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { getCourse, type Lesson } from "@/data/trainingCourses";
+import { getCourse, trainingCourses, type Lesson } from "@/data/trainingCourses";
 
 const SlideViewer = ({ lesson }: { lesson: Lesson }) => {
   const [i, setI] = useState(0);
