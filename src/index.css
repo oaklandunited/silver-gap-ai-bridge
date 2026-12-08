@@ -24,7 +24,7 @@
     --muted: 210 15% 93%;
     --muted-foreground: 215 15% 38%;
 
-    --accent: 21 87% 41%;
+    --accent: 18.8 100% 50%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
@@ -32,27 +32,29 @@
 
     --border: 214 20% 88%;
     --input: 214 20% 88%;
-    --ring: 21 87% 41%;
+    --ring: 18.8 100% 50%;
 
     --radius: 0.5rem;
 
     --sidebar-background: 215 25% 12%;
     --sidebar-foreground: 210 15% 93%;
-    --sidebar-primary: 24 90% 58%;
+    --sidebar-primary: 18.8 100% 50%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 215 20% 18%;
     --sidebar-accent-foreground: 210 15% 93%;
     --sidebar-border: 215 20% 22%;
-    --sidebar-ring: 24 90% 58%;
+    --sidebar-ring: 18.8 100% 50%;
 
     /* Custom tokens */
     --slate-dark: 215 25% 12%;
     --slate-medium: 215 20% 35%;
     --slate-light: 215 15% 55%;
-    --orange-primary: 21 87% 41%;
-    --orange-hover: 21 89% 35%;
-    --orange-light: 24 80% 95%;
-    --orange-on-dark: 24 92% 62%;
+    --orange-primary: 18.8 100% 50%;
+    --orange-hover: 18.8 100% 44%;
+    --orange-light: 21 100% 95%;
+    --orange-on-dark: 18.8 100% 50%;
+    /* Orange for small text on light surfaces (5.1:1 on white). Fills use --accent. */
+    --orange-text: 18.7 100% 39%;
     --warm-bg: 30 30% 97%;
     --silver: 210 14% 72%;
   }
@@ -70,13 +72,14 @@
     --secondary-foreground: 210 20% 95%;
     --muted: 215 20% 18%;
     --muted-foreground: 215 15% 60%;
-    --accent: 24 90% 55%;
+    --accent: 18.8 100% 50%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
     --border: 215 20% 22%;
     --input: 215 20% 22%;
-    --ring: 24 90% 55%;
+    --ring: 18.8 100% 50%;
+    --orange-text: 18.8 100% 50%;
   }
 }
 

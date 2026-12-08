@@ -71,8 +71,17 @@ export default {
           hover: "hsl(var(--orange-hover))",
           light: "hsl(var(--orange-light))",
           bright: "hsl(var(--orange-on-dark))",
+          text: "hsl(var(--orange-text))",
         },
         silver: "hsl(var(--silver))",
+      },
+      // Orange text uses the deeper shade so small labels and links stay readable;
+      // bg-accent, border-accent and ring keep the brand orange.
+      textColor: {
+        accent: {
+          DEFAULT: "hsl(var(--orange-text))",
+          foreground: "hsl(var(--accent-foreground))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
