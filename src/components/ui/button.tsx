@@ -15,7 +15,8 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        accent: "bg-accent text-accent-foreground hover:bg-orange-hover font-semibold",
+        // White on #FF5000 is 3.3:1, so labels stay large and bold (19px at the 18px root).
+        accent: "bg-accent text-accent-foreground hover:bg-orange-hover text-[1.0625rem] font-bold",
         heroOutline: "border-2 border-accent-foreground/30 text-accent-foreground hover:bg-accent-foreground/10 font-semibold",
       },
       size: {

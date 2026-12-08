@@ -6,12 +6,12 @@ export const emailStyles = {
   container: { margin: '0 auto', padding: '32px 24px', maxWidth: '580px' },
   heading: { fontFamily: 'Arial, Helvetica, sans-serif', fontSize: '28px', lineHeight: '1.3', color: '#1d2530', margin: '24px 0 20px' },
   text: { fontSize: '18px', lineHeight: '1.6', color: '#364454', margin: '0 0 20px' },
-  button: { backgroundColor: '#344354', color: '#ffffff', borderBottom: '4px solid #ed7625', fontSize: '18px', fontWeight: '700' as const, borderRadius: '4px', padding: '16px 24px', textDecoration: 'none' },
+  button: { backgroundColor: '#344354', color: '#ffffff', borderBottom: '4px solid #ff5000', fontSize: '18px', fontWeight: '700' as const, borderRadius: '4px', padding: '16px 24px', textDecoration: 'none' },
   footer: { fontSize: '16px', lineHeight: '1.6', color: '#526170', margin: '24px 0 0' },
 }
 
-export const BrandHeader = () => <Section style={{ borderBottom: '3px solid #ed7625', paddingBottom: '20px' }}>
-  <Text style={{ fontFamily: 'Arial, Helvetica, sans-serif', fontSize: '30px', fontWeight: '700', color: '#1d2530', margin: '0 0 8px', letterSpacing: '-0.03em' }}>The Silver <span style={{ color: '#a9460e' }}>Gap</span></Text>
+export const BrandHeader = () => <Section style={{ borderBottom: '3px solid #ff5000', paddingBottom: '20px' }}>
+  <Text style={{ fontFamily: 'Arial, Helvetica, sans-serif', fontSize: '30px', fontWeight: '700', color: '#1d2530', margin: '0 0 8px', letterSpacing: '-0.03em' }}>The Silver <span style={{ color: '#ff5000' }}>Gap</span></Text>
   <Text style={{ fontSize: '16px', color: '#526170', margin: '0', lineHeight: '1.5' }}>Practical AI. Your experience, amplified.</Text>
 </Section>
 
