@@ -51,11 +51,26 @@ export const MonogramMark = ({ accentClassName }: MarkProps) => (
   </svg>
 );
 
-/** A split keystone. The copper shim stops short of the top and bottom edges. */
+/**
+ * The Silver Gap mark: a semicircular arch of seven stones on one centre, locked
+ * by an orange keystone that stands proud above and below the ring. Stones are
+ * drawn in currentColor, heaviest at the base and lighter toward the keystone.
+ */
+const ARCH_STONES: { d: string; opacity: number }[] = [
+  { d: "M11.33 43.61A42 42 0 0 0 8 60L26 60A24 24 0 0 1 27.9 50.63Z", opacity: 1 },
+  { d: "M22.52 28.23A42 42 0 0 0 12.31 41.48L28.46 49.41A24 24 0 0 1 34.3 41.85Z", opacity: 0.74 },
+  { d: "M39.35 19.37A42 42 0 0 0 24.34 26.75L35.34 41A24 24 0 0 1 43.92 36.78Z", opacity: 0.52 },
+  { d: "M75.66 26.75A42 42 0 0 0 60.65 19.37L56.08 36.78A24 24 0 0 1 64.66 41Z", opacity: 0.52 },
+  { d: "M87.69 41.48A42 42 0 0 0 77.48 28.23L65.7 41.85A24 24 0 0 1 71.54 49.41Z", opacity: 0.74 },
+  { d: "M92 60A42 42 0 0 0 88.67 43.61L72.1 50.63A24 24 0 0 1 74 60Z", opacity: 1 },
+];
+const KEYSTONE = "M59.76 11.98A49 49 0 0 0 40.24 11.98L45.72 38.93A21.5 21.5 0 0 1 54.28 38.93Z";
+
 export const KeystoneMark = ({ accentClassName }: MarkProps) => (
-  <svg viewBox="0 0 36 32" fill="none" aria-hidden="true" className={markClass}>
-    <path fill="currentColor" d="M2 3.5H14.6V28.5H6.4L2 3.5Z" />
-    <path fill="currentColor" d="M21.4 3.5H34L29.6 28.5H21.4V3.5Z" />
-    <path className={accentClassName} fill="currentColor" d="M16.15 10.2H19.85V21.8H16.15V10.2Z" />
+  <svg viewBox="6 9 88 52" aria-hidden="true" className="h-[0.95em] w-auto shrink-0">
+    {ARCH_STONES.map((stone) => (
+      <path key={stone.d} d={stone.d} fill="currentColor" fillOpacity={stone.opacity} />
+    ))}
+    <path className={accentClassName} d={KEYSTONE} fill="currentColor" />
   </svg>
 );

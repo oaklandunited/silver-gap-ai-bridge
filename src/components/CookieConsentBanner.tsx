@@ -174,7 +174,7 @@ export function CookieConsentBanner({ appContentId }: { appContentId: string }) 
         <Button type="button" variant="outline" onClick={handleRejectAll} className="min-h-11 font-semibold">
           Reject all
         </Button>
-        <Button type="button" variant="accent" onClick={handleAcceptAll} className="min-h-11 font-semibold">
+        <Button type="button" variant="accent" onClick={handleAcceptAll} className="min-h-11">
           Accept all
         </Button>
         <Button type="button" variant="ghost" onClick={openSettings} className="text-muted-foreground min-h-11">

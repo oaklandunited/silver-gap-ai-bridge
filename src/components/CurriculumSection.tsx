@@ -14,7 +14,7 @@ const CurriculumSection = () => (
         <h3 className="text-2xl font-bold">Find your starting point.</h3>
         <p className="text-muted-foreground">Check your practical AI skills, or build a clear prompt. Both are free—no sign-in required.</p>
         <div className="flex flex-wrap gap-3">
-          <Button variant="accent" asChild className="text-base h-auto min-h-12 whitespace-normal"><Link to="/ai-skills-check">Take the AI Skills Check<ArrowRight aria-hidden="true" /></Link></Button>
+          <Button variant="accent" asChild className="h-auto min-h-12 whitespace-normal"><Link to="/ai-skills-check">Take the AI Skills Check<ArrowRight aria-hidden="true" /></Link></Button>
           <Button variant="outline" asChild className="text-base h-auto min-h-12 whitespace-normal"><Link to="/prompt-builder">Open Prompt Builder<ArrowRight aria-hidden="true" /></Link></Button>
         </div>
       </div>

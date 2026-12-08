@@ -17,7 +17,7 @@ type LogoChoiceValue = {
 const LogoChoiceContext = createContext<LogoChoiceValue | null>(null);
 
 function defaultMark(): LogoMark {
-  return import.meta.env.DEV ? "measured" : "bridge";
+  return "keystone";
 }
 
 function initialMark(): LogoMark {

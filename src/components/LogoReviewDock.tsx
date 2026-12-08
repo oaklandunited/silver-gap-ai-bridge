@@ -4,8 +4,8 @@ import { useLogoChoice, type LogoMark } from "@/lib/logoChoice";
 const options: { id: LogoMark; label: string; note: string }[] = [
   { id: "measured", label: "Measured gap", note: "Wordmark. The silver line stops where Gap begins." },
   { id: "monogram", label: "SG monogram", note: "Initials for the favicon and social avatar." },
-  { id: "keystone", label: "Keystone", note: "A symbol that can stand without the name." },
-  { id: "bridge", label: "Current bridge", note: "The mark on the site today." },
+  { id: "keystone", label: "Keystone", note: "The brand mark: an arch locked by an orange keystone." },
+  { id: "bridge", label: "Previous bridge", note: "The mark used before the Keystone." },
 ];
 
 const preview = {
@@ -15,7 +15,7 @@ const preview = {
   bridge: BridgeMark,
 } as const;
 
-/** Local-only control. Production keeps the bridge and hides this dock. */
+/** Local-only control. Production uses the Keystone and hides this dock. */
 export function LogoReviewDock() {
   const { mark, setMark } = useLogoChoice();
   if (!import.meta.env.DEV) return null;
