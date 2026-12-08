@@ -143,6 +143,21 @@ function shiftLightness(hex: string, delta: number): string {
   return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
 }
 
+/** WCAG contrast ratio between two hex colours. */
+function contrastRatio(a: string, b: string): number {
+  const lum = (hex: string) => {
+    const clean = hex.replace("#", "").trim();
+    const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean.padEnd(6, "0").slice(0, 6);
+    const ch = [0, 2, 4].map((i) => {
+      const v = parseInt(full.slice(i, i + 2), 16) / 255;
+      return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+  };
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
 const setVar = (name: string, value: string) =>
   document.documentElement.style.setProperty(name, value);
 
@@ -199,14 +214,19 @@ export function applyTheme(theme: Partial<ThemeSettings> | null | undefined) {
 
   if (theme.accent) {
     const accent = hexToCssHsl(theme.accent);
-    // A bright accent already reads on dark bands; only lift darker ones.
-    const bright =
-      hexToHsl(theme.accent).l >= 50 ? accent : hexToCssHsl(shiftLightness(theme.accent, 18));
+    // On dark bands, keep the accent as it is when it already reads (4.5:1 against
+    // the dark band); otherwise lift it in steps until it does.
+    const band = theme.dark || FALLBACK.dark;
+    let brightHex = theme.accent;
+    for (let step = 0; step < 12 && contrastRatio(brightHex, band) < 4.5; step++) {
+      brightHex = shiftLightness(brightHex, 4);
+    }
+    const bright = hexToCssHsl(brightHex);
     setVar("--accent", accent);
     setVar("--ring", accent);
     setVar("--orange-primary", accent);
-    setVar("--orange-hover", hexToCssHsl(shiftLightness(theme.accent, -7)));
-    setVar("--orange-light", hexToCssHsl(shiftLightness(theme.accent, 40)));
+    setVar("--orange-hover", hexToCssHsl(shiftLightness(theme.accent, -6)));
+    setVar("--orange-light", hexToCssHsl(shiftLightness(theme.accent, 45)));
     setVar("--orange-on-dark", bright);
     setVar("--orange-text", hexToCssHsl(shiftLightness(theme.accent, -11)));
     setVar("--sidebar-primary", bright);
