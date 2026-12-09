@@ -14,9 +14,6 @@ export type ThemeSettings = {
 /** The site face. Headlines and body share it. */
 export const SITE_FONT = "Schibsted Grotesk";
 
-const PREVIOUS_HEADLINE_FONT = "Source Serif 4";
-const PREVIOUS_BODY_FONT = "DM Sans";
-
 export const SERIF_FONTS = [
   SITE_FONT,
   "Source Serif 4",
@@ -244,14 +241,8 @@ export function applyTheme(theme: Partial<ThemeSettings> | null | undefined) {
   }
 
   if (theme.serif_font || theme.sans_font) {
-    const headline =
-      !theme.serif_font || theme.serif_font === PREVIOUS_HEADLINE_FONT
-        ? FALLBACK.serif_font
-        : theme.serif_font;
-    const body =
-      !theme.sans_font || theme.sans_font === PREVIOUS_BODY_FONT
-        ? FALLBACK.sans_font
-        : theme.sans_font;
+    const headline = theme.serif_font || FALLBACK.serif_font;
+    const body = theme.sans_font || FALLBACK.sans_font;
     ensureFontStylesheet(headline, body);
   }
 }
