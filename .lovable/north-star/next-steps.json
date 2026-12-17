@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "run_id": "01a28570-13bf-7bd9-b109-15dd22825c0b",
+  "refreshed_at": "2026-12-17T19:19:04.771012166Z",
+  "nudged_at": "2026-12-17T19:13:48.617Z",
+  "period": "December 10 to December 17, 2026",
+  "window": {
+    "from": "2026-12-10",
+    "to": "2026-12-17",
+    "visits": 23
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "owner-enrolls-students",
+      "lane": "required",
+      "title": "Let the owner enroll a student in a workshop",
+      "status": "open",
+      "problem": "Students who sign up can't be given access to a workshop",
+      "cause": "The owner's Students page only lists people, and \"Contact to Enroll\" only opens the contact form, so no student ever gets a workshop's checklists and quizzes.",
+      "kind": "feature",
+      "source": "code",
+      "target": {
+        "metric": "Workshops completed by enrolled students each month",
+        "window_days": 30
+      },
+      "cta": "Add an Enroll button",
+      "change": "Put it on the owner's Students page with a workshop picker, so students see it in their portal.",
+      "message": "Let me enroll a signed-up student in a workshop from the Students page of the owner area, and remove an enrollment too. Right now nothing in the app can enroll anyone: the Students page only lists and exports, and \"Contact to Enroll\" only opens the contact form, so no student can reach a workshop's checklists and quizzes. This is step owner-enrolls-students in .lovable/north-star/next-steps.json.",
+      "context": "Code: no page or server function enrolls a student; the Students page in the owner area only lists and exports, and the student portal's \"Contact to Enroll\" button links to the home page contact form. Owners already have the access needed to manage enrollments. Workshop completion is already saved per checklist and quiz on the workshop page. 23 visits in the week of Dec 10-17, 2026, none flagged automated, too few to read where visits stop."
+    },
+    {
+      "id": "first-starter-kit-campaign",
+      "lane": "reach",
+      "title": "Post the free AI Starter Kit on Facebook and Instagram",
+      "status": "open",
+      "why": "All 23 visits this week arrived with no referring site.",
+      "problem": "Few experienced professionals reach the site yet",
+      "cause": "The site has no outside link bringing people to the free AI Starter Kit.",
+      "kind": "change",
+      "source": "growth",
+      "cta": "Post the AI Starter Kit",
+      "change": "Publish the first prepared post linking to the Starter Kit page, so new people find the training.",
+      "message": "Help me publish my first Facebook and Instagram post for the free AI Starter Kit, using the launch calendar and captions already prepared. All 23 visits this week came with no referring site. This is step first-starter-kit-campaign in .lovable/north-star/next-steps.json.",
+      "context": "23 visits Dec 10-17, 2026 (22 on the home page, 1 elsewhere), all with no referrer; none flagged automated. The roadmap lists the first Facebook/Instagram campaign for the AI Starter Kit as open, with captions and a launch calendar already prepared. No marketing documents are saved. Use the marketing skill."
+    },
+    {
+      "id": "enrollment-welcome-email",
+      "lane": "polish",
+      "title": "Email students when they are enrolled in a workshop",
+      "status": "open",
+      "problem": "Enrolled students aren't told their workshop is ready",
+      "cause": "The app sends nothing when a student gets a workshop, so they only find it if they sign in again on their own.",
+      "kind": "feature",
+      "source": "code",
+      "cta": "Send an enrollment email",
+      "change": "Send it when the owner enrolls someone, naming the workshop, so students can open it right away.",
+      "message": "Send a branded email to a student as soon as they are enrolled in a workshop, naming the workshop and pointing them to their learning portal. Today the app sends nothing when a student gets a workshop. Build it on top of the owner's enroll action. This is step enrollment-welcome-email in .lovable/north-star/next-steps.json.",
+      "context": "Code: the app already sends branded emails for Starter Kit signups and contact messages through the shared email frame; nothing is sent on enrollment. Depends on step owner-enrolls-students."
+    },
+    {
+      "id": "training-lesson-videos",
+      "lane": "polish",
+      "title": "Add the lesson videos to the training pages",
+      "status": "open",
+      "problem": "Visitors can't watch any lesson on the training pages yet",
+      "cause": "Every lesson on the ChatGPT, Copilot and Gemini training pages shows \"Video recording coming soon\".",
+      "kind": "change",
+      "source": "code",
+      "cta": "Add the lesson videos",
+      "change": "Place each recorded lesson on its training page, so students watch before the quizzes.",
+      "message": "Add my recorded lesson videos to the ChatGPT, Copilot and Gemini training pages. Every lesson there shows \"Video recording coming soon\" today. Ask me for the video link of each lesson before you start. This is step training-lesson-videos in .lovable/north-star/next-steps.json.",
+      "context": "Code: no lesson in the training course data has a video link, so each training page shows the coming-soon placeholder. The roadmap lists real video lessons as open."
+    }
+  ]
+}
